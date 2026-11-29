@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -13,9 +14,11 @@ import optuna
 import pandas as pd
 import sklearn
 import xgboost as xgb
-from sklearn.model_selection import GroupKFold
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.splits import SpatialBlockCV, prepare_hanoi_splits
+
 SEEDS = (42, 43, 44, 45, 46)
 FEATURES = (
     "area_m2", "bedrooms", "bathrooms", "has_red_book", "interior_level",
@@ -34,6 +37,7 @@ def metrics(y, pred):
     error = pred - y
     return {
         "rmse_log": float(np.sqrt(np.mean(error**2))),
+        "mape_log_pct": float(100 * np.mean(np.abs(error) / np.maximum(np.abs(y), np.finfo(float).eps))),
         "mape_price_pct": float(100 * np.mean(np.abs(np.expm1(error)))),
     }
 
@@ -41,37 +45,34 @@ def metrics(y, pred):
 def load_data(path):
     frame = pd.read_csv(path, usecols=[*FEATURES, "collected_at", "price_per_m2",
                                      "ward_2025", "District", "source"])
-    date = pd.to_datetime(frame["collected_at"].str.slice(0, 10), format="%Y-%m-%d")
-    if frame.empty or date.isna().any():
+    if frame.empty or frame["collected_at"].isna().any():
         raise ValueError("Expected dated observations")
     price = frame["price_per_m2"].to_numpy(dtype=float)
     if not np.isfinite(price).all() or (price <= 0).any():
         raise ValueError("Expected positive finite prices")
-    week_start = date.max() - pd.Timedelta(days=date.max().weekday())
-    test = (date >= week_start).to_numpy()
     ward = frame["ward_2025"].astype("string").str.strip().replace("", None)
-    district = frame["District"].astype("string").fillna("unknown").str.strip()
-    # Incomplete ward labels share a block within their recorded district.
-    groups = ("ward:" + ward.str.casefold()).fillna("missing-ward:" + district.str.casefold())
-    X = frame[list(FEATURES)].to_numpy(dtype=np.float32)
-    X[~np.isfinite(X)] = np.nan
-    y = np.log(price)
-    if test.all() or groups[~test].nunique() < 3:
-        raise ValueError("Expected at least three training blocks before the last week")
-    splits = list(GroupKFold(n_splits=3).split(X[~test], y[~test], groups[~test]))
+    train, test, splits = prepare_hanoi_splits(frame)
+    dates = test["collected_at"]
+    groups = SpatialBlockCV().build_groups(train)
+
+    def arrays(part):
+        X = part[list(FEATURES)].to_numpy(dtype=np.float32)
+        X[~np.isfinite(X)] = np.nan
+        return X, np.log(part["price_per_m2"].to_numpy(dtype=float))
+
     with path.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
     audit = {
         "sha256": digest,
-        "rows": len(frame), "train_rows": int((~test).sum()), "test_rows": int(test.sum()),
-        "test_dates": [str(week_start.date()), str(date.max().date())],
+        "rows": len(frame), "train_rows": len(train), "test_rows": len(test),
+        "test_dates": [str(dates.min().date()), str(dates.max().date())],
         "rows_without_ward": int(ward.isna().sum()),
-        "test_sources": frame.loc[test, "source"].value_counts().to_dict(),
+        "test_sources": test["source"].value_counts().to_dict(),
         "sources": frame["source"].value_counts().to_dict(),
-        "training_blocks": int(groups[~test].nunique()),
+        "training_blocks": int(np.unique(groups).size),
         "fold_validation_rows": [len(val) for _, val in splits],
     }
-    return X[~test], y[~test], X[test], y[test], splits, audit
+    return *arrays(train), *arrays(test), splits, audit
 
 
 def xgb_params(params, seed):
@@ -141,7 +142,7 @@ def lightgbm_baseline(X, y, test, test_y, splits):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data/hanoi_apt_final.csv")
-    parser.add_argument("--output", type=Path, default=ROOT / "artifacts/tables/huy_d_results.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "artifacts/tables/huy_d_shared_split_results.json")
     args = parser.parse_args()
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     X, y, test, test_y, splits, audit = load_data(args.data)
@@ -175,7 +176,7 @@ def main():
             "mean_cv_rmse_log": float(np.mean(scores)), "sd_cv_rmse_log": float(np.std(scores, ddof=1)),
             "mean_search_seconds": float(np.mean([run["seconds"] for run in selected])),
             **{f"mean_test_{key}": float(np.mean([run["test"][key] for run in selected]))
-               for key in ("rmse_log", "mape_price_pct")},
+               for key in ("rmse_log", "mape_log_pct", "mape_price_pct")},
         }
     winner = min(summary, key=lambda method: summary[method]["mean_cv_rmse_log"])
     result = {"dataset": args.data.name, "audit": audit, "features": FEATURES,
