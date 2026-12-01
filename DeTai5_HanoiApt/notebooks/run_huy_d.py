@@ -1,193 +1,232 @@
-"""D.3 and D.4 on the GIS dataset. Run this file directly with Python."""
+# -*- coding: utf-8 -*-
+"""D.4: so sánh Grid, Random và Optuna TPE trên cùng miền tham số XGBoost.
 
+Các phương pháp dùng cùng số lượt, fold, số luồng và giới hạn số vòng.
+Một nhóm con trong train dùng để dừng sớm, validation để chấm cấu hình.
+Thử nhanh: python notebooks/run_huy_d.py --max-rows 12000 --budget 9 --seeds 42 --threads 2
+"""
 import argparse
-import hashlib
 import itertools
 import json
 import sys
 import time
 from pathlib import Path
 
-import lightgbm as lgb
 import numpy as np
 import optuna
-import pandas as pd
 import sklearn
 import xgboost as xgb
+import lightgbm as lgb
+import pandas as pd
+from sklearn.model_selection import GroupShuffleSplit
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from src.splits import SpatialBlockCV, prepare_hanoi_splits
+HERE = Path(__file__).resolve().parent
+for _p in (HERE, HERE.parent / "src", HERE.parent):
+    sys.path.insert(0, str(_p))
+from splits import (FEATURES, SpatialBlockCV, audit_split, dataset_digest, load_hanoi,
+                    metrics, prepare_hanoi_splits, to_xy)  # noqa: E402
 
 SEEDS = (42, 43, 44, 45, 46)
-FEATURES = (
-    "area_m2", "bedrooms", "bathrooms", "has_red_book", "interior_level",
-    "lat", "lon", "dist_center_km", "dist_metro_km", "dist_school_km", "dist_park_km",
-)
-SPACE = {
-    "max_depth": [3, 6],
-    "learning_rate": [0.05, 0.10, 0.20],
-    "min_child_weight": [3, 12],
-}
-ROUNDS = 120
-PATIENCE = 12
+MAX_ROUNDS, PATIENCE = 400, 20
+DEFAULTS = {"learning_rate": 0.1, "max_depth": 6, "min_child_weight": 3,
+            "subsample": 0.85, "colsample_bytree": 0.9, "reg_lambda": 1.0}
+# (kiểu, thấp, cao)
+SPACE = {"learning_rate": ("float_log", 0.03, 0.30), "max_depth": ("int", 3, 9),
+         "min_child_weight": ("float_log", 1, 30)}
 
 
-def metrics(y, pred):
-    error = pred - y
-    return {
-        "rmse_log": float(np.sqrt(np.mean(error**2))),
-        "mape_log_pct": float(100 * np.mean(np.abs(error) / np.maximum(np.abs(y), np.finfo(float).eps))),
-        "mape_price_pct": float(100 * np.mean(np.abs(np.expm1(error)))),
-    }
+def xgb_params(p, seed, threads):
+    return {"objective": "reg:squarederror", "eval_metric": "rmse", "tree_method": "hist", "seed": seed,
+            "nthread": threads, "eta": p["learning_rate"], "max_depth": int(p["max_depth"]),
+            "min_child_weight": p["min_child_weight"], "subsample": p["subsample"],
+            "colsample_bytree": p["colsample_bytree"], "reg_lambda": p["reg_lambda"]}
 
 
-def load_data(path):
-    frame = pd.read_csv(path, usecols=[*FEATURES, "collected_at", "price_per_m2",
-                                     "ward_2025", "District", "source"])
-    if frame.empty or frame["collected_at"].isna().any():
-        raise ValueError("Expected dated observations")
-    price = frame["price_per_m2"].to_numpy(dtype=float)
-    if not np.isfinite(price).all() or (price <= 0).any():
-        raise ValueError("Expected positive finite prices")
-    ward = frame["ward_2025"].astype("string").str.strip().replace("", None)
-    train, test, splits = prepare_hanoi_splits(frame)
-    dates = test["collected_at"]
-    groups = SpatialBlockCV().build_groups(train)
-
-    def arrays(part):
-        X = part[list(FEATURES)].to_numpy(dtype=np.float32)
-        X[~np.isfinite(X)] = np.nan
-        return X, np.log(part["price_per_m2"].to_numpy(dtype=float))
-
-    with path.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    audit = {
-        "sha256": digest,
-        "rows": len(frame), "train_rows": len(train), "test_rows": len(test),
-        "test_dates": [str(dates.min().date()), str(dates.max().date())],
-        "rows_without_ward": int(ward.isna().sum()),
-        "test_sources": test["source"].value_counts().to_dict(),
-        "sources": frame["source"].value_counts().to_dict(),
-        "training_blocks": int(np.unique(groups).size),
-        "fold_validation_rows": [len(val) for _, val in splits],
-    }
-    return *arrays(train), *arrays(test), splits, audit
+# ---------- các cách lấy mẫu cấu hình ----------
+def sample_random(rng):
+    out = {}
+    for k, (kind, lo, hi) in SPACE.items():
+        if kind == "int":
+            out[k] = int(rng.integers(lo, hi + 1))
+        else:
+            out[k] = float(np.exp(rng.uniform(np.log(lo), np.log(hi))))
+    return out
 
 
-def xgb_params(params, seed):
-    return {"objective": "reg:squarederror", "eval_metric": "rmse", "tree_method": "hist",
-            "seed": seed, "nthread": 4, "subsample": 0.85, "colsample_bytree": 0.9,
-            "eta": params["learning_rate"], "max_depth": params["max_depth"],
-            "min_child_weight": params["min_child_weight"]}
+def grid_points(budget):
+    if budget % 9:
+        raise SystemExit("Với lưới 3x3xk, --budget phải chia hết cho 9 (vd 9, 18, 27, 36).")
+    k = budget // 9
+    mcw = np.geomspace(1, 30, k).tolist() if k > 1 else [5]
+    axes = {"learning_rate": [0.03, 0.1, 0.3], "max_depth": [3, 6, 9], "min_child_weight": mcw}
+    return [{**DEFAULTS, **dict(zip(axes, v))} for v in itertools.product(*axes.values())]
 
 
-def fit_xgb_folds(folds, params, seed):
-    scores, rounds = [], []
-    for train, val in folds:
-        model = xgb.train(xgb_params(params, seed), train, ROUNDS, evals=[(val, "val")],
-                          early_stopping_rounds=PATIENCE, verbose_eval=False)
-        scores.append(float(model.best_score))
-        rounds.append(model.best_iteration + 1)
-    return {"params": params, "cv_rmse_log": float(np.mean(scores)),
-            "fold_rmse_log": scores, "fold_rounds": rounds, "rounds": int(np.median(rounds))}
+class Evaluator:
+    """Đánh giá một cấu hình bằng CV khối không gian; dừng sớm trên khối con của phần train."""
+
+    def __init__(self, X, y, groups, folds, threads, es_frac=0.15):
+        self.threads, self.X, self.y = threads, X, y
+        self.parts = []
+        for tr, va in folds:
+            gss = GroupShuffleSplit(n_splits=1, test_size=es_frac, random_state=0)
+            fit, es = next(gss.split(tr, groups=groups[tr]))
+            fit, es = tr[fit], tr[es]
+            self.parts.append((xgb.DMatrix(X[fit], label=y[fit], nthread=threads),
+                               xgb.DMatrix(X[es], label=y[es], nthread=threads),
+                               xgb.DMatrix(X[va], label=y[va], nthread=threads), y[va], fit, es, va))
+
+    def cv(self, params, seed, early=True):
+        scores, rounds, trained_rounds = [], [], []
+        for dfit, des, dval, yva, *_ in self.parts:
+            p = xgb_params(params, seed, self.threads)
+            if early:
+                m = xgb.train(p, dfit, MAX_ROUNDS, evals=[(des, "es")], early_stopping_rounds=PATIENCE, verbose_eval=False)
+                pred = m.predict(dval, iteration_range=(0, m.best_iteration + 1))
+                rounds.append(m.best_iteration + 1)
+            else:
+                m = xgb.train(p, dfit, MAX_ROUNDS, verbose_eval=False)
+                pred = m.predict(dval)
+                rounds.append(MAX_ROUNDS)
+            scores.append(float(np.sqrt(np.mean((pred - yva) ** 2))))
+            trained_rounds.append(m.num_boosted_rounds())
+        return {"params": params, "cv_rmse_log": float(np.mean(scores)), "fold_rmse_log": scores,
+                "fold_rounds": rounds, "fold_trained_rounds": trained_rounds,
+                "rounds": int(np.median(rounds))}
+
+    def lightgbm_default(self):
+        scores, rounds = [], []
+        prm = {"objective": "regression", "metric": "rmse", "learning_rate": 0.1, "num_leaves": 31,
+               "max_depth": 6, "num_threads": self.threads, "verbosity": -1, "seed": SEEDS[0]}
+        for *_, yva, fit, es, va in self.parts:
+            m = lgb.train(prm, lgb.Dataset(self.X[fit], label=self.y[fit]), MAX_ROUNDS,
+                          valid_sets=[lgb.Dataset(self.X[es], label=self.y[es])],
+                          callbacks=[lgb.early_stopping(PATIENCE, verbose=False)])
+            scores.append(float(np.sqrt(np.mean((m.predict(self.X[va], num_iteration=m.best_iteration) - yva) ** 2))))
+            rounds.append(m.best_iteration)
+        return prm, scores, int(np.median(rounds))
 
 
-def run_search(folds, seed, method):
-    grid = [dict(zip(SPACE, values)) for values in itertools.product(*SPACE.values())]
-    trials = []
-    start = time.perf_counter()
+def run_search(ev, method, seed, budget):
+    t0, trials = time.perf_counter(), []
 
     def evaluate(params):
-        result = fit_xgb_folds(folds, params, seed)
-        trials.append(result)
-        return result["cv_rmse_log"]
+        r = ev.cv(params, seed)
+        trials.append(r)
+        return r["cv_rmse_log"]
 
-    if method == "tpe":
-        study = optuna.create_study(
-            direction="minimize", sampler=optuna.samplers.TPESampler(seed=seed, n_startup_trials=4)
-        )
-        study.optimize(lambda trial: evaluate({
-            key: trial.suggest_categorical(key, choices) for key, choices in SPACE.items()
-        }), n_trials=len(grid))
-    else:
-        # Random search draws independently from the same discrete space with replacement.
-        candidates = grid if method == "grid" else [
-            grid[i] for i in np.random.default_rng(seed).integers(len(grid), size=len(grid))
-        ]
-        for params in candidates:
-            evaluate(params)
-    return {"seed": seed, "method": method, "seconds": time.perf_counter() - start,
-            "best": min(trials, key=lambda trial: trial["cv_rmse_log"]), "trials": trials}
-
-
-def lightgbm_baseline(X, y, test, test_y, splits):
-    params = {"objective": "regression", "metric": "rmse", "learning_rate": 0.1,
-              "max_depth": 6, "num_leaves": 31, "num_threads": 4, "verbosity": -1,
-              "seed": SEEDS[0]}
-    scores, rounds = [], []
-    for tr, va in splits:
-        train = lgb.Dataset(X[tr], label=y[tr])
-        val = lgb.Dataset(X[va], label=y[va], reference=train)
-        model = lgb.train(params, train, ROUNDS, valid_sets=[val],
-                          callbacks=[lgb.early_stopping(PATIENCE, verbose=False)])
-        scores.append(model.best_score["valid_0"]["rmse"])
-        rounds.append(model.best_iteration)
-    n = int(np.median(rounds))
-    model = lgb.train(params, lgb.Dataset(X, label=y), n)
-    return {"cv_rmse_log": float(np.mean(scores)), "rounds": n,
-            **metrics(test_y, model.predict(test))}
+    if method == "grid":
+        for p in grid_points(budget):
+            evaluate(p)
+    elif method == "random":
+        rng = np.random.default_rng(seed)
+        for _ in range(budget):
+            evaluate({**DEFAULTS, **sample_random(rng)})
+    elif method == "tpe":
+        def obj(trial):
+            p = {}
+            for k, (kind, lo, hi) in SPACE.items():
+                if kind.startswith("int"):
+                    p[k] = trial.suggest_int(k, lo, hi, log=kind.endswith("log"))
+                else:
+                    p[k] = trial.suggest_float(k, lo, hi, log=kind.endswith("log"))
+            return evaluate({**DEFAULTS, **p})
+        study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(
+            seed=seed, n_startup_trials=max(5, budget // 4)))
+        study.optimize(obj, n_trials=budget)
+    curve = np.minimum.accumulate([t["cv_rmse_log"] for t in trials]).tolist()
+    return {"seed": seed, "method": method, "seconds": time.perf_counter() - t0, "n_evaluations": len(trials),
+            "total_trained_rounds": sum(sum(trial["fold_trained_rounds"]) for trial in trials),
+            "best": min(trials, key=lambda t: t["cv_rmse_log"]), "best_so_far": curve, "trials": trials}
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=ROOT / "data/hanoi_apt_final.csv")
-    parser.add_argument("--output", type=Path, default=ROOT / "artifacts/tables/huy_d_shared_split_results.json")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data", type=Path, default=HERE.parent / "data/hanoi_apt_final.csv")
+    ap.add_argument("--output", type=Path, default=HERE.parent / "artifacts/tables/d4_search_results.json")
+    ap.add_argument("--budget", type=int, default=27)
+    ap.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))
+    ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--max-rows", type=int, default=None, help="chỉ để chạy thử nhanh")
+    ap.add_argument("--plot", action="store_true")
+    a = ap.parse_args()
+    if a.budget < 9 or a.budget % 9 or a.threads < 1 or (a.max_rows is not None and a.max_rows < 1):
+        ap.error("Ngân sách phải là bội dương của 9, threads và max-rows phải dương.")
     optuna.logging.set_verbosity(optuna.logging.WARNING)
-    X, y, test, test_y, splits, audit = load_data(args.data)
-    folds = [(xgb.DMatrix(X[tr], label=y[tr], nthread=4),
-              xgb.DMatrix(X[va], label=y[va], nthread=4)) for tr, va in splits]
-    train = xgb.DMatrix(X, label=y, nthread=4)
-    holdout = xgb.DMatrix(test, nthread=4)
-    runs = []
-    for seed in SEEDS:
-        for method in ("grid", "random", "tpe"):
-            result = run_search(folds, seed, method)
-            runs.append(result)
-            print(f"{method} seed={seed}: CV RMSE={result['best']['cv_rmse_log']:.5f}", flush=True)
+
+    df = load_hanoi(a.data)
+    if a.max_rows and a.max_rows < len(df):
+        df = df.sample(a.max_rows, random_state=0).sort_index().reset_index(drop=True)
+    train, test, folds = prepare_hanoi_splits(df)
+    groups = SpatialBlockCV().build_groups(train)
+    audit = audit_split(train, test, folds, groups)
+    print("Kiểm toán chia tập:", json.dumps(audit, ensure_ascii=False))
+    X, y = to_xy(train)
+    Xt, yt = to_xy(test)
+    ev = Evaluator(X, y, groups, folds, a.threads)
+    dtrain, dtest = xgb.DMatrix(X, label=y, nthread=a.threads), xgb.DMatrix(Xt, nthread=a.threads)
 
     def test_xgb(best, seed):
-        model = xgb.train(xgb_params(best["params"], seed), train, best["rounds"])
-        return metrics(test_y, model.predict(holdout))
+        m = xgb.train(xgb_params(best["params"], seed, a.threads), dtrain, best["rounds"])
+        return metrics(yt, m.predict(dtest))
 
-    fixed = fit_xgb_folds(folds, {"max_depth": 6, "learning_rate": 0.1, "min_child_weight": 3},
-                          SEEDS[0])
-    baseline = {"mean_log_price": metrics(test_y, y.mean()),
-                "xgboost": {**fixed, **test_xgb(fixed, SEEDS[0])},
-                "lightgbm": lightgbm_baseline(X, y, test, test_y, splits)}
+    # --- đường cơ sở ---
+    d_es, d_fix = ev.cv(DEFAULTS, SEEDS[0], True), ev.cv(DEFAULTS, SEEDS[0], False)
+    lprm, lscores, lrounds = ev.lightgbm_default()
+    lm = lgb.train(lprm, lgb.Dataset(X, label=y), lrounds)
+    baseline = {
+        "mean_log_price": metrics(yt, y.mean()),
+        "xgboost_default_early_stopping": {**d_es, **test_xgb(d_es, SEEDS[0])},
+        "xgboost_default_fixed_rounds": d_fix,
+        "lightgbm_default": {"cv_rmse_log": float(np.mean(lscores)), "rounds": lrounds, **metrics(yt, lm.predict(Xt))},
+    }
+    print("Baseline:", json.dumps({k: v.get("cv_rmse_log", v.get("rmse_log")) for k, v in baseline.items()}))
+
+    # --- tìm kiếm ---
+    methods, runs = ("grid", "random", "tpe"), []
+    for seed in a.seeds:
+        for method in methods:
+            r = run_search(ev, method, seed, a.budget)
+            r["test"] = test_xgb(r["best"], seed)
+            runs.append(r)
+            print(f"{method:6s} seed={seed}: CV RMSE={r['best']['cv_rmse_log']:.5f} | test RMSE={r['test']['rmse_log']:.5f} "
+                  f"| {r['seconds']:.0f}s", flush=True)
+
     summary = {}
-    for method in ("grid", "random", "tpe"):
-        selected = [run for run in runs if run["method"] == method]
-        scores = [run["best"]["cv_rmse_log"] for run in selected]
-        for run in selected:
-            run["test"] = test_xgb(run["best"], run["seed"])
-        summary[method] = {
-            "mean_cv_rmse_log": float(np.mean(scores)), "sd_cv_rmse_log": float(np.std(scores, ddof=1)),
-            "mean_search_seconds": float(np.mean([run["seconds"] for run in selected])),
-            **{f"mean_test_{key}": float(np.mean([run["test"][key] for run in selected]))
-               for key in ("rmse_log", "mape_log_pct", "mape_price_pct")},
+    for m in methods:
+        sel = [r for r in runs if r["method"] == m]
+        cv = [r["best"]["cv_rmse_log"] for r in sel]
+        summary[m] = {
+            "mean_cv_rmse_log": float(np.mean(cv)), "sd_cv_rmse_log": float(np.std(cv, ddof=1)) if len(cv) > 1 else None,
+            "mean_search_seconds": float(np.mean([r["seconds"] for r in sel])),
+            "mean_total_trained_rounds": float(np.mean([r["total_trained_rounds"] for r in sel])),
+            "mean_best_so_far": np.mean([r["best_so_far"] for r in sel], axis=0).tolist(),
+            **{f"mean_test_{k}": float(np.mean([r["test"][k] for r in sel])) for k in ("rmse_log", "mape_log_pct", "mape_price_pct")},
+            **{f"sd_test_{k}": (float(np.std([r["test"][k] for r in sel], ddof=1)) if len(sel) > 1 else None)
+               for k in ("rmse_log", "mape_log_pct", "mape_price_pct")},
         }
-    winner = min(summary, key=lambda method: summary[method]["mean_cv_rmse_log"])
-    result = {"dataset": args.data.name, "audit": audit, "features": FEATURES,
-              "space": SPACE, "trials_per_method_seed": 12, "seeds": SEEDS,
-              "max_rounds": ROUNDS, "patience": PATIENCE, "baseline": baseline,
-              "search_summary": summary, "method_selected_by_cv": winner, "runs": runs,
-              "versions": {lib.__name__: lib.__version__ for lib in
-                           (pd, np, sklearn, xgb, lgb, optuna)}}
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(summary, indent=2))
+    result = {"dataset": a.data.name, "audit": audit, "features": list(FEATURES), "default_params": DEFAULTS,
+              "space": {k: list(v) for k, v in SPACE.items()}, "budget_per_method": a.budget, "seeds": a.seeds,
+              "dataset_sha256": dataset_digest(a.data), "max_rows": a.max_rows, "threads": a.threads,
+              "max_rounds": MAX_ROUNDS, "patience": PATIENCE, "baseline": baseline, "search_summary": summary,
+              "method_selected_by_cv": min(summary, key=lambda m: summary[m]["mean_cv_rmse_log"]), "runs": runs,
+              "versions": {l.__name__: l.__version__ for l in (pd, np, sklearn, xgb, lgb, optuna)}}
+    a.output.parent.mkdir(parents=True, exist_ok=True)
+    a.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({m: {k: v for k, v in s.items() if k != "mean_best_so_far"} for m, s in summary.items()}, indent=2))
+
+    if a.plot:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        plt.figure(figsize=(6, 4))
+        for m in methods:
+            c = np.array([r["best_so_far"] for r in runs if r["method"] == m])
+            x = np.arange(1, c.shape[1] + 1)
+            plt.plot(x, c.mean(0), label=m)
+            plt.fill_between(x, c.mean(0) - c.std(0), c.mean(0) + c.std(0), alpha=0.2)
+        plt.xlabel("số lần đánh giá"); plt.ylabel("CV RMSE (log) tốt nhất tới nay"); plt.legend(); plt.tight_layout()
+        plt.savefig(a.output.with_suffix(".png"), dpi=200)
 
 
 if __name__ == "__main__":
