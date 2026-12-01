@@ -4,6 +4,8 @@
 Đầu vào cần có diện tích m² và đơn giá triệu đồng/m². Giữ giờ gốc trong
 collected_at. Ghi time_basis=recorded_collection khi có nhật ký thu thập.
 Mô hình học giá trị điền thiếu từ phần huấn luyện của từng fold.
+Các giá ngoài khoảng 5–500 triệu đồng/m² được đối chiếu với tiêu đề.
+Tùy chọn --price-audit lưu các trường hợp đã sửa hoặc cần kiểm tra thêm.
 
 Cần pandas, numpy, scikit-learn và rapidfuzz. Dùng --geocache để tái sử dụng
 tọa độ đã tra. --geocoder-domain cần geopy và dịch vụ cho phép tra hàng loạt.
@@ -103,7 +105,59 @@ def extract_ward(address, source=None):
 
 
 # ───────────────────────── 1-3: làm sạch ─────────────────────────
-def clean_basic(df):
+PRICE_REVIEW_LOW, PRICE_REVIEW_HIGH = 5, 500
+MAX_CORROBORATED_PRICE = 1000
+PRICE_QUOTE = re.compile(
+    r"(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(tỷ|tỉ|ty|triệu)\b"
+    r"(?:\s*(/\s*m\s*[2²]))?",
+    re.IGNORECASE,
+)
+NON_SALE_AMOUNT = re.compile(
+    r"\b(?:cho thuê|tiền thuê|trả góp|trả trước|đặt cọc|chiết khấu|lãi suất)\b", re.IGNORECASE
+)
+
+
+def review_prices(df, audit=None):
+    """Flag implausible prices and repair scale errors with corroborating title quotes."""
+    review = ~df["price_per_m2"].between(PRICE_REVIEW_LOW, PRICE_REVIEW_HIGH)
+    excluded = []
+    entries = []
+    for row in df.loc[review, ["Title", "source", "area_m2", "price_per_m2"]].itertuples():
+        original = row.price_per_m2
+        title = str(row.Title)
+        candidates = set()
+        if not NON_SALE_AMOUNT.search(title):
+            for amount, unit, per_m2 in PRICE_QUOTE.findall(title):
+                quote = float(amount.replace(",", ".")) * (1 if unit.casefold() == "triệu" else 1000)
+                candidates.add(quote if per_m2 else quote / row.area_m2)
+        evidence = next(iter(candidates)) if len(candidates) == 1 else np.nan
+        corrected = np.nan
+        status = "quarantined"
+        if original > 0 and PRICE_REVIEW_LOW <= evidence <= MAX_CORROBORATED_PRICE:
+            for exponent in (0, -1, 1, -2, 2, -3, 3, -6, 6):
+                scaled = original * 10.0 ** exponent
+                if not PRICE_REVIEW_LOW <= scaled <= MAX_CORROBORATED_PRICE:
+                    continue
+                if abs(scaled - evidence) <= 0.02 * evidence:
+                    corrected = scaled
+                    df.at[row.Index, "price_per_m2"] = corrected
+                    status = "corroborated_high_price" if exponent == 0 else "scale_corrected"
+                    break
+        if status == "quarantined":
+            excluded.append(row.Index)
+        entries.append({
+            "input_row": row.Index + 1, "source": row.source, "Title": row.Title,
+            "area_m2": row.area_m2, "original_price_per_m2": original,
+            "title_price_per_m2": evidence, "kept_price_per_m2": corrected, "status": status,
+        })
+    if audit is not None:
+        audit.extend(entries)
+    print(f"  Kiểm tra giá ngoài {PRICE_REVIEW_LOW}–{PRICE_REVIEW_HIGH} triệu/m²: "
+          f"{len(entries) - len(excluded):,} tin có căn cứ giữ lại, {len(excluded):,} tin đưa vào kiểm tra.")
+    return df.drop(index=excluded)
+
+
+def clean_basic(df, price_audit=None):
     n0 = len(df)
     df = df.copy()
     if "time_basis" not in df:
@@ -116,12 +170,13 @@ def clean_basic(df):
         flagged = df["price_negotiable"].astype("string").str.strip().str.casefold().isin(["true", "1", "1.0", "yes"])
         df.loc[flagged, "price_per_m2"] = np.nan
     df = df.dropna(subset=["collected_at", "area_m2", "price_per_m2"])
-    df = df[(df["price_per_m2"] > 0) & df["area_m2"].between(AREA_MIN, AREA_MAX)]
+    df = df[(df["price_per_m2"] > 0) & df["area_m2"].between(AREA_MIN, AREA_MAX)].copy()
     print(f"  Bỏ tin thiếu/ngoài khoảng diện tích/không có giá (kể cả 'thỏa thuận'): {n0 - len(df):,}")
 
     df["District"] = (df["District"].astype("string").str.strip()
                       .str.replace(r"^(?:quận|huyện|thị xã)\s+", "", regex=True, case=False)
                       .replace("", pd.NA).fillna("Unknown"))
+    df = review_prices(df, price_audit)
     df["log_price_m2"] = np.log(df["price_per_m2"])
     return df.sort_values("collected_at", kind="stable").reset_index(drop=True)
 
@@ -335,10 +390,11 @@ def load_pois(cache_path, network=True, allow_fallback=False):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     root = Path(__file__).resolve().parents[1]
-    ap.add_argument("--input", default=root / "data/processed/hanoi_apt_clean_5k.csv")
+    ap.add_argument("--input", default=root / "data/processed/hanoi_apt_clean_d1_review.csv")
     ap.add_argument("--output", type=Path, default=root / "data/hanoi_apt_d2_review.csv")
-    ap.add_argument("--geocache", default="geocache.csv")
-    ap.add_argument("--poi-cache", default="osm_poi_cache.json")
+    ap.add_argument("--price-audit", type=Path, help="CSV ghi các tin cần đối chiếu đơn vị giá")
+    ap.add_argument("--geocache", default=root / "data/processed/hanoi_osm_street_geocache.csv")
+    ap.add_argument("--poi-cache", default=root / "data/processed/hanoi_osm_poi_cache.json")
     ap.add_argument("--no-network", action="store_true")
     ap.add_argument("--allow-fallback-pois", action="store_true", help="chỉ dùng để thử luồng khi thiếu cache OSM")
     ap.add_argument("--geocoder-domain", help="tên máy chủ Nominatim tự quản lý hoặc đã cấp quyền xử lý hàng loạt")
@@ -354,7 +410,8 @@ def main():
     df = pd.read_csv(a.input, encoding="utf-8-sig")
     print(f"Đọc {len(df):,} dòng | nguồn: {df['source'].value_counts().to_dict()}")
 
-    print("\n[1] Làm sạch cơ bản"); df = clean_basic(df)
+    price_audit = []
+    print("\n[1] Làm sạch cơ bản"); df = clean_basic(df, price_audit)
     if df.empty:
         raise ValueError("Không còn tin hợp lệ sau bước làm sạch.")
     df["holdout_anchor_at"] = df["collected_at"].max()
@@ -378,6 +435,11 @@ def main():
     cols.extend(column for column in ("published_at", "dataset_retrieved_at", "collection_recorded_at") if column in df)
     a.output.parent.mkdir(parents=True, exist_ok=True)
     df[cols].to_csv(a.output, index=False, encoding="utf-8-sig")
+    if a.price_audit is not None:
+        a.price_audit.parent.mkdir(parents=True, exist_ok=True)
+        columns = ["input_row", "source", "Title", "area_m2", "original_price_per_m2",
+                   "title_price_per_m2", "kept_price_per_m2", "status"]
+        pd.DataFrame(price_audit, columns=columns).to_csv(a.price_audit, index=False, encoding="utf-8-sig")
 
     span = df["holdout_anchor_at"].iloc[0] - df["collected_at"].min()
     weeks = df["collected_at"].dt.to_period("W-SUN").nunique()

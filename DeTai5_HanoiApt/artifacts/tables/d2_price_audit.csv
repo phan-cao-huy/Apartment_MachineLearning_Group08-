@@ -1,0 +1,355 @@
+﻿input_row,source,Title,area_m2,original_price_per_m2,title_price_per_m2,kept_price_per_m2,status
+864,kaggle_batdongsan_2024,"Tôi bán căn 2PN toà i5, BC Đông Bắc, BG full đồ như hình,miễn dịch vụ, giá 3,58 tỷ có thương lượng",55.0,0.06509090909090909,65.0909090909091,65.0909090909091,scale_corrected
+1793,kaggle_batdongsan_2024,"Bán dự án xây dựng chung cư cao cấp 1,5 ha, gồm 4 tòa CC & thương mại, 10 căn biệt thự. Giá 600 tỷ",15.0,40000.0,40000.0,,quarantined
+2199,kaggle_batdongsan_2024,"Bán căn hộ 2PN Mipec City View, 42 triệu VND, 45m2, view đẹp tại Kiến Hưng, Hà Đông, HN",45.0,0.9333333333333333,0.9333333333333333,,quarantined
+3020,huggingface_vietnam_real_estates,Mở bán Tòa HH01 dự án KEPLER tặng ngay 100 tr cho 200 khách booking sớm nhất & CK lên đến 10.5%,78.0,1.0384615384615385,,,quarantined
+3349,huggingface_vietnam_real_estates,"Bán CC Kosmo Tây Hồ, 100 triệu, 78m2 full nội thất cao cấp",78.0,1.2820512820512822,1.2820512820512822,,quarantined
+3427,huggingface_vietnam_real_estates,[Tặng Nội Thất 400tr] Bán Căn Chung Cư Cao Cấp Gaden City Lô Góc - Hướng Mát - Hỗ trợ 3 bên,128.0,0.4765625,,,quarantined
+3920,huggingface_vietnam_real_estates,"Chính chủ bán CĂN GÓC hiếm giá hời CT4 Mỹ Đình-Sông Đà, ban công vòng cung view rộng. 4PN+1, 3wc",197.0,0.29949238578680204,,,quarantined
+4039,huggingface_vietnam_real_estates,Bán căn hộ Galia Hanoi - Cửa ngõ phía Nam Hà Nội | Sổ đỏ lâu dài view hồ full nội thất cao cấp,45.0,1.5555555555555556,,,quarantined
+4134,huggingface_vietnam_real_estates,"Mở bán quỹ căn giá tốt, chiết khấu cao từ CDT Khai Sơn. Hỗ trợ vay 70% LS ưu đãi 0% từ 15-21 tháng",101.0,0.6732673267326733,,,quarantined
+4186,huggingface_vietnam_real_estates,"Bố vợ cần bán căn hộ Studio 34m2 tòa S105 Vin Ocean Park . Giá 1.75 tỷ, tầng trung đẹp",34.0,0.051470588235294115,51.470588235294116,51.470588235294116,scale_corrected
+4429,huggingface_vietnam_real_estates,"CĐT mở bán quỹ hàng VIP siêu đẹp tại dự án The Matrix One 2. Chiết khấu lên tới 18,8%. Giá 116tr/m",130.0,0.8461538461538461,,,quarantined
+4482,huggingface_vietnam_real_estates,"Chính chủ bán nhanh CHCC Imperia Garden 3PN 110,9m2 full nội thất LHCC [phone_number]",110.9,937.7817853922452,,,quarantined
+5344,huggingface_vietnam_real_estates,"Bán CC KĐT 54 Hạ Đình giá 56 triệu VND, 89.4m2, 2PN, 2WC, view đẹp",89.4,0.6263982102908277,0.6263982102908277,,quarantined
+5468,huggingface_vietnam_real_estates,"Bán căn hộ chung cư Eurowindow 2 phòng ngủ diện tích 68m full đồ giá :3,650tỷ lh [phone_number]",67.6,0.05399408284023669,53.99408284023669,53.99408284023669,scale_corrected
+5506,huggingface_vietnam_real_estates,"Bán căn hộ studio Vinhomes D'Capital, căn hộ tòa C2, hướng Đông Nam, giá hợp lý",43.0,2800.0,,,quarantined
+5544,huggingface_vietnam_real_estates,Bán căn hộ 2 ngủ 62.9m2 thông thủy - tòa the paris 6 - vinhomes ocean park1 - gia lâm - hà nội,62.9,0.9220985691573927,,,quarantined
+5827,huggingface_vietnam_real_estates,"Chính chủ bán nhà tập thể tầng 1 tôn đức thắng, thịnh hào, sổ gần 60m, sd 70m, ô tô đỗ cửa",70.0,627.1428571428571,,,quarantined
+5840,huggingface_vietnam_real_estates,Chuyển nhượng căn hộ 2 phòng ngủ lumiere evergreen vinhomes smart city,70.0,0.08142857142857143,,,quarantined
+6464,huggingface_vietnam_real_estates,"Bán CC Masteri Waterfront, 77 triệu, 62m2, 2PN, 1VS, Q.Gia Lâm, HN, Chính chủ, giá cực chất",62.0,1.2419354838709677,1.2419354838709677,,quarantined
+6713,huggingface_vietnam_real_estates,"Bán căn hộ chung cư 101 Láng Hạ, 163m2 ,3pn full giá mềm",164.0,0.47560975609756095,,,quarantined
+7414,huggingface_vietnam_real_estates,"Penthouse thông tầng 22-23 D. Le Pont Dor Hoàng Cầu 378m2 và 406m2 view hồ, Giá chỉ 113tr/m2 sổ đỏ",400.0,0.2825,,,quarantined
+7424,huggingface_vietnam_real_estates,Chị gái cần bán gấp căn hộ 3PN góc siêu VVIP tại The Grand Hà Nội 177.8m2 - 125 tỷ,177.8,703.037120359955,703.037120359955,703.037120359955,corroborated_high_price
+7515,huggingface_vietnam_real_estates,Duy Nhất! Bán Nhanh Căn hộ 3PN The Grand Hàng Bài - Full NT Giá tốt nhất! Cập nhật rổ hàng T6/2025,152.0,605.2631578947369,,,quarantined
+7573,huggingface_vietnam_real_estates,Chính thức mở bán quỳ căn đầu tiên của galia - hoàng mai - hà nội,66.0,1.0606060606060606,,,quarantined
+7582,huggingface_vietnam_real_estates,"Bán căn hộ 1,5 ngủ Vinhomes Dcap, view đẹp nhất khu. 4,1 tỷ",50.0,1.6,82.0,,quarantined
+7873,huggingface_vietnam_real_estates,Siêu vip! Bán căn hộ The Grand Hanoi - 22 Hàng Bài - DT 151m2 - full NT 6 sao - LH [phone_number]!,151.0,596.0264900662252,,,quarantined
+7964,huggingface_vietnam_real_estates,"Bán CC 3PN 2WC 96,8m2 tại Chung cư The Senique Hanoi, 66 triệu VND",96.8,0.6818181818181819,0.6818181818181819,,quarantined
+8120,huggingface_vietnam_real_estates,"Tôi chính chủ bán gấp 4Pn 12,7 tỷ Royal City Nguyễn Trãi",132.0,0.0946969696969697,96.21212121212122,94.6969696969697,scale_corrected
+8160,huggingface_vietnam_real_estates,"Bán căn hộ Lạc Hồng Westlake Phú Thượng, Tây Hồ, 2 PN, giá 58,5 tỷ, sẵn sổ",77.0,759.7402597402597,759.7402597402597,759.7402597402597,corroborated_high_price
+8165,huggingface_vietnam_real_estates,"Sẵn sổ bán cc 3PN, 2WC 2BC, 133.6m2 tại nhà C6 khối 1 kđt Mỹ Đình 1, Nam Từ Liêm",133.6,0.37425149700598803,,,quarantined
+8243,huggingface_vietnam_real_estates,"Cần bán gấp căn hộ N04, 94m2, 2 ngủ 2 vệ sinh, ban công Đông Bắc rất thoáng, full nội thất đẹp",94.0,0.9042553191489362,,,quarantined
+8284,huggingface_vietnam_real_estates,"Mở bán căn hộ chung cư cao cấp Galia Yên Sở, cạnh tòa The One Gamuda. Tổng CK lên tới 19%",66.0,1.0606060606060606,,,quarantined
+8286,huggingface_vietnam_real_estates,Mở bán CH CC cao cấp Galia Yên Sở Hoàng Mai.Tổng CK lên tới 19% LH ngay [phone_number] để được tư vấn,66.0,1.0606060606060606,,,quarantined
+8667,huggingface_vietnam_real_estates,"Quỹ 200 căn chuyển nhượng chính chủ Sola Park, Victoria diện tích từ 1N-2PN-3PN, thủ tục nhanh gọn",43.0,1.627906976744186,,,quarantined
+8695,huggingface_vietnam_real_estates,"Chính chủ bán căn hộ chung cư cánh đồng mơ Hai Bà Trưng , vị trí sát vách time city",99.0,0.5353535353535354,,,quarantined
+8888,huggingface_vietnam_real_estates,"Bán CH 3PN The Matrix One, 115 triệu,130m2, nội thất đẹp Lê Quang Đạo, Mễ Trì, Nam Từ Liêm, Hà Nội",130.0,0.8846153846153846,0.8846153846153846,,quarantined
+9088,huggingface_vietnam_real_estates,"Bán CC QMS Top Tower, 81 triệu, 67m2, 2PN, 2WC, chính chủ",67.0,1.208955223880597,1.208955223880597,,quarantined
+9768,huggingface_vietnam_real_estates,Chính chủ gửi Bán nhanh căn hộ 3 ngủ tại CT8 Dương Nội Diện tích 86m nhà full đồ từ A_Z đồ mới tinh,86.0,0.05232558139534884,,,quarantined
+9902,huggingface_vietnam_real_estates,Vợ chồng em bán CH hoa hậu đẹp nhất Học Viện Quốc Phòng-3PN-136m2.Căn góc view hồ.Giá 9tỷ3 rẻ nhất.,136.0,0.5147058823529411,,,quarantined
+10285,huggingface_vietnam_real_estates,"Bán căn 02 Ngủ Kosmo Tây Hồ DT 74m2-84m2-87m2-96m2, tầng View đẹp, giá bán hợp lý chỉ từ nhỉnh 7 tỷ",84.0,0.08333333333333333,83.33333333333333,83.33333333333333,scale_corrected
+10403,huggingface_vietnam_real_estates,"Bán CC 1PN, 1WC, 45m2 tại Xuân Thủy, Mai Dịch, Cầu Giấy, 150 triệu VND",45.0,3.3333333333333335,3.3333333333333335,,quarantined
+10821,huggingface_vietnam_real_estates,"Bán gấp căn hộ chung cư cao cấp Hateco Laroma, 101m2, 2PN, tầng cao nội thất xịn, 12 tỷ. [phone_number]",101.0,11500.0,118.81188118811882,,quarantined
+10916,huggingface_vietnam_real_estates,"Bán 2N1Vs - Xuân Mai Dương Nội - tầng trung , hướng mát",51.0,0.060784313725490195,,,quarantined
+11101,huggingface_vietnam_real_estates,"Bán căn hộ Sky City 88 Láng Hạ. DT 112m2, 2PN, 2WC. Full đồ, tầng cao thoáng. 10.5 tỷ. full đồ",112.0,0.09375,93.75,93.75,scale_corrected
+11342,huggingface_vietnam_real_estates,"Bán căn góc 3 ngủ, 95m2, Hà Nội Homeland giá bán nhỉnh 5,4 tỷ",94.0,5400.0,57.4468085106383,,quarantined
+11713,huggingface_vietnam_real_estates,Cần bán căn hộ hạng sang tại lumière cổ loa ra mắt tháng 7/2025 giá dự kiến từ 150 triệu/m2,43.0,3.488372093023256,150.0,,quarantined
+12085,huggingface_vietnam_real_estates,"Bán căn hộ khai sơn city - 101m -3 ngủ - hướng đông nam mát nhìn đối diện vườn hoa khai sơn 7,78ty",101.0,0.07702970297029703,77.02970297029702,77.02970297029702,scale_corrected
+12105,huggingface_vietnam_real_estates,Siêu vip! Bán căn hộ The Grand Hanoi - 22 Hàng Bài - DT 151m2 - full NT 6 sao - LH [phone_number],151.0,596.0264900662252,,,quarantined
+12164,huggingface_vietnam_real_estates,Siêu vip! Bán căn hộ The Grand Hanoi - 22 Hàng Bài - DT 151m2 - full NT 6 sao - LH,151.0,596.0264900662252,,,quarantined
+14130,huggingface_vietnam_real_estates,Bán căn CC Osaka complex 48 Ngọc Hồi 56m2 giá chỉ 3.5tỷ,56.0,0.0625,62.5,62.5,scale_corrected
+14435,huggingface_vietnam_real_estates,Cần bán căn hoa hậu đẹp số 1 The Grand Hàng Bài,178.0,702.2471910112359,,,quarantined
+14650,huggingface_vietnam_real_estates,"Bán căn hộ 3PN view đẹp tại Khu đô thị Mỹ Đình II, 6,6 triệu VND, 92m2",92.0,0.07173913043478261,0.07173913043478261,,quarantined
+15015,huggingface_vietnam_real_estates,"Bán căn hộ 3PN, 2WC, 105m2 tại Sun Feliza Suites, 180 triệu, Cầu Giấy, Hà Nội, đẹp, nhiều tiện ích",105.0,1.7142857142857142,1.7142857142857142,,quarantined
+15153,huggingface_vietnam_real_estates,"Bán CC Galia Hanoi, 30 tỷ, 45m2, 1PN, 1WC, giá ưu đãi bao đẹp",45.0,666.6666666666666,666.6666666666666,666.6666666666666,corroborated_high_price
+15427,huggingface_vietnam_real_estates,Bán căn 1N +48m thông thủy giá chỉ 2 tỷ 550 thu net Full nội thất sịn sò tầng trung Lh:[phone_number],48.0,531.25,41.666666666666664,,quarantined
+15428,huggingface_vietnam_real_estates,"Bán gấp! CHCC M3M4 Nguyễn Chí Thanh 155m2, 3PN, 3BC, full nội thất, căn góc nhiều ánh sáng giá rẻ",155.0,0.41935483870967744,,,quarantined
+15955,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+16127,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+16340,huggingface_vietnam_real_estates,Siêu Hot Căn Góc 3Ngủ The Nine Full Kính Giá Tốt Nhất Toà,103.0,0.9805825242718447,,,quarantined
+16553,huggingface_vietnam_real_estates,"Chính thức mở bán noxh kim chung đông anh, giá chỉ từ 18,4 triệu/m hỗ trợ hồ sơ miễn phí từ a-z",59.0,0.311864406779661,0.311864406779661,,quarantined
+16741,huggingface_vietnam_real_estates,Bán gấp xuất ngoại giao CK 19%GTCH trục CH10 68m2 ban công Đông Nam bàn giao full nội thất cao cấp,68.0,1.0588235294117647,,,quarantined
+17222,huggingface_vietnam_real_estates,"Cần bán căn góc 3PN 91m2 tầng đẹp hướng mát nhận nhà luôn, giá rẻ bán nhanh, tiện ích đầy đủ",91.0,0.5714285714285714,,,quarantined
+17310,huggingface_vietnam_real_estates,Siêu vip! Bán căn hộ The Grand Hanoi - 22 Hàng Bài - DT 151m2 - full NT 6 sao - LH,151.0,596.0264900662252,,,quarantined
+17607,huggingface_vietnam_real_estates,Siêu vip! Bán căn hộ The Grand Hanoi - 22 Hàng Bài - DT 151m2 - full NT 6 sao - LH [phone_number],151.0,596.0264900662252,,,quarantined
+17679,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+17761,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+17791,huggingface_vietnam_real_estates,"Chính chủ bán căn hộ ô góc thoáng 2n2vs tòa B11A Nam Trung Yên, giá 4 tỉ. Lh: [phone_number]",61.4,1.0586319218241043,,,quarantined
+18012,huggingface_vietnam_real_estates,Duy nhất! Bán căn hộ siêu sang 3PN căn góc Vòng Cung - View Tràng Tiền Plaza - rẻ nhất thị trường,178.0,758.4269662921348,,,quarantined
+18166,huggingface_vietnam_real_estates,"Chính Chủ Bán Căn Hộ 2PN Tòa Zurich 3, Hướng Đông Nam, View Đẹp, Giá Tốt Chỉ 57 Triệu/m²",66.5,0.8571428571428571,57.0,,quarantined
+18379,huggingface_vietnam_real_estates,"Quỹ căn chung cư bán lại tại Jade Square, giá hợp đồng chỉ 35tr/m2. Hàng hiếm số lượng có hạn",70.0,0.5,,,quarantined
+18799,huggingface_vietnam_real_estates,"Bán căn 5PN Duplex Mandarin Garden, Hoàng Minh Giám, Cầu Giấy 267m2, full đồ, sổ đỏ, LH [phone_number]",266.4,998.4984984984986,,,quarantined
+19268,huggingface_vietnam_real_estates,Bán căn hộ chung cư tầng 8 toà văn phòng TƯ Đảng số 44 Ngõ 260 Đội Cấn.,95.0,1.2526315789473683,,,quarantined
+19704,huggingface_vietnam_real_estates,"VIP bán nhanh 1PN cực vip tại T11 view nhạc nước, full nội thất mới đẹp giá chỉ 4T799 LH [phone_number]",53.0,90547.16981132075,,,quarantined
+19763,huggingface_vietnam_real_estates,"Chính chủ bán căn góc 104,4m2 Golden Palm Lê Văn Lương, 3n2vs, full đồ, ban công Đông Nam rất hiếm",104.4,0.814176245210728,,,quarantined
+20941,huggingface_vietnam_real_estates,"GÍA TỐT NHẤT! Qũy CH cần bán chung cư E2 Chelsea 48 Trần Kinh Xuyến, DT 60-120m2 giá từ 86tr/m2",60.0,1.4166666666666667,,,quarantined
+22052,huggingface_vietnam_real_estates,"Bán gấp Căn hộ chung cư 3PN, 2WC, 105m2 tại Capital Elite, 90 triệu VND",105.0,0.8571428571428571,0.8571428571428571,,quarantined
+22172,huggingface_vietnam_real_estates,"Chính chủ đi công tác cần bán gấp căn hộ 125m2 view hồ, hướng mát, nội thất xịn đẹp, tâm huyết",125.0,0.136,,,quarantined
+22185,huggingface_vietnam_real_estates,"Bán Gấp căn hộ chung cư view đẹp, tầng trung tại Bình Minh Garden, 4,7 tỷ , 75 m2, 2PN, 2WC",75.0,0.8,62.666666666666664,,quarantined
+22375,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+22818,huggingface_vietnam_real_estates,"Bán Căn Hộ Cao Cấp Hướng Đông Nam Trung Tâm Hà Đông View Đẹp, Giá Tốt, Vay 0%",118.0,0.7288135593220338,,,quarantined
+22856,huggingface_vietnam_real_estates,"Bán nhanh CH chung cư 219 Trung Kính, 71m2, 2PN, 2wc CH vuông, full đồ TK cao cấp giá 5.950",71.0,838.0281690140845,,,quarantined
+23325,huggingface_vietnam_real_estates,"Bán CC Rose Town, Ngọc Hồi, 5,7 triệu, 90m2, 3PN, 2WC siêu hot",90.0,0.06333333333333334,0.06333333333333334,,quarantined
+23363,huggingface_vietnam_real_estates,"Chính chủ cần bán căn Dual key 140m2 x 4 ngủ, View hồ, ban công Đông Nam cực thoáng, giá 10 tỷ",140.0,0.07142857142857142,71.42857142857143,71.42857142857143,scale_corrected
+24938,huggingface_vietnam_real_estates,"Bán căn hộ Lumi Hanoi, 80 triệu, 96m2, 3PN, 2WC ký trực tiếp Chủ đầu tư. Hỗ trợ bank 70%",96.0,0.8333333333333334,0.8333333333333334,,quarantined
+25002,huggingface_vietnam_real_estates,The Grand HN - 3PN Rẻ nhất thị trường - Đơn giá chỉ 600tr/m2. 151m2 giá chỉ 90 tỷ. Xem nhà 24/7,151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+25200,huggingface_vietnam_real_estates,"HOTTT, Chính chủ thiện chí bán căn CC KOSMO, 02 phòng ngủ, full đồ nội thất, giá bán đầu 7 tỷ",87.0,0.08045977011494253,80.45977011494253,80.45977011494253,scale_corrected
+25315,huggingface_vietnam_real_estates,"Bán căn hộ siêu sang - The Grand Hà Nội, Hoàn Kiếm - đỉnh cao vị trí và đẳng cấp quốc tế",152.0,644.7368421052631,,,quarantined
+25679,huggingface_vietnam_real_estates,"Cần bán căn hộ 113m2- 3PN2WC- Giá 13,9 tỷ, sổ đỏ chính chủ tại Park Kiara. [phone_number]",112.0,0.12410714285714286,124.10714285714286,124.10714285714286,scale_corrected
+25710,huggingface_vietnam_real_estates,"Mở bán căn hộ chung cư cao cấp Lumière Prime Hills - Cổ Loa View Hồ Tây, Cầu Nhật Tân giá cực tốt",46.2,0.10714285714285714,,,quarantined
+25959,huggingface_vietnam_real_estates,Chuyển công tác sát nhập cần bán căn 3PN chung cư Seasons Avenue giá rẻ nhất thị trường,100.0,0.65,,,quarantined
+26764,huggingface_vietnam_real_estates,"Độc quyền bán căn 3PN 125m2 tầng 27 toà Luxe, view bộ ngoại giao. Chiết khấu 3,4 tỷ",121.0,1.0082644628099173,,,quarantined
+27043,huggingface_vietnam_real_estates,"Bán chung cư xuân mai complex dương nội, 62m 2n giá 3 tỷ. Gấp",62.0,0.05806451612903226,48.38709677419355,,quarantined
+27191,huggingface_vietnam_real_estates,"Bán căn hộ chung cư CT4Bx2 Tây nam Linh Đàm, Hà Nội 69m2 bao gồm 2pm 4,25 tỷ có bớt",69.0,0.06159420289855073,61.594202898550726,61.594202898550726,scale_corrected
+27335,huggingface_vietnam_real_estates,Quỹ căn chuyển nhượng cc long biên căn 2pn và 3pn rẻ nhất tháng 07 - cam kết báo giá chuẩn 100%!!!,88.0,0.6818181818181818,,,quarantined
+27397,huggingface_vietnam_real_estates,"gia đình bán gấp căn 3 + 1 ngủ victoria vinhomes smartcity , 83,3m2 . 5.8 tỷ LH [phone_number]",83.3,0.8403361344537815,69.62785114045619,,quarantined
+27664,huggingface_vietnam_real_estates,Chính chủ cần bán gấp căn hộ tòa ct8d dt 120m2 căn góc dương nội giá 5 tỷ xy nhỏ,120.0,0.4166666666666667,41.666666666666664,41.66666666666667,scale_corrected
+27987,huggingface_vietnam_real_estates,"chính chủ muốn bán căn hộ 36m2 chung cư Đại Thanh, Hà Nội, 1 phòng ngủ [Lan[phone_number]]",36.16,1.0370575221238938,,,quarantined
+28179,huggingface_vietnam_real_estates,Quỹ 200 căn chuyển nhượng 1PN-4PN Duplex Penthouse Lumi Hanoi giá tốt,54.0,1.3888888888888888,,,quarantined
+28418,huggingface_vietnam_real_estates,"Bán nhanh căn hộ 3pn Toà The Crown, Dự án The Grand Hanoi, Hàng Bài, Hoàn Kiếm, Hà Nội [phone_number]",151.0,596.0264900662252,,,quarantined
+28487,huggingface_vietnam_real_estates,"Bán căn 2N2WC chung cư Central Point 219 Trung Kính. Giá 5,95 tỷ",64.0,0.9296875,92.96875,92.96875,scale_corrected
+28958,huggingface_vietnam_real_estates,"Bán nhanh căn hộ 3PN Toà The Crown, dự án The Grand Hanoi, Hàng Bài, Hoàn Kiếm, Hà Nội,",151.0,596.0264900662252,,,quarantined
+30621,huggingface_vietnam_real_estates,"Bán CC 4PN + 2WC tại Sun Feliza Suites, 179 triệu, 90m2, Cầu Giấy, HN, uy tín chỉ với",90.0,1.988888888888889,1.988888888888889,,quarantined
+30682,huggingface_vietnam_real_estates,"Cắt lỗ 20%! Bán căn hộ The Grand Hanoi, DT 151m2, full NT 6 sao, giá tốt nhất dự án",151.0,596.0264900662252,,,quarantined
+31096,huggingface_vietnam_real_estates,Bán gấp căn 4 ngủ chỉ 80tr/m2 toà P2 trục 13 - Trục căn HOT Lumi Hanoi,136.0,0.5882352941176471,,,quarantined
+31563,huggingface_vietnam_real_estates,(GIÁ TỐT) The Diamond Residence chính chủ rao bán căn hộ 120m2 - 3PN - 2WC pháp lý sổ đỏ. Giá 12 tỷ,120.0,1016.6666666666666,100.0,101.66666666666667,scale_corrected
+31796,huggingface_vietnam_real_estates,Bán căn hộ chung cư OCT1 DN1 Bắc Linh Đàm Hoàng Mai,93.0,0.7311827956989247,,,quarantined
+32275,huggingface_vietnam_real_estates,"Bán gấp căn ban công đông bắc, trục đẹp nhất nhì Diamond flower, dt 126m2, giá 90tr/m2",126.0,0.7142857142857143,,,quarantined
+33133,huggingface_vietnam_real_estates,Không có nhu cầu ở Cần chuyển nhượng lại căn 81m trục 04 nhà sẵn nội thất vào ở luôn,81.0,0.053827160493827166,,,quarantined
+33301,huggingface_vietnam_real_estates,Suất ngoại giao căn 3 PN 239m2 chung cư cao cấp Hanoi Signature triết khấu 15% [phone_number],232.0,1.0775862068965518,,,quarantined
+33652,huggingface_vietnam_real_estates,"Bán chung cư 176 Định Công: 70m2 2 ngủ, 2wc lô góc sổ đỏ tiện ích đầy đù, gần Giải Phóng NHỈNH 5 TỶ",70.0,750.0,71.42857142857143,,quarantined
+33746,huggingface_vietnam_real_estates,"Cần bán căn hộ cc New Skyline Văn Quán. 105m2, 2 ngủ + 1 ngủ nhỏ. Mới đẹp. Giá 8.5 tỷ[phone_number]",105.0,0.08095238095238096,80.95238095238095,80.95238095238096,scale_corrected
+34133,huggingface_vietnam_real_estates,"Bán suất ngoại giao CC 2PN2WC tại Tây Nam Hồ Linh Đàm, giá cực tốt 45 triệu VND, 69-91m2 [phone_number]",78.0,0.5769230769230769,0.5769230769230769,,quarantined
+34276,huggingface_vietnam_real_estates,"Bán suất ngoại giao 2PN 2WC Rice City Sông Hồng, 25 triệu VND, 77m2 tại Gia Quất, Long Biên, Hà Nội",77.0,0.3246753246753247,0.3246753246753247,,quarantined
+34814,huggingface_vietnam_real_estates,"Gia đinh bán căn 3 ngủ 105m The Legend 109 Nguyễn Tuân. Giá 10,8 tỷ - LH [phone_number]",105.0,0.10285714285714287,102.85714285714286,102.85714285714288,scale_corrected
+34974,huggingface_vietnam_real_estates,"Bán căn hộ Rice City Long Biên, 13 triệu VND, 70m2, Thượng Thanh, Long Biên, Hà Nội",70.0,0.18571428571428572,0.18571428571428572,,quarantined
+34995,huggingface_vietnam_real_estates,Đặt chỗ 50tr nhận ngay CK khủng 17% - mở bán căn hộ cao cấp khu Nam Hà Nội của CĐT Tân Hoàng Minh,79.0,0.9240506329113924,,,quarantined
+35088,huggingface_vietnam_real_estates,"Mở bán đợt 1, tuyệt phẩm căn hộ cao cấp 5 sao, 2PN 78m2, chiết khấu 17%, bàn giao full nội thất'",78.0,0.9358974358974359,,,quarantined
+35381,huggingface_vietnam_real_estates,"Bán 25 căn VIP tầng đẹp nhất, CK 17%, miễn phí dịch vụ 24 tháng, vay lãi suất 0% 36 tháng, Greenera",79.0,0.9240506329113924,,,quarantined
+36080,huggingface_vietnam_real_estates,Bán căn Studio 35m giá CDT full CK Sun Feliza Suites Cầu Giấy giá 146tr/m,35.0,4.571428571428571,,,quarantined
+36202,huggingface_vietnam_real_estates,"Mở BÁN chung cư mới Ruby Park giá đầu tư chỉ từ 55triệu/m2. Vị trí đẹp, view đẹp..",45.0,1.2222222222222223,55.0,,quarantined
+36423,huggingface_vietnam_real_estates,Bán căn hộ tòa nhà HHA chung cư Tân Tây Đô diện tích 62m 2N2VS giá nhỉnh 3 tỷ LH [phone_number],62.0,3100.0,48.38709677419355,,quarantined
+36607,huggingface_vietnam_real_estates,"Bán CC Rivera Park Hà Nội, giá đầu tư 2 phòng ngủ 2 vệ sinh căn góc 6.9 tỷ view thoáng tầng cao",72.0,0.09583333333333334,95.83333333333333,95.83333333333334,scale_corrected
+36664,huggingface_vietnam_real_estates,"Bán gấp CC 60m2 tại Sun Feliza Suites, ựu kiến 140 triệu/m2, Cầu Giấy, Hà Nội",60.0,2333.3333333333335,140.0,,quarantined
+36666,huggingface_vietnam_real_estates,"Bán căn hộ chung cư cao cấp Sun Feliza Suites - Cầu Giấy, 4PN, 155m, căn góc, tầng cao, view thoáng",155.0,0.8387096774193549,,,quarantined
+36795,huggingface_vietnam_real_estates,"Bán căn hộ chung cư Sun Feliza Suites Cầu Giấy- căn đẹp,giá tốt nhất thị trường,chiết khấu cao nhất",100.0,1.4,,,quarantined
+37260,huggingface_vietnam_real_estates,"Siêu rẻ, bán cắt lỗ căn hộ 75m2 KĐT Xa La, giá chỉ 4 tỷ 350 tỷ. Sổ đỏ. Lh [phone_number]",86.0,505.8139534883721,,,quarantined
+38697,huggingface_vietnam_real_estates,"Bán căn 3PN view hồ tầng trung đẹp nhất dự án TMO GĐ2, full chiết khấu với 13,6 ty. lh [phone_number]",116.0,117810.3448275862,,,quarantined
+38982,huggingface_vietnam_real_estates,Mở bán 2 ngủ - Trục 12-12A-21-22 - Masteri Lakeside - View Hồ Ngọc Trai - Hướng Đông Nam - Tòa U38,66.1,4419.969742813919,,,quarantined
+38983,huggingface_vietnam_real_estates,Mở bán 2 ngủ Góc - Trục 20-15-11- Masteri Lakeside - View Hồ Ngọc Trai - Hướng Đông Nam - Tòa U38,62.4,4259.9358974358975,,,quarantined
+39017,huggingface_vietnam_real_estates,Mở bán 2 ngủ Góc - Trục 20-15-11- Masteri Lakeside - View Hồ Ngọc Trai - Hướng Tây Nam- Tòa U38A,62.4,4459.9358974358975,,,quarantined
+42229,huggingface_vietnam_real_estates,"Tôi cần bán căn hộ 3PN, 128m2, 85 triệu/m2 tại N04 Trần Duy Hưng, ban công thoáng sáng, mát mẻ",128.0,880.0,85.0,,quarantined
+43249,huggingface_vietnam_real_estates,"Nhà đẹp như hình, căn 2n2vs toà IMPERIA- 203 Nguyễn Huy Tưởng,75m2, sẵn sổ_full nội thất.Giá 6tỷ380",74.5,856.3758389261745,,,quarantined
+43919,huggingface_vietnam_real_estates,"Bán gấp căn hộ D'.Le Pont D'or - 36 Hoàng Cầu, DT 110m 3 ngủ đủ đồ giá hấp dẫn",110.0,1.1818181818181819,,,quarantined
+46489,huggingface_vietnam_real_estates,"Bán Căn hộ 3PN, 2WC, 140 triệu, 106m tai Cầu Giấy, Hà Nội - Giá quá tốt",106.0,1.320754716981132,1.320754716981132,,quarantined
+46681,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+46819,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+47838,huggingface_vietnam_real_estates,"Bán căn hộ 3PN góc The Grand 22 - 24 Hàng Bài - Hà Nội, di sản văn hoá giữa lòng thủ đô",177.0,677.9661016949152,,,quarantined
+47839,huggingface_vietnam_real_estates,"Bán suất ngoại giao căn góc siêu vip The Grand Hanoi, dịch vụ huyền thoại của Ritz - Carlton. 3PN",140.0,592.8571428571429,,,quarantined
+48747,huggingface_vietnam_real_estates,"Bán gấp Chung cư Đồng Phát, giá 3,75 tỷ, 65m2, 2PN, tặng nội thất",65.0,576.9230769230769,57.69230769230769,57.69230769230769,scale_corrected
+55880,huggingface_vietnam_real_estates,Bán gấp căn hộ CC 2NG - 63m2 (nguyên bản CĐT) - giá tốt tại The London,63.0,660.3174603174604,,,quarantined
+56967,huggingface_vietnam_real_estates,"Bán tòa căn hộ, văn phòng cao cấp 9 tầng thang máy đường Nguyễn Xiển, mặt tiền 5.4m, giá 27.5 tỷ",50.0,550.0,550.0,550.0,corroborated_high_price
+57142,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+59188,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+60053,huggingface_vietnam_real_estates,"Bán CC 2PN 2WC, 60m2, 18,4 triệu tại Kim Chung, Đông Anh, Hà Nội",60.0,0.30666666666666664,0.30666666666666664,,quarantined
+62775,huggingface_vietnam_real_estates,"Gia đình tôi cần bán 2PN+ 1 phân khu cao cấp 5 tỷ, tầng trung, DTTT: 71,9m2 tiện ích đầy đủ",71.0,718.3098591549295,70.4225352112676,,quarantined
+63086,huggingface_vietnam_real_estates,"Cần bán căn hộ 3PN - Toà A1 Lumière Prime Hill Cổ Loa, phân khúc cao cấp của CĐT Masteri Home",83.3,1.4861944777911165,,,quarantined
+63945,huggingface_vietnam_real_estates,Bán căn 2 phòng ngủ tại dự án SKYLINE WEST giá rẻ nhất dự án. Mua trực tiếp chủ nhà.,92.2,1.6268980477223427,,,quarantined
+64336,huggingface_vietnam_real_estates,Chính chủ bán căn hộ chung cư Centerpoint 27 Lê Văn Lương 69m2 2 ngủ full nội thất 6.7 tỷ,69.0,971.0144927536232,97.10144927536231,97.10144927536233,scale_corrected
+64412,huggingface_vietnam_real_estates,Chị gái bán căn 3PN VVIP BĐS hàng hiệu tại The Grand Hàng Bài Hà Nội 177.8m2 - 125 tỷ,177.8,703.037120359955,703.037120359955,703.037120359955,corroborated_high_price
+67906,huggingface_vietnam_real_estates,Bán chung cư flc Premier parc Đại Mỗ 79m2,79.6,1.5075376884422111,,,quarantined
+69321,huggingface_vietnam_real_estates,"Bán CC đẹp tại Lumi Elite, 90 triệu, 90m2, view đẹp, hot!",90.0,1.1666666666666667,1.0,,quarantined
+70113,huggingface_vietnam_real_estates,Mở bán chung cư Vinhomes Wonder City Đan Phượng - Giá hợp lý - hỗ trợ lãi suất - LH [phone_number],59.0,1.5254237288135593,,,quarantined
+70610,huggingface_vietnam_real_estates,"Bán gấp căn hộ 2PN, 80m2 tại Jade Square, Bắc Từ Liêm, giá tốt 80 triệu VND",80.0,1.0,1.0,,quarantined
+70748,huggingface_vietnam_real_estates,"Bán CC tại Lumi Elite, 105 triệu, 90m2, Tây Mỗ, Nam Từ Liêm, Hà Nội, giá ưu đãi",90.0,1.1666666666666667,1.1666666666666667,,quarantined
+70821,huggingface_vietnam_real_estates,"Bán căn hộ chung cư tại Lumi Elite, 95 triệu, 90m2, 2WC, 3PN, phong thủy tốt",90.0,1.1,1.0555555555555556,,quarantined
+71201,huggingface_vietnam_real_estates,"Bán CC tại Jade Square, 95 triệu, 72m2, Bắc Từ Liêm, Hà Nội",72.0,1.3194444444444444,1.3194444444444444,,quarantined
+71333,huggingface_vietnam_real_estates,"Cần chuyển nhượng căn 3 ngủ đẹp nhất dự án, tầng đẹp giá rẻ nhất ép giá làm việc chính chủ",120.0,1.25,,,quarantined
+71367,huggingface_vietnam_real_estates,"Bán CC 71m2, 95 triệu, 2PN + 2WC tại Handico Complex, Nhân Chính, Thanh Xuân, Hà Nội",71.0,1.3380281690140845,1.3380281690140845,,quarantined
+71424,huggingface_vietnam_real_estates,"Chuyển công tác bán gấp CH 3PN tại Sky City Tower,DT 145m2, full nội thất, BC Đông Nam. Giá 13,5 tỷ",145.0,920.6896551724138,93.10344827586206,92.0689655172414,scale_corrected
+72029,huggingface_vietnam_real_estates,"Bán gấp căn hộ 3 ngủ 99m cc Northen Diamond giá bán 6,6 tỷ",99.0,6600.0,66.66666666666667,66.0,scale_corrected
+72307,huggingface_vietnam_real_estates,"Bán gấp căn hộ chung cư The Lancaster 20 Núi Trúc, 118m2, 3PN,full đồ LH: [phone_number]",118.0,13000.0,,,quarantined
+72481,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+72725,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 90 tỷ có thương lượng",151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+74024,huggingface_vietnam_real_estates,"chủ nhà cần bán CC GoldSilk Complex, Cầu Am, 47,5 tỷ, 78m2, 2PN, 2WC, đẹp xuất sắc, Hà Đông, HN",78.0,608.974358974359,608.974358974359,608.974358974359,corroborated_high_price
+74419,huggingface_vietnam_real_estates,"Chủ nhà cần bán CC GoldSilk Complex, Cầu Am, 47,5 tỷ, 78m2, 2PN, 2WC, đẹp xuất sắc, Hà Đông, HN",78.0,608.974358974359,608.974358974359,608.974358974359,corroborated_high_price
+75207,huggingface_vietnam_real_estates,Lumière bayfront giá từ chủ đầu tư chiết khấu cao giá bán tốt nhất vị trí đẹp nhất,29.0,4.137931034482759,,,quarantined
+78684,huggingface_vietnam_real_estates,Chuyển công tác tôi bán căn 3 phòng ngủ 112m2 cực đẹp tại Hinode City 201 Minh Khai giá tốt,112.0,0.10982142857142858,,,quarantined
+81113,huggingface_vietnam_real_estates,(Sẵn dòng tiền 300tr/tháng) Bán nhanh căn hộ tầng cao đẹp The Grand Hàng Bài 155m2 3PN giá tốt,155.0,645.1612903225806,,,quarantined
+83278,huggingface_vietnam_real_estates,"Bán CC Sun Feliza Suites tại Phạm Hùng, 150 triệu, 68m2, pháp lý đầy đủ",68.0,2.2058823529411766,2.2058823529411766,,quarantined
+83920,huggingface_vietnam_real_estates,"Chỉ từ 2 TỶ Sở hữu ngay căn hộ Studio tại phân khu The Zurich, Vinhomes Ocean Park 1",30.0,2.6666666666666665,66.66666666666667,,quarantined
+84345,huggingface_vietnam_real_estates,"Bán căn hộ chung cư My Đình 1 diện tích 132 m -4 ngủ -2 wc -1 khách -, bếp chủ tặng full nội thất",132.0,6484.848484848485,,,quarantined
+84655,huggingface_vietnam_real_estates,"Bán CC 3PN, 3WC tại Handico Complex, 92 triệu/m2, 80m2, Q. Thanh Xuân, HN giá siêu hời",80.0,1.15,92.0,,quarantined
+85517,huggingface_vietnam_real_estates,Phòng chủ đầu tư mở bán dự án cao cấp kí trực tiếp,118.2,1.3367174280879863,,,quarantined
+85532,huggingface_vietnam_real_estates,Em cần bán căn 2 ngủ nhỏ tại ecolake view 32 đại từ liên hệ: [phone_number],60.0,75000.0,,,quarantined
+86231,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 92 tỷ có thương lượng",151.0,609.2715231788079,609.2715231788079,609.2715231788079,corroborated_high_price
+86536,huggingface_vietnam_real_estates,"Siêu vip! Bán căn hộ The Grand Hanoi, 22 Hàng Bài, DT 151m2, full NT 6 sao, 92 tỷ có thương lượng",151.0,609.2715231788079,609.2715231788079,609.2715231788079,corroborated_high_price
+87390,huggingface_vietnam_real_estates,"Bán CC tại Handico Complex, 95 triệu, 79m2, 2PN, 2WC, giá ưu đãi hàng hiếm",79.0,1.2025316455696202,1.2025316455696202,,quarantined
+89524,huggingface_vietnam_real_estates,"PKD Capital Lumi Hà Nội tổng hợp quỹ hàng chuyển nhượng 3PN, Pent, Duplex đẹp nhất DA giá tốt",106.0,830.188679245283,,,quarantined
+92010,huggingface_vietnam_real_estates,"Bán CC D’. El Dorado, Nguyễn Hoàng Tôn, 3,3 tỷ, 35m2",35.0,3300.0,94.28571428571429,,quarantined
+92038,huggingface_vietnam_real_estates,"Tôi bán căn hộ 68m2 tòa N2D Lê Văn Lương Trung Hòa Nhân Chính, Yên Hòa, giá 5,3 tỷ",68.0,5300.0,77.94117647058823,,quarantined
+92207,huggingface_vietnam_real_estates,Rẻ nhất thị trường 3.05 tỷ nét bán căn 1n 43.6m. đóng tiến độ 2 năm,43.6,699.5412844036697,69.95412844036697,69.95412844036697,scale_corrected
+92306,huggingface_vietnam_real_estates,Chính chủ bán CH Tập thể tại Ngõ Thịnh Hào 1,55.0,1.3454545454545455,,,quarantined
+92308,huggingface_vietnam_real_estates,Bán căn hộ đẳng cấp lô góc the grand hàng bài 178m-3pn-2vs view tràng tiền plaza cực hiếm giá:158tỷ,178.0,887.6404494382023,887.6404494382023,887.6404494382023,corroborated_high_price
+93008,huggingface_vietnam_real_estates,Chính chủ bán căn Góc 07 (122 m) tòa N01T8 ban công Đông Nam view hồ Ngoại Giao Đoàn,122.0,104508.19672131147,,,quarantined
+93292,huggingface_vietnam_real_estates,"Bán TT 4PN 2WC tại Phương Mai, 61 tỷ, 100m2, bao đẹp giá siêu hời",100.0,610.0,610.0,610.0,corroborated_high_price
+93308,huggingface_vietnam_real_estates,"Bán TT 4PN 2WC tại Phương Mai, 61 tỷ, 100m2, bao đẹp giá siêu hời",100.0,610.0,610.0,610.0,corroborated_high_price
+94413,huggingface_vietnam_real_estates,chính chủ bán căn 1PN tầng trung view thoáng chiết khấu 5-13%,48.0,1.3541666666666667,,,quarantined
+94593,huggingface_vietnam_real_estates,"Bán 3 ngủ góc imperia minh khai, tầng cao đồ đẹp nhà mới tinh",98.0,109693.87755102041,,,quarantined
+96087,huggingface_vietnam_real_estates,"Bán căn hộ chung cư An Bình Homeland, 4,7 tỷ, 68m2, 2PN, 2WC tại Dương Nội, Hà Đông, Hà Nội",68.0,727.9411764705883,69.11764705882354,,quarantined
+96801,huggingface_vietnam_real_estates,Chính chủ bán căn 1N tòa A Ruby Park tầng trung view đẹp giá thu cọc về,46.5,1.3440860215053763,,,quarantined
+98241,huggingface_vietnam_real_estates,"Bán căn góc 110m² chung cư Đông Quan full nội thất cao cấp, cạnh Trường Liên cấp FPT!",110.0,8900.0,,,quarantined
+101535,huggingface_vietnam_real_estates,"Chính chủ bán penthouse thông tầng toà S4 Sunshine City. 4PN, 3WC. Full đồ, ban công ĐN. [phone_number]",334.0,1583.8323353293413,,,quarantined
+102469,huggingface_vietnam_real_estates,"Bán căn hộ vip tập thể thọ lão - hai bà trưng ,60m, 3.9 tỷ",60.0,1.0833333333333333,65.0,,quarantined
+103195,huggingface_vietnam_real_estates,Bán căn hộ the grand hàng bài 178m lô góc view tràng tiền plaza giá: 165 tỷ đẳng cấp thượng lưu,160.0,1062.5,1031.25,,quarantined
+104430,huggingface_vietnam_real_estates,"Bán căn hộ 2PN, 2WC tại Thanh Hà Mường Thanh, 2,79 tỷ, 70m2",70.0,39857.142857142855,39.857142857142854,39.857142857142854,scale_corrected
+105245,huggingface_vietnam_real_estates,Bán căn hộ cao cấp 6* lô góc the grand hàng bài 178m-3pn-2vs view tràng tiền plaza giá 150 tỷ,178.0,842.6966292134831,842.6966292134831,842.6966292134831,corroborated_high_price
+105614,huggingface_vietnam_real_estates,"Chính chủ bán gấp CC Dolphin Plaza, 176 m2, 3PN+1, 2WC giá chỉ nhỉnh 12 tỷ, tầng trung giá đẹp!",176.0,696.0227272727273,68.18181818181819,,quarantined
+106998,huggingface_vietnam_real_estates,Bán nhà ở khoa học [] yên lãng láng hạ đống đa hà nội,85.0,541.1764705882352,,,quarantined
+107223,huggingface_vietnam_real_estates,BÁN TẬP THỂ THỌ LÃO 50m sử dụng giá chỉ hơn 2 tỷ,50.0,556.0,40.0,,quarantined
+107577,huggingface_vietnam_real_estates,"BÁN NHÀ Ở KHOA HỌC Địa chỉ: Thụy Khuê, Phường Thụy Khuê, Quận Tây Hồ, Hà Nội",154.0,642.8571428571429,,,quarantined
+108043,huggingface_vietnam_real_estates,"Bán nhà ở khoa học [] lạc long quân, tây hồ tòa nhà 10 tầng sinh lời từ dna đô thị",108.0,731.4814814814815,,,quarantined
+108850,huggingface_vietnam_real_estates,Hiếm !!! Bán căn PENTHOUSE tại chung cư D'. El Dorado Tây Hồ 3 mặt vew hồ Tây sổ đỏ chính chủ,236.0,1.0593220338983051,,,quarantined
+111588,huggingface_vietnam_real_estates,"Bán căn hộ chung cư thuộc Tòa nhà đẳng cấp mặt phố Hàng Bài 178m2, mặt tiền 10m, 168 tỷ ,Hoàn Kiếm",178.0,943.8202247191011,943.8202247191011,943.8202247191011,corroborated_high_price
+112223,huggingface_vietnam_real_estates,"Bán căn hộ chung cư thuộc Tòa nhà đẳng cấp mặt phố Hàng Bài 178m2, mặt tiền 10m, 168 tỷ ,Hoàn Kiếm",178.0,943.8202247191011,943.8202247191011,943.8202247191011,corroborated_high_price
+112337,huggingface_vietnam_real_estates,Bán căn 3 ngủ 89m2 rẻ nhất Sunshine City - không view tâm linh - hàng ngon cho các nhà đầu tư,89.0,1028.0898876404494,,,quarantined
+112452,huggingface_vietnam_real_estates,"Bán căn hộ quý tộc The Grand Hà Nội, 178m2, 169 tỷ, 22 Hàng Bài, sổ đỏ cc, full nội thất siêu sang.",178.0,949.438202247191,949.438202247191,949.438202247191,corroborated_high_price
+112597,huggingface_vietnam_real_estates,Chính chủ bán nhanh căn tầng trung 3 ngủ 2wc full nội thất hiện đại ở Lidaco 19 Đại từ Giải phóng,80.0,787.5,,,quarantined
+112763,huggingface_vietnam_real_estates,"Giá chuẩn tôi bán 02 ch 2pn 62m giá 4,1 tỷ - 3pn 96m giá 5,8 tỷ tại cc thăng long capital",62.0,661.2903225806451,,,quarantined
+112888,huggingface_vietnam_real_estates,"Bán căn góc 4pn chung cư Lumi Hà Nội - tòa P2 dt 127m2 ban công ĐN tầng trung đẹp giá chỉ 12,58 tỷ",127.5,986.6666666666666,98.66666666666667,98.66666666666667,scale_corrected
+113101,huggingface_vietnam_real_estates,"Bán Căn hộ 3PN, 2WC, 178m2 tại The Grand Hà Nội, 169 tỷ, Hoàn Kiếm, Hà Nội",178.0,949.438202247191,949.438202247191,949.438202247191,corroborated_high_price
+113135,huggingface_vietnam_real_estates,Chính Chủ Bán Gấp căn 3PN - Full Nội Thất - Đã Có Sổ - Giá Tốt Nhất Thị Trường - Hỗ trợ 24/7,150.0,600.0,,,quarantined
+113142,huggingface_vietnam_real_estates,"Bán Căn hộ 3PN, 2WC, 178m2 tại Phố Hàng Bài, Hàng Bài, Hoàn Kiếm, Hà Nội, 169 tỷ VND",178.0,949.438202247191,949.438202247191,949.438202247191,corroborated_high_price
+113991,huggingface_vietnam_real_estates,"Chính chủ cần bán gấp căn 2n2vs 92m2 tại The Zei, nội thất đầy đủ, có slot oto giá 10 tỉ",92.0,0.10869565217391304,108.69565217391305,108.69565217391305,scale_corrected
+113994,huggingface_vietnam_real_estates,"Tôi chính chủ cần bán gấp căn hộ 3PN2WC 93m2, full nội thất, tầng trung, 12,3 tỷ tại Mỹ Đình Pearl",94.0,0.13085106382978723,130.85106382978722,130.85106382978722,scale_corrected
+114189,huggingface_vietnam_real_estates,"Cần bán căn hộ 4 phòng ngủ vip Vinhomes Gardenia, Hàm Nghi",123.0,0.11869918699186992,,,quarantined
+114343,huggingface_vietnam_real_estates,"Bán CHCC The Grand Hà Nội 152 m2, 3 ngủ, 2 vs full nội thất cao cấp, cách Hồ Gươm 500m, 92 tỷ",152.0,605.2631578947369,605.2631578947369,605.2631578947369,corroborated_high_price
+114577,huggingface_vietnam_real_estates,"Bán CHCC The Grand Hà Nội 152 m2, 3 ngủ, 2 vs full nội thất cao cấp, cách Hồ Gươm 500m, 92 tỷ",152.0,605.2631578947369,605.2631578947369,605.2631578947369,corroborated_high_price
+114816,huggingface_vietnam_real_estates,"Chính chủ cần bán căn hộ chung cư BMM Xa La tầng trung diện tích 63 m2 gồm 2 phòng ngủ, 1 vệ sinh",64.0,650.0,,,quarantined
+114883,huggingface_vietnam_real_estates,"Bán căn hộ quý tộc The Grand Hà Nội, 178m2, 169 tỷ, 22 Hàng Bài, sổ đỏ cc, full nội thất siêu sang.",178.0,949.438202247191,949.438202247191,949.438202247191,corroborated_high_price
+115002,huggingface_vietnam_real_estates,"Chính chủ cần bán căn hộ chung cư BMM Xa La tầng trung diện tích 63 m2 gồm 2 phòng ngủ, 1 vệ sinh",64.0,650.0,,,quarantined
+116469,huggingface_vietnam_real_estates,"Chính chủ bán 04 ch 1pn giá từ 4tỷ - 2pn giá từ 4,8 tỷ - 3 pn giá từ 6,2tỷ giá giao dịch trong tuần",64.0,750.0,,,quarantined
+117341,huggingface_vietnam_real_estates,Chuyển nhượng căn góc 3PN 105m2 Imperia Sky Garden 423Minh Khai GIÁ TỐT-LH em Hoàng Anh: [phone_number],105.0,957.1428571428571,,,quarantined
+118032,huggingface_vietnam_real_estates,"Bán CC The Emerald, Mỹ Đình 1, Nam Từ Liêm, Hà Nội, 102 triệu, 99m2",99.0,1.0303030303030303,1.0303030303030303,,quarantined
+118716,huggingface_vietnam_real_estates,BÁN CĂN HỘ CAO CẤP 6* LÔ GÓC THE GRAND HÀNG BÀI 178M-3PN-2VS VIEW TRÀNG TIỀN PLAZA GIÁ 150 TỶ,178.0,842.6966292134831,842.6966292134831,842.6966292134831,corroborated_high_price
+119937,huggingface_vietnam_real_estates,"Bán căn hộ 6* 22 hàng bài view hồ gươm- tràng tiền. căn góc 3pn, sổ đỏ cc, lh [phone_number]",98.0,867.3469387755102,,,quarantined
+120412,huggingface_vietnam_real_estates,Bán căn hộ Ritz - Carlton hàng hiệu giữa hồ Gươm | The Grand Hanoi - đỉnh cao giới thượng lưu!,178.0,949.438202247191,,,quarantined
+126875,huggingface_vietnam_real_estates,"Quỹ Căn Chuyển Nhượng Jade Square Giá Tốt Nhất Thị Trường, tầng đẹp, có hỗ trợ vay ngân hàng",72.0,1.25,,,quarantined
+128311,huggingface_vietnam_real_estates,"Bán nhà mặt phố Trần Phú, 70m2 giá 42 tỷ, quận Ba Đình, lô góc, vị trí vàng, LH [phone_number]",70.0,600.0,600.0,600.0,corroborated_high_price
+132350,huggingface_vietnam_real_estates,"Mở bán 2 tòa Lumiere Cổ Loa cuối cùng dịch vụ 5 sao vận hành JW Marriot, booking đặt sớm căn 1 ngủ",48.0,4.583333333333333,,,quarantined
+132482,huggingface_vietnam_real_estates,Bán căn hộ cao cấp dự án 22 - 24 hàng bài hoàn kiếm hà nội. DT. 151m. Giá 89 tỷ chủ thiện chí bán,151.0,589.4039735099337,589.4039735099337,589.4039735099337,corroborated_high_price
+132530,huggingface_vietnam_real_estates,Bán căn hộ cao cấp dự án 22 - 24 hàng bài hoàn kiếm hà nội. DT. 151m. Giá 89 tỷ chủ thiện chí bán,151.0,589.4039735099337,589.4039735099337,589.4039735099337,corroborated_high_price
+132783,huggingface_vietnam_real_estates,Tôi bán cho người nhà căn 90m2 thiết kế 3PN2WC Galia tầng đẹp giá 6.9 tỷ được chọn phương án tt,90.0,7.741111111111111e-05,76.66666666666667,77.41111111111111,scale_corrected
+133765,huggingface_vietnam_real_estates,Duy nhất! Bán nhanh căn hộ 3PN The Grand Hàng Bài - Full NT giá tốt nhất! Cập nhật rổ hàng T10/2025,152.0,605.2631578947369,,,quarantined
+134590,huggingface_vietnam_real_estates,Bán căn hộ Pentstudio 699 Lạc Long Quân diện tích: 58; 76; 90m2 full nội thất rẻ nhất thị trường.,76.0,1013.1578947368421,,,quarantined
+135382,huggingface_vietnam_real_estates,"Chính chủ bán chung cư cao cấp - The Grand Hàng Bài, full nội thất",151.0,619.205298013245,,,quarantined
+137312,huggingface_vietnam_real_estates,Chính chủ chuyển nhượng căn hộ 76 - 82m2 The Queen giá 90tr/1m2,76.0,1184.2105263157894,,,quarantined
+140367,huggingface_vietnam_real_estates,"BÁN CĂN HỘ 6* 22 HÀNG BÀI VIEW HỒ GƯƠM- TRÀNG TIỀN. CĂN GÓC 3PN, SỔ ĐỎ CC, LH",98.0,867.3469387755102,,,quarantined
+140680,huggingface_vietnam_real_estates,"Cần bán căn hộ GoldSeason, 80m2, 2 ngủ 2 vệ sinh, đầy đủ nội thất, full nội thất, nhà mới đẹp",80.0,1.0625,,,quarantined
+140879,huggingface_vietnam_real_estates,"Bán Căn hộ 3PN, 2WC, 178m2 tại The Grand Hà Nội, 169 tỷ, Hoàn Kiếm, Hà Nội",178.0,949.438202247191,949.438202247191,949.438202247191,corroborated_high_price
+141117,huggingface_vietnam_real_estates,Bán căn hộ chung cư diện tích 96 m2,96.0,1.2291666666666667,,,quarantined
+141174,huggingface_vietnam_real_estates,"Bán căn 1N 42,9m2 dự án Kepler Hà Đông, ký trực tiếp với CĐT, vị trí đắc địa, sổ hồng lâu dài",42.9,2.5641025641025643,,,quarantined
+141492,huggingface_vietnam_real_estates,"Bán căn 1N 42,9m2 dự án Kepler Hà Đông, ký trực tiếp với CĐT, vị trí đắc địa, sổ hồng lâu dài",42.9,2.5641025641025643,,,quarantined
+141735,huggingface_vietnam_real_estates,Cực Hiếm.Bán Căn Hộ chung cư cao cấp 22-24 Hàng Bài 178m vuông Căn Góc Tầng Cao siêu Phẩm cao cấp.,178.0,887.6404494382023,,,quarantined
+142100,huggingface_vietnam_real_estates,Bán căn hộ chung cư 27 Lạc Trung - Căn góc tầng 9 - 88m2 - 2PN - 2WC - 4.5 tỷ - Chính chủ,88.0,0.05113636363636364,51.13636363636363,51.13636363636364,scale_corrected
+142354,huggingface_vietnam_real_estates,"Bán căn hộ trung tâm Đống Đa B14 Kim Liên 81m², 2PN, ban công ĐN, ở ngay, sổ đỏ",82.0,7200.0,,,quarantined
+145704,huggingface_vietnam_real_estates,Cần bán gấp căn 3N 144m2 full đồ The Diamond Riverside giá 14 tỷ có thương lượng LH: [phone_number],144.0,1002.7777777777778,97.22222222222223,,quarantined
+147019,huggingface_vietnam_real_estates,"Vị trí kim cương view Hồ Hoàn Kiếm, DA The Grand Hà Nội, lô góc hiếm bán The Crown đẳng cấp 160 tỷ",180.0,888.8888888888889,888.8888888888889,888.8888888888889,corroborated_high_price
+147254,huggingface_vietnam_real_estates,"Vị trí kim cương view Hồ Hoàn Kiếm, DA The Grand Hà Nội, lô góc hiếm bán The Crown đẳng cấp 160 tỷ",180.0,888.8888888888889,888.8888888888889,888.8888888888889,corroborated_high_price
+149838,huggingface_vietnam_real_estates,Bán căn hộ chung cư cực đẹp - tòa xuân mai complex yên nghĩa - hđ. giá rẻ nhất thị trường.,65.0,653.8461538461538,,,quarantined
+150525,huggingface_vietnam_real_estates,"Bán căn hộ chung cư Ruby Riverside, 100 triệu, 89.5m2, hàng hiếm tại Phúc Đồng, Long Biên, Hà Nội",89.5,1.1173184357541899,1.1173184357541899,,quarantined
+150698,huggingface_vietnam_real_estates,"Bán Căn hộ chung cư Ruby Riverside, 100 triệu, 89.5m2, hàng hiếm tại Phúc Đồng, Long Biên, Hà Nội",89.5,1.1173184357541899,1.1173184357541899,,quarantined
+150956,huggingface_vietnam_real_estates,Chính chủ bán gấp căn 3PN - Full nội thất - Đã có sổ - Giá tốt nhất thị trường - Hỗ trợ 24/7,151.45,594.2555298778475,,,quarantined
+151035,huggingface_vietnam_real_estates,"Độc quyền quỹ căn ngoại giao tầng đẹp giá tốt tòa parc régent parkcity hanoi, chuyển nhượng ngay",111.0,1200.900900900901,,,quarantined
+151269,huggingface_vietnam_real_estates,"Bán gấp căn hộ 3 phòng ngủ Viemco Nguyễn Chánh, vị trí trung tâm, giá tốt",151.0,794.7019867549669,,,quarantined
+151580,huggingface_vietnam_real_estates,Cần bán căn hoa hậu đẹp số 1 The Grand Hàng Bài,151.0,622.5165562913908,,,quarantined
+151744,huggingface_vietnam_real_estates,"Cần tiền bán gấp chung cư B11D Nam Trung Yên,Cầu Giấy 2N2W nhỉnh 6 tỷ nội thất mới sổ đỏ [phone_number]",75.0,6050.0,80.0,,quarantined
+151748,huggingface_vietnam_real_estates,"Cần tiền bán gấp chung cư B10C Nam Trung Yên,Cầu Giấy 74,6M 2N2W nhỉnh 6 tỷ nội thất mới sổ đỏ két",75.0,6050.0,80.0,,quarantined
+151920,huggingface_vietnam_real_estates,BÁN CĂN HỘ ĐẲNG CẤP LÔ GÓC THE GRAND HÀNG BÀI 178M-3PN-2VS VIEW TRÀNG TIỀN PLAZA CỰC HIẾM GIÁ:158TỶ,178.0,887.6404494382023,887.6404494382023,887.6404494382023,corroborated_high_price
+152024,huggingface_vietnam_real_estates,"Bán Căn hộ 3PN, 2WC, 178m2 tại Phố Hàng Bài, Hàng Bài, Hoàn Kiếm, Hà Nội, 169 tỷ VND",178.0,949.438202247191,949.438202247191,949.438202247191,corroborated_high_price
+153330,huggingface_vietnam_real_estates,Xem ngay - The Grand HN - 3PN rẻ nhất - đơn giá chỉ 600tr/m2. 151m2 giá chỉ 90 tỷ. Xem nhà 24/7,151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+153559,huggingface_vietnam_real_estates,"Bán căn hộ tòa B6 Nam Trung Yên, Cầu Giấy, 60m2, 5.25 tỷ, 2PN, 2WC, Sổ đỏ CC, full nội thất đẹp.",60.0,875.0,87.5,87.5,scale_corrected
+154138,huggingface_vietnam_real_estates,Cần bán gấp Duplex chung cư H9 Starlake Tây Hồ Tây 250m2 - 36 tỷ LH [phone_number],101.0,14000.0,356.43564356435644,,quarantined
+154407,huggingface_vietnam_real_estates,Bán toà Apartment- Khách sạn- MP Xuân Diệu- Quảng An- 35 phòng- 240m2- 165 tỷ- hđ thuê 400tr/ tháng,240.0,687.5,687.5,687.5,corroborated_high_price
+154857,huggingface_vietnam_real_estates,"bán nhà 10 tầng 256m2 mặt phố view Hồ Tây trung tâm Tây Hồ, doanh thu gần 600tr/th",256.0,617.1875,,,quarantined
+155108,huggingface_vietnam_real_estates,"CHỦ NHÀ CẮT LÃI BÁN NHANH CĂN 3PN, Giá 9tỷ View Mặt Thoáng 3PN gần Vinhome reverside",89.3,1.2318029115341547,100.78387458006719,,quarantined
+155129,huggingface_vietnam_real_estates,"Chính chủ bán gấp căn 2PN 2WC tòa S2.10 tại Vinhomes Ocean Park Gia Lâm, giá cực tốt 3.92 tỷ, 63m2",63.0,622.2222222222222,62.22222222222222,62.22222222222222,scale_corrected
+155469,huggingface_vietnam_real_estates,"Chính chủ bán toà Apartment View hồ, gara. Vị trí đắc địa lõi Tây Hồ. Dòng tiền ~ 180 triệu/tháng",130.0,530.7692307692307,1.3846153846153846,,quarantined
+155911,huggingface_vietnam_real_estates,"Bán căn hộ tại chung cư Vườn Xuân 71 Nguyễn Chí Thanh, 94m2, 2PN, 2WC, full đồ đẹp",94.0,0.09521276595744681,,,quarantined
+156413,huggingface_vietnam_real_estates,"Bán căn hộ B4 Kim Liên, 100 triệu, 82m2, 2PN, Ban công Đông Nam",82.0,1.2195121951219512,1.2195121951219512,,quarantined
+156449,huggingface_vietnam_real_estates,Bán căn hộ The Grand Hàng bài 178m2 lô góc view Tràng Tiền Plaza giá: 158 tỷ đẳng cấp thượng lưu,178.0,926.9662921348314,887.6404494382023,,quarantined
+156998,huggingface_vietnam_real_estates,"Bán gấp căn hộ 3PN, 2WC tại The Miami - Vinhomes Smart City, 75,2 m2 Hot!",75.2,1.2680851063829788,,,quarantined
+158085,huggingface_vietnam_real_estates,"Bán căn hộ CC Green Park Trần Thủ Độ, 95 triệu, 53m2, 2PN, 2WC, full đồ",53.0,1.7924528301886793,1.7924528301886793,,quarantined
+158310,huggingface_vietnam_real_estates,Bán khách sạn- 10 tầng - MP Hàng Bông - 220m2 - 32 phòng kinh doanh - 160 tỷ,220.0,727.2727272727273,727.2727272727273,727.2727272727273,corroborated_high_price
+158623,huggingface_vietnam_real_estates,"Bán nhanh căn 2 phòng ngủ full nội thất tại Vinhome Ocean Park 1, Gia Lâm, Hà Nội",55.0,1.2363636363636363,,,quarantined
+159210,huggingface_vietnam_real_estates,Duy nhất! Bán căn hộ siêu sang 3PN căn góc Vòng Cung - View Tràng Tiền Plaza - rẻ nhất thị trường,178.0,758.4269662921348,,,quarantined
+159331,huggingface_vietnam_real_estates,"Cần bán gấp! Căn góc chung cư Grandeur Palace 138 Giảng Võ,153m2, 3PN3WC, NT đẹp, sang trọng giá rẻ",153.0,1.2549019607843137,,,quarantined
+159751,huggingface_vietnam_real_estates,"Toà nhà 8 tầng Hồ Tây xe hơi 7 chỗ đỗ trong nhà, cho doanh thu thụ động 400-500tr/tháng chào bán",162.0,592.5925925925926,,,quarantined
+159935,huggingface_vietnam_real_estates,Bán suất ngoại giao rẻ nhất tt LH [phone_number],90.0,1.1666666666666667,,,quarantined
+160090,huggingface_vietnam_real_estates,"Giá cực tốt.Tôi chính chủ chuyển ở liền kề,cần bán gấp căn hộ 3PN, nhà đẹp,còn mới Chung cư The Sun",81.0,8400.0,,,quarantined
+160123,huggingface_vietnam_real_estates,Bán suất ngoại giao rẻ nhất tt LH,90.0,1.1666666666666667,,,quarantined
+160359,huggingface_vietnam_real_estates,"Cắt lỗ 20%! Bán căn hộ The Grand Hanoi, DT 151m2, full NT 6 sao, giá tốt nhất dự án",151.0,596.0264900662252,,,quarantined
+161559,huggingface_vietnam_real_estates,"Giá cực tốt.Tôi chính chủ chuyển ở liền kề,cần bán gấp căn hộ 3PN, nhà đẹp,còn mới Chung cư The Sun",81.0,8000.0,,,quarantined
+161718,huggingface_vietnam_real_estates,Bán nhà vị trí đẹp tại bán đảo quảng an tây hồ,150.0,533.3333333333334,,,quarantined
+162268,huggingface_vietnam_real_estates,"Chính chủ bán toà nhà Ba Đình, phố Liễu Giai, 136.2m2 - 9 Tầng thang máy - Gara 2 ô tô",140.0,642.8571428571429,,,quarantined
+164079,huggingface_vietnam_real_estates,Bán nhanh 10 suất ngoại giao tại chung cư An Bình home land Lê Trọng Tấn Hà Đông,63.0,1.253968253968254,,,quarantined
+165853,huggingface_vietnam_real_estates,"Cần tiền bán gấp 2N1w 55m Full NT Luxury giá chỉ 3,580 tỷ Toà S1.10 Vinhomes Ocean Park Gia Lâm",55.0,6.50909090909091e-05,65.0909090909091,65.0909090909091,scale_corrected
+166147,huggingface_vietnam_real_estates,Em cập nhật những căn hộ đang giao bán từ chủ nhà tòa 30T1 và 30T2 Nam Trung Yên. Giá chỉ từ 85Tr/m,60.0,1.4166666666666667,,,quarantined
+170161,huggingface_vietnam_real_estates,"Bán CC tại C14 - Bộ Công An, 78,8 tỷ, 106m2, 3PN + 3WC, nội thất đầy đủ: [phone_number]",106.0,743.3962264150944,743.3962264150944,743.3962264150944,corroborated_high_price
+172297,huggingface_vietnam_real_estates,Bán căn hộ The Grand Hàng bài 178m2 lô góc view Tràng Tiền Plaza giá: 158 tỷ đẳng cấp thượng lưu,178.0,926.9662921348314,887.6404494382023,,quarantined
+172704,huggingface_vietnam_real_estates,Bán 2 xuất ngoại giao giá rẻ đẹp nhất dự án An Bình Homeland Hà Đông,68.0,1.0588235294117647,,,quarantined
+173121,huggingface_vietnam_real_estates,Xem ngay - The Grand HN - 3PN rẻ nhất - đơn giá chỉ 600tr/m2. 151m2 giá chỉ 90 tỷ. Xem nhà 24/7,151.0,596.0264900662252,596.0264900662252,596.0264900662252,corroborated_high_price
+173122,huggingface_vietnam_real_estates,"Cắt lỗ 20%! Bán căn hộ The Grand Hanoi, DT 151m2, full NT 6 sao, giá tốt nhất dự án",151.0,596.0264900662252,,,quarantined
+173123,huggingface_vietnam_real_estates,Chính chủ bán gấp căn 3PN - Full nội thất - Đã có sổ - Giá tốt nhất thị trường - Hỗ trợ 24/7,151.45,594.2555298778475,,,quarantined
+173922,huggingface_vietnam_real_estates,Duy nhất! Bán căn hộ siêu sang 3PN căn góc Vòng Cung - View Tràng Tiền Plaza - rẻ nhất thị trường,178.0,758.4269662921348,,,quarantined
+175007,huggingface_vietnam_real_estates,Cần bán căn hoa hậu đẹp số 1 The Grand Hàng Bài,151.0,622.5165562913908,,,quarantined
+175469,huggingface_vietnam_real_estates,"Bán CC đẹp xuất sắc tại An Bình City, 8,5 tỷ, 90m2, 3PN, 2WC",90.0,98333.33333333333,94.44444444444444,,quarantined
+176020,huggingface_vietnam_real_estates,Duy nhất! Bán nhanh căn hộ 3PN The Grand Hàng Bài - Full NT giá tốt nhất! Cập nhật rổ hàng T10/2025,152.0,605.2631578947369,,,quarantined
+177326,huggingface_vietnam_real_estates,Bán căn hộ 2PN 86m cạnh tòa Thanh Xuân Complex Lê Văn Thiêm giá 112tr/m,86.0,1.3104651162790697,,,quarantined
+178580,huggingface_vietnam_real_estates,Bán khách sạn mặt phố Gia Ngư Hoàn Kiếm 500m2 13 tầng mặt tiền 20m 1400 tỷ 5sao thuê 50tỷ/năm LHCC,500.0,2800.0,,,quarantined
+180928,huggingface_vietnam_real_estates,"Chính chủ bán căn hộ chung cư tầng trung 67m2, nội thất đầy đủ, 2PN. Giá 140tr/m2",67.0,2.08955223880597,,,quarantined
+183289,huggingface_vietnam_real_estates,"Toà A1 - bán 2 căn 3 ngủ - 88,3 m2 - 8,83 tỷ Vay ngân hàng ân hạn lãi suất 0% tới 2027 - 9,1 tỷ",88.3,100000.0,,,quarantined
+183594,huggingface_vietnam_real_estates,"Bán gấp căn hộ 2PN, 2WC tại Vinhomes D'Capitale, Giá 9,3 tỷ, dt 72m2, Toà C7",72.0,129166.66666666667,129.16666666666666,129.16666666666669,scale_corrected
+183840,huggingface_vietnam_real_estates,"Bán xuất ngoại giao, hàng hiếm ban công đông nam cc Handico Complex 33 Lê Văn Lương 9.x tỷ",82.0,1.3658536585365855,,,quarantined
+185010,huggingface_vietnam_real_estates,"Bán căn hộ cc Sky Central dt: 68m2, 2pn, 2wc, giá bán: 90tr/m2, sổ đỏ chính chủ",68.0,1.3235294117647058,,,quarantined
+185685,huggingface_vietnam_real_estates,"Bán căn 2 ngủ 68m hàng hiếm, view thoáng, tầng trung, 73.6tr/m bao phí sang tên",68.0,1.0823529411764705,,,quarantined
+187519,huggingface_vietnam_real_estates,Mở Bán Dự Án Imperia sky park Nam An Khánh.trực tiếp chủ đầu tư,68.0,1.3529411764705883,,,quarantined
+189029,huggingface_vietnam_real_estates,"Tôi cần bán căn chung cư cc tại 33 Lê Văn Lương, dt: 86m2, 3pn, 2wc, nhà mới bàn giao, giá rẻ!",86.0,1.255813953488372,,,quarantined
+189305,huggingface_vietnam_real_estates,"Bán căn hộ đẹp xuất sắc tại Khu đô thị Kim Văn - Kim Lũ, CT2B GIÁ72 triệu VND, 53.5m2 căn góc sđcc",53.5,1.3457943925233644,1.3457943925233644,,quarantined
+189356,huggingface_vietnam_real_estates,Chính chủ bán căn 3 phòng ngủ tại Lĩnh Nam,112.0,0.5982142857142857,,,quarantined
+190122,huggingface_vietnam_real_estates,"Chính chủ cần bán hết 5 căn hộ Smart City: studio 2,2 tỷ; 1PN+ 3.4tỷ; 2PN-m2-4.15tỷ; 64m-5.1tỷ",55.0,754.5454545454545,,,quarantined
+190358,huggingface_vietnam_real_estates,Bán chung cư đẳng cấp The Grand Hà Nội_Hàng Bài_Hai Bà Trưng DT152m- 3 ngủ view nội khu giá 125 tỷ,152.0,822.3684210526316,822.3684210526316,822.3684210526316,corroborated_high_price
+190506,huggingface_vietnam_real_estates,Bán chung cư đẳng cấp The Grand Hà Nội_Hàng Bài_Hai Bà Trưng DT152m- 3 ngủ view nội khu giá 125 tỷ,152.0,822.3684210526316,822.3684210526316,822.3684210526316,corroborated_high_price
+190708,huggingface_vietnam_real_estates,"Chính Chủ gửi bán Ruby Riverside, 7tỷ 2PN, 2WC, Giá Cực Tốt Cực Hot view hồ harmony",70.2,1.4245014245014245,99.71509971509971,,quarantined
+190768,huggingface_vietnam_real_estates,"Cần bán gấp căn hộ 3n tòa kinh đô 93 lò đúc, hai bà trưng. 116m2, tầng trung, nt đẹp, nhỉnh 13 tỷ.",116.0,116379.31034482758,112.06896551724138,,quarantined
+191057,huggingface_vietnam_real_estates,Mở bán chung cư ct14 - floria hồng hà ecocity. lh:[phone_number],63.0,1.2698412698412698,,,quarantined
+192382,huggingface_vietnam_real_estates,bán căn hộ hindone giá 80tr/1m2 cách trung tâm cầu giấy 5km,70.0,1.5714285714285714,,,quarantined
+192536,huggingface_vietnam_real_estates,Cần bán gấp căn hộ 3pn tại golden palm lê văn lương giá 117tr/m,95.9,1.2200208550573513,,,quarantined
+192704,huggingface_vietnam_real_estates,"Bán suất ngoại giao căn góc 3PN 90m2 tòa Ruby River Side Long Biên giá 95tr/m, rẻ hơn cđt 1,5 tỷ",89.3,1.0638297872340425,16.7973124300112,,quarantined
+194060,huggingface_vietnam_real_estates,Imperia sky park mở bán từ móng,52.5,1.8095238095238095,,,quarantined
+194115,huggingface_vietnam_real_estates,"Bán căn hộ CC tại 908 Quang Trung, 85 triệu, 61m2, 2PN, 2WC, nội thất cơ bản, uy tín chỉ với",61.0,1.3934426229508197,1.3934426229508197,,quarantined
+194145,huggingface_vietnam_real_estates,"Tổng hợp quỹ căn chuyển nhượng tại hateco Apolo Xuân Phương- cách Mỹ Đình, Cầu Giấy 10p di chuyển.",58.0,801.7241379310345,,,quarantined
+195292,huggingface_vietnam_real_estates,"Bán nhanh căn hộ 76m2 view bể bơi giá tốt nhất Seasons Avenue chỉ 6,5 tỷ bao thuế phí",72.0,1.25,90.27777777777777,,quarantined
+196373,huggingface_vietnam_real_estates,"Bán căn hộ CC tại 809 Quang Trung, 85 triệu, 61m2, 2PN, 2WC, nội thất cơ bản, uy tín chỉ với",61.0,1.3934426229508197,1.3934426229508197,,quarantined
+196824,huggingface_vietnam_real_estates,"Bán căn hộ CC tại 908 Quang Trung, 85 triệu, 61m2, 2PN, 2WC, nội thất cơ bản, uy tín chỉ với",61.0,1.3934426229508197,1.3934426229508197,,quarantined
+197577,huggingface_vietnam_real_estates,"Bán gấp căn hộ cao cấp 3PN 2WC, diện tích thông thuỷ 131m2 tại 24 Hàng Bài, The Grand Hà Nội, 86 tỷ",131.0,656.4885496183206,656.4885496183206,656.4885496183206,corroborated_high_price
+197673,huggingface_vietnam_real_estates,"Bán gấp căn hộ cao cấp 3PN 2WC, diện tích thông thuỷ 131m2 tại 24 Hàng Bài, The Grand Hà Nội, 86 tỷ",131.0,656.4885496183206,656.4885496183206,656.4885496183206,corroborated_high_price
+198485,huggingface_vietnam_real_estates,"Bán căn hộ The Melody Complex Ciputra, giá tốt 145 tỷ, 145m2, 8PN, Tây Hồ, Hà Nội",145.0,1000.0,1000.0,1000.0,corroborated_high_price
+199222,huggingface_vietnam_real_estates,Chính chủ cần bán Căn hộ 3 phòng ngủ tại M3 M4 Nguyễn Chí Thanh giá 70 triệu,130.0,0.5384615384615384,,,quarantined
+200102,huggingface_vietnam_real_estates,"Bán căn hộ 67m2 tại Five Star Kim Giang, 6 triệu VND, view đẹp, nhiều tiện ích lh",67.0,0.08955223880597014,0.08955223880597014,,quarantined
+200107,huggingface_vietnam_real_estates,Bán căn hộ Golden Palm Lê văn Lương 3pn căn góc bc ĐN,15.0,833.3333333333334,,,quarantined
+200819,huggingface_vietnam_real_estates,Bán căn hộ Golden Palm Lê văn Lương 3pn căn góc bc ĐN,15.0,833.3333333333334,,,quarantined
+201164,huggingface_vietnam_real_estates,Cần bán căn hộ 3 ngủ five star giá tốt nhất quận thanh xuân tặng slot ô tô,89.0,1.0224719101123596,,,quarantined
+201263,huggingface_vietnam_real_estates,CẦN BÁN CĂN HỘ 3 NGỦ FIVE STAR GIÁ TỐT NHẤT QUẬN THANH XUÂN TẶNG SLOT Ô TÔ,89.0,1.0224719101123596,,,quarantined
+201266,huggingface_vietnam_real_estates,CẦN BÁN CĂN HỘ 3 NGỦ FIVE STAR GIÁ TỐT NHẤT QUẬN THANH XUÂN TẶNG SLOT Ô TÔ,89.0,1.0224719101123596,,,quarantined
+201339,huggingface_vietnam_real_estates,Cần bán căn hộ 3 ngủ five star giá tốt nhất quận thanh xuân tặng slot ô tô,89.0,1.0224719101123596,,,quarantined
+201506,huggingface_vietnam_real_estates,"CẦN BÁN GẤP CHUNG CƯ NỢ XẤU NH, 70m2, 3PN 2VS, LÔ GÓC, LH:",70.0,0.7142857142857143,,,quarantined
+201814,huggingface_vietnam_real_estates,"Cần tiền bán căn 2N tầng cao giá 4,2 tỷ full nội thất sẵn sổ đỏ giao dịch*",54.0,777.7777777777778,77.77777777777777,77.77777777777779,scale_corrected
+201964,huggingface_vietnam_real_estates,"Bán gấp căn hộ nguyên bản có sổ tại MHDI Lê Đức Thọ chỉ từ 80tr, 96m, view đẹp. LH",96.0,0.8333333333333334,,,quarantined
+202117,huggingface_vietnam_real_estates,"Cần tiền bán căn 2N tầng cao giá 4,2 tỷ full nội thất sẵn sổ đỏ giao dịch*",54.0,777.7777777777778,77.77777777777777,77.77777777777779,scale_corrected
+202177,huggingface_vietnam_real_estates,Cần bán căn hộ 3 ngủ five star giá tốt nhất quận thanh xuân tặng slot ô tô dưới hầm siêu hiếm,89.0,1.0224719101123596,,,quarantined
+202190,huggingface_vietnam_real_estates,CẦN BÁN CĂN HỘ 3 NGỦ FIVE STAR GIÁ TỐT NHẤT QUẬN THANH XUÂN TẶNG SLOT Ô TÔ DƯỚI HẦM SIÊU HIẾM,89.0,1.0224719101123596,,,quarantined
+202252,huggingface_vietnam_real_estates,"Chính chủ gửi bán căn chung cư Sun Square Mỹ Đình 96M 2N2W full đồ sổ đỏ 7,5 tỷ còn thương lượng",96.0,4675.0,78.125,,quarantined
+202378,huggingface_vietnam_real_estates,"Bán CC Stellar Garden Lê Văn Thiêm, 90tr/m2, 112 m2, 3PN, 2WC, hàng hiếm tại Thanh Xuân",112.0,0.8035714285714286,,,quarantined
+202426,huggingface_vietnam_real_estates,"Chính chủ gửi bán căn chung cư Sun Square Mỹ Đình 96M 2N2W full đồ sổ đỏ 7,5 tỷ còn thương lượng",96.0,4675.0,78.125,,quarantined
+202478,huggingface_vietnam_real_estates,"Bán nhà mặt phố trúc bạch, 100m2 giá 58 tỷ, vị trí kim cương, an sinh đỉnh, 1 bước ra hồ",100.0,580.0,580.0,580.0,corroborated_high_price
+202550,huggingface_vietnam_real_estates,"BÁN NHÀ MẶT PHỐ TRÚC BẠCH, 100M2 GIÁ 58 TỶ, VỊ TRÍ KIM CƯƠNG, AN SINH ĐỈNH, 1 BƯỚC RA HỒ",100.0,580.0,580.0,580.0,corroborated_high_price
+202551,huggingface_vietnam_real_estates,"Bán nhà mặt phố Trần Hưng Đạo, 400m2, mặt tiền 15m, giá 265 tỷ, mảnh đất vàng xây toà nhà tuyệt đẹp",400.0,662.5,662.5,662.5,corroborated_high_price
+202742,huggingface_vietnam_real_estates,"Tôi có suất ngoại giao 33 Lê Văn Lương cần bán, dt: 74m2, 2pn, 2wc, nhà mới có slot ô tô, giá 110tr",74.0,1.4864864864864864,,,quarantined
+202769,huggingface_vietnam_real_estates,Chính chủ nhờ bán Căn hộ TIÊU CHUẨN 6 SAO tại TOÀ THE GRAND HÀ NỘI 22-24 Hàng Bài GIÁ 600tr/m2,150.0,600.0,,,quarantined
+202819,huggingface_vietnam_real_estates,Chính chủ nhờ bán Căn hộ TIÊU CHUẨN 6 SAO tại TOÀ THE GRAND HÀ NỘI 22-24 Hàng Bài GIÁ 600tr/m2,150.0,600.0,,,quarantined
+203319,huggingface_vietnam_real_estates,Bán Tập Thể Thuốc Lá Thanh Xuân - 60m2 - 2PN 2WC Full nội thất - Giá 3.25 tỷ,65.0,4.615384615384616e-05,50.0,,quarantined
+203575,huggingface_vietnam_real_estates,"Bán CC siêu hot tại Nguyễn Xiển, 66 triệu, 89.5m2, Hạ Đình - UDIC Eco Tower",89.5,0.7374301675977654,0.7374301675977654,,quarantined
+203637,huggingface_vietnam_real_estates,"Bán gấp căn hộ 3PN, 2WC, giá tốt 6450 tỷ, 75m2 tại Imperia Smart City, Tây Mỗ, Nam Từ Liêm",75.0,86000.0,86000.0,,quarantined
+203669,huggingface_vietnam_real_estates,"Bán gấp căn hộ 3PN, 2WC, giá tốt 6450 tỷ, 75m2 tại Imperia Smart City, Tây Mỗ, Nam Từ Liêm",75.0,86000.0,86000.0,,quarantined

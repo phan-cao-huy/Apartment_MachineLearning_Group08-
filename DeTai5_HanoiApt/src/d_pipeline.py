@@ -6,12 +6,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+PROCESSED = ROOT / "data/processed"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step", choices=("prep", "model", "tune", "eval", "all"), default="all")
-    parser.add_argument("--input", type=Path, default=ROOT / "data/processed/hanoi_apt_clean_5k.csv")
+    parser.add_argument("--input", type=Path, default=PROCESSED / "hanoi_apt_clean_d1_review.csv")
+    parser.add_argument("--geocache", type=Path, default=PROCESSED / "hanoi_osm_street_geocache.csv")
+    parser.add_argument("--poi-cache", type=Path, default=PROCESSED / "hanoi_osm_poi_cache.json")
     parser.add_argument("--data", type=Path, help="CSV mô hình, hoặc đích của bước prep")
     parser.add_argument("--no-network", action="store_true")
     parser.add_argument("--allow-fallback-pois", action="store_true")
@@ -30,7 +33,10 @@ def main():
     }
     for step in steps:
         if step == "prep":
-            options = ["--input", str(args.input.resolve()), "--output", str(data)]
+            options = [
+                "--input", str(args.input.resolve()), "--output", str(data),
+                "--geocache", str(args.geocache.resolve()), "--poi-cache", str(args.poi_cache.resolve()),
+            ]
             if args.no_network:
                 options.append("--no-network")
             if args.allow_fallback_pois:

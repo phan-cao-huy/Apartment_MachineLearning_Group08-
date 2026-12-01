@@ -46,6 +46,12 @@ def main():
     a = ap.parse_args()
     if min(a.threads, a.shap_rows) < 1 or (a.max_rows is not None and a.max_rows < 1):
         ap.error("threads, shap-rows và max-rows phải dương.")
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ModuleNotFoundError as exc:
+        ap.error(f'Thiếu thư viện {exc.name} để xuất biểu đồ. Chạy "{sys.executable}" -m pip install matplotlib')
     a.outdir.mkdir(parents=True, exist_ok=True)
 
     df = load_hanoi(a.data)
@@ -90,9 +96,6 @@ def main():
     by_geo = t.groupby("geo_level").agg(n=("err", "size"), mape_price_pct=("ape", lambda s: 100 * s.mean())) if "geo_level" in t else None
 
     # ---- (4) SHAP ----
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     idx = np.random.default_rng(0).choice(len(Xt), min(a.shap_rows, len(Xt)), replace=False)
     # XGBoost tính TreeSHAP chính xác trong pred_contribs. Cột cuối là mức tham chiếu.
     sv = final.predict(xgb.DMatrix(Xt[idx], nthread=a.threads), pred_contribs=True)[:, :-1]
