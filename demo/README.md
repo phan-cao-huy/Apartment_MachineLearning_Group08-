@@ -1,7 +1,7 @@
 # Demo Định giá Chung cư Hà Nội (Đề tài 5)
 
 Thư mục `demo/` được đóng gói **độc lập hoàn toàn** cho sản phẩm định giá chung cư tại Hà Nội:
-- **Đầu vào:** Văn bản tin rao bán chung cư (không cần giá; tự động tách bỏ giá nếu có) hoặc thông số + ghim tọa độ trực tiếp trên bản đồ OpenStreetMap.
+- **Đầu vào:** Hỗ trợ nhiều định dạng thực tế: câu văn tin rao (không cần giá; tự tách bỏ giá/SĐT/hashtag nếu có), bảng thông số `Key: Value` nhiều dòng copy từ web BĐS, bài đăng Facebook/Zalo có emoji & viết tắt (`2N-2WC`, `2PN1VS`, `80M`, `HBT`, `sđcc`, `full đồ`), tin tiếng Việt không dấu, hoặc ghim trực tiếp trên bản đồ OpenStreetMap.
 - **Đầu ra:** Đơn giá dự báo (**triệu VNĐ/m²**), tổng giá trị căn hộ (**tỷ VNĐ**), khoảng giá tham khảo (**P15–P85**), bảng đối chiếu **9 mô hình**, diễn giải **TreeSHAP** cho từng căn và **6 tin rao tương đồng gần nhất**.
 
 ## Cấu trúc thư mục `demo/`
@@ -27,6 +27,7 @@ demo/
 ├── data/
 │   ├── hanoi_osm_poi_cache.json        # 52 ga Metro, 1.970 trường học, 828 công viên OSM
 │   ├── hanoi_osm_street_geocache.csv   # 1.948 địa chỉ/dự án Hà Nội đã định vị
+│   ├── street_gazetteer.csv            # 1.907 tuyến đường/địa chỉ chuẩn hóa từ dữ liệu Hà Nội
 │   ├── ward_centroids.json             # 220 tâm phường/xã
 │   └── comparables.csv.gz              # Chỉ mục tin rao gần đây để đối chiếu
 └── models/

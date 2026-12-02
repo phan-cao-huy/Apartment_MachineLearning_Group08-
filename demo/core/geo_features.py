@@ -23,7 +23,41 @@ from listing_parser import strip_accents
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_POI_CACHE = ROOT / "data/hanoi_osm_poi_cache.json"
 DEFAULT_GEOCACHE = ROOT / "data/hanoi_osm_street_geocache.csv"
+DEFAULT_STREET_GAZETTEER = ROOT / "data/street_gazetteer.csv"
 DEFAULT_WARD_CENTROIDS = ROOT / "data/ward_centroids.json"
+
+# Mở rộng tên viết tắt / biệt danh dự án phổ biến -> cụm đường/địa chỉ chuẩn để tăng tỷ lệ định vị chính xác
+_LANDMARK_ALIASES: list[tuple[str, str, str | None]] = [
+    ("vin co loa", "Đông Hội, Đông Anh", "Đông Anh"),
+    ("vinhomes co loa", "Đông Hội, Đông Anh", "Đông Anh"),
+    ("global gate", "Đông Hội, Đông Anh", "Đông Anh"),
+    ("eco green", "Đường Nguyễn Xiển, Tân Triều, Thanh Trì", "Thanh Trì"),
+    ("an binh city", "232 Phạm Văn Đồng, Cổ Nhuế 1, Bắc Từ Liêm", "Bắc Từ Liêm"),
+    ("thang long number one", "1 Đại lộ Thăng Long, Trung Hòa, Cầu Giấy", "Cầu Giấy"),
+    ("nam do complex", "609 Trương Định, Giáp Bát, Hoàng Mai", "Hoàng Mai"),
+    ("kdt thanh ha", "Khu đô thị Thanh Hà, Kiến Hưng, Hà Đông", "Hà Đông"),
+    ("khu do thi thanh ha", "Khu đô thị Thanh Hà, Kiến Hưng, Hà Đông", "Hà Đông"),
+    ("thanh ha", "Khu đô thị Thanh Hà, Kiến Hưng, Hà Đông", "Hà Đông"),
+    ("toa hh02a", "Khu đô thị Thanh Hà, Kiến Hưng, Hà Đông", "Hà Đông"),
+    ("tan tay do", "Khu đô thị Tân Tây Đô, Đan Phượng", "Đan Phượng"),
+    ("van khe", "Khu đô thị Văn Khê, La Khê, Hà Đông", "Hà Đông"),
+    ("xa la", "Khu đô thị Xa La, Phùng Hưng, Phúc La, Hà Đông", "Hà Đông"),
+    ("linh dam", "Khu đô thị Linh Đàm, Đại Kim, Hoàng Mai", "Hoàng Mai"),
+    ("dinh cong", "Khu đô thị Định Công, Hoàng Mai", "Hoàng Mai"),
+    ("trung yen", "Khu đô thị Trung Yên, Trung Hòa, Cầu Giấy", "Cầu Giấy"),
+    ("nam trung yen", "Khu đô thị Nam Trung Yên, Nguyễn Chánh, Cầu Giấy", "Cầu Giấy"),
+    ("ha noi paragon", "86 Duy Tân, Dịch Vọng Hậu, Cầu Giấy", "Cầu Giấy"),
+    ("masteri west heights", "Tây Mỗ, Nam Từ Liêm", "Nam Từ Liêm"),
+    ("the sola park", "Tây Mỗ, Nam Từ Liêm", "Nam Từ Liêm"),
+    ("the zurich", "Đa Tốn, Gia Lâm", "Gia Lâm"),
+    ("the pavilion", "Dương Xá, Gia Lâm", "Gia Lâm"),
+    ("vinhomes skylake", "Phạm Hùng, Mỹ Đình 1, Nam Từ Liêm", "Nam Từ Liêm"),
+    ("golden field", "24 Nguyễn Cơ Thạch, Cầu Diễn, Nam Từ Liêm", "Nam Từ Liêm"),
+    ("feliz home", "Hoàng Văn Thụ, Hoàng Mai", "Hoàng Mai"),
+    ("17t hoang dao thuy", "Hoàng Đạo Thúy, Trung Hòa, Cầu Giấy", "Cầu Giấy"),
+    ("18t1 le van luong", "Lê Văn Lương, Nhân Chính, Thanh Xuân", "Thanh Xuân"),
+    ("ngoai giao doan", "Xuân Đỉnh, Bắc Từ Liêm", "Bắc Từ Liêm"),
+]
 
 _PREFIX_STRIP = re.compile(
     r"^(?:dự án|khu đô thị|kđt|chung cư|tòa nhà|tòa|cc|đường|phố|ngõ|số)\s+",
@@ -65,10 +99,12 @@ class HanoiGeoEngine:
         self,
         poi_cache_path: Path = DEFAULT_POI_CACHE,
         geocache_path: Path = DEFAULT_GEOCACHE,
+        street_gazetteer_path: Path = DEFAULT_STREET_GAZETTEER,
         ward_centroids_path: Path = DEFAULT_WARD_CENTROIDS,
     ):
         self.poi_cache_path = Path(poi_cache_path)
         self.geocache_path = Path(geocache_path)
+        self.street_gazetteer_path = Path(street_gazetteer_path)
         self.ward_centroids_path = Path(ward_centroids_path)
         self._nominatim_mem: dict[str, tuple[float, float, str] | None] = {}
 
@@ -136,6 +172,37 @@ class HanoiGeoEngine:
                 "lon": float(row.lon),
                 "candidates": candidates,
             })
+
+        # Bổ sung chỉ mục tên đường/ngõ/phường từ street_gazetteer.csv
+        if self.street_gazetteer_path.exists():
+            from ward_table_2025 import _OLD_TO_NEW, norm as norm_w
+
+            sg = pd.read_csv(self.street_gazetteer_path, encoding="utf-8-sig")
+            for row in sg.itertuples(index=False):
+                if not (np.isfinite(row.lat) and np.isfinite(row.lon)):
+                    continue
+                addr_raw = str(row.Address).strip(" .,")
+                dist_raw = str(row.District).strip()
+                sig = f"{addr_raw.casefold()}|{dist_raw.casefold()}"
+                if not addr_raw or sig in seen_keys:
+                    continue
+                seen_keys.add(sig)
+                parts = [p.strip() for p in addr_raw.split(",") if p.strip()]
+                candidates = []
+                for idx, part in enumerate(parts):
+                    cleaned = _clean_place(part)
+                    if len(cleaned) >= 4 and not cleaned.isdigit():
+                        is_ward_only = norm_w(part) in _OLD_TO_NEW
+                        base_w = 0.72 if is_ward_only else (0.89 if idx == 0 else 0.78)
+                        candidates.append((cleaned, strip_accents(cleaned), base_w))
+                if candidates:
+                    self.geo_entries.append({
+                        "label": f"{addr_raw}, {dist_raw}",
+                        "district": dist_raw,
+                        "lat": float(row.lat),
+                        "lon": float(row.lon),
+                        "candidates": candidates,
+                    })
 
     def _load_ward_centroids(self) -> None:
         self.ward_centroids: dict[tuple[str, str], tuple[float, float]] = {}
@@ -320,6 +387,13 @@ class HanoiGeoEngine:
             }
         return out
 
+    def _expand_alias(self, query_text: str, district: str | None) -> tuple[str, str | None]:
+        q_asc = strip_accents(_clean_query(query_text))
+        for alias_key, expanded_addr, alias_dist in _LANDMARK_ALIASES:
+            if re.search(rf"(?<![a-z0-9]){re.escape(alias_key)}(?![a-z0-9])", q_asc):
+                return f"{query_text}, {expanded_addr}", district or alias_dist
+        return query_text, district
+
     def resolve_location(
         self,
         address_text: str = "",
@@ -346,8 +420,10 @@ class HanoiGeoEngine:
                     **spatial,
                 }
 
+        expanded_text, district = self._expand_alias(address_text, district)
+
         # 1. Thử khớp từ local OSM street/project geocache
-        hit = self.match_geocache(address_text, district=district)
+        hit = self.match_geocache(expanded_text, district=district)
         if hit is not None:
             resolved_district = district or hit["district"]
             spatial = self.compute_spatial_features(hit["lat"], hit["lon"])
@@ -362,8 +438,8 @@ class HanoiGeoEngine:
             }
 
         # 2. Thử truy vấn trực tiếp OSM Nominatim nếu người dùng bật tùy chọn trực tuyến
-        if use_nominatim and address_text.strip():
-            nom = self.query_nominatim(address_text, district=district)
+        if use_nominatim and expanded_text.strip():
+            nom = self.query_nominatim(expanded_text, district=district)
             if nom is not None:
                 spatial = self.compute_spatial_features(nom["lat"], nom["lon"])
                 return {

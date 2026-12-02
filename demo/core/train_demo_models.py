@@ -75,6 +75,19 @@ def export_comparables(df: pd.DataFrame, out_path: Path, days: int = 60, max_row
     return len(keep)
 
 
+def export_street_gazetteer(df: pd.DataFrame, out_path: Path) -> int:
+    osm = df[df["geo_level"] == "osm_street_approx"].dropna(subset=["Address", "District", "lat", "lon"])
+    grp = (
+        osm.groupby(["Address", "District"], as_index=False)
+        .agg(lat=("lat", "mean"), lon=("lon", "mean"), n=("lat", "size"))
+        .sort_values("n", ascending=False)
+    )
+    grp["lat"] = grp["lat"].round(6)
+    grp["lon"] = grp["lon"].round(6)
+    grp.to_csv(out_path, index=False, encoding="utf-8-sig")
+    return len(grp)
+
+
 def eval_entry(y_true: np.ndarray, y_pred: np.ndarray, fit_seconds: float, display_name: str, group: str, note: str) -> tuple[dict, list[float]]:
     m = metrics(y_true, y_pred)
     err = y_true - y_pred  # y_true = y_pred + err -> exp(y_pred + q)
@@ -275,6 +288,7 @@ def main() -> None:
 
     n_wards = export_ward_centroids(df, DATA_OUT_DIR / "ward_centroids.json")
     n_comp = export_comparables(df, DATA_OUT_DIR / "comparables.csv.gz")
+    export_street_gazetteer(df, DATA_OUT_DIR / "street_gazetteer.csv")
 
     metadata = {
         "dataset": data_path.name,

@@ -25,48 +25,50 @@ from valuation_models import ValuationService  # noqa: E402
 SAMPLE_LISTINGS = [
     {
         "id": "metropolis",
-        "label": "Ba Đình · Vinhomes Metropolis",
-        "tag": "Cao cấp trung tâm",
+        "label": "Tin chuẩn · Vinhomes Metropolis",
+        "tag": "Văn bản chuẩn",
         "listing_text": (
             "Chính chủ bán căn hộ chung cư Vinhomes Metropolis - Liễu Giai, Ba Đình, Hà Nội. "
             "Diện tích 80m2, thiết kế 2 phòng ngủ, 2 vệ sinh, sổ đỏ lâu dài, full nội thất cao cấp."
         ),
     },
     {
-        "id": "rivera_park",
-        "label": "Thanh Xuân · Rivera Park",
-        "tag": "Nội đô tầm trung-cao",
+        "id": "spec_table",
+        "label": "Bảng thông số · Imperia Garden",
+        "tag": "Copy nhiều dòng Key: Value",
         "listing_text": (
-            "Bán căn hộ Rivera Park 69 Vũ Trọng Phụng, Thanh Xuân Trung, Thanh Xuân. "
-            "Diện tích 92m2, 3 ngủ, 2 wc, full đồ, đã có sổ hồng chính chủ."
+            "Chung cư Imperia Garden, Thanh Xuân\n"
+            "- Diện tích: 95 m²\n"
+            "- Phòng ngủ: 3 phòng\n"
+            "- Số toilet: 2 phòng\n"
+            "- Pháp lý: Đã có sổ\n"
+            "- Nội thất: Cao cấp\n"
+            "- Địa chỉ: 203 Nguyễn Huy Tưởng, Thanh Xuân Trung, Thanh Xuân"
         ),
     },
     {
-        "id": "times_city",
-        "label": "Hai Bà Trưng · Times City",
-        "tag": "KĐT lớn nội đô",
+        "id": "facebook_post",
+        "label": "Bài Facebook · Roman Plaza",
+        "tag": "Emoji + SĐT + dính giá",
         "listing_text": (
-            "Cần bán căn hộ chung cư Times City, Minh Khai, Hai Bà Trưng, Hà Nội. "
-            "Diện tích 110 m2, 3PN, 2WC, nội thất đầy đủ, sổ đỏ sang tên ngay."
+            "🔥 HÀNG HIẾM NAM TỪ LIÊM 🔥\n"
+            "✅ Bán gấp CH 2N-2WC tại Roman Plaza, Tố Hữu, Đại Mỗ\n"
+            "👉 DT 77m, tầng trung, BC Đông Nam mát mẻ\n"
+            "👉 Full đồ, Sổ đỏ sẵn\n"
+            "☎️ LH: 0987.654.321 - Giá nhỉnh 6 tỷ 200 #banchungcu"
         ),
     },
     {
-        "id": "sdu_hadong",
-        "label": "Hà Đông · SDU 143 Trần Phú",
-        "tag": "Gần ga Metro",
-        "listing_text": (
-            "Bán gấp căn hộ 69m 2 ngủ 2wc, sổ đỏ sang tên ngay tại Chung cư SDU 143 Trần Phú, "
-            "Phường Văn Quán, Hà Đông, nội thất cơ bản."
-        ),
+        "id": "compact_sms",
+        "label": "Viết tắt · 8C Tạ Quang Bửu",
+        "tag": "Viết tắt HBT, 2PN1VS",
+        "listing_text": "Bán CC 8C Tạ Quang Bửu, HBT, HN. DT 76m2 2PN1VS, sổ đỏ chính chủ, nội thất cơ bản.",
     },
     {
-        "id": "goldmark",
-        "label": "Bắc Từ Liêm · Goldmark City",
-        "tag": "Khu Tây Hà Nội",
-        "listing_text": (
-            "Bán căn hộ Goldmark City, 136 Hồ Tùng Mậu, Phú Diễn, Bắc Từ Liêm. "
-            "DT 83.5m2, 2PN 2VS, full nội thất đẹp, sổ hồng chính chủ."
-        ),
+        "id": "unaccented",
+        "label": "Không dấu · 106 Hoàng Quốc Việt",
+        "tag": "Tiếng Việt không dấu",
+        "listing_text": "Ban chung cu 72m2 2pn 2wc o 106 Hoang Quoc Viet, Cau Giay, so hong, full noi that",
     },
 ]
 

@@ -212,6 +212,26 @@
     .notice.show { display: block; }
     .notice-info { background: var(--emerald-soft); color: #065f46; border: 1px solid #a7f3d0; }
     .notice-warn { background: var(--amber-soft); color: #92400e; border: 1px solid #fde68a; }
+    .chip-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .chip.ok { background: var(--emerald-soft); color: #065f46; border-color: #a7f3d0; }
+    .chip.miss { background: var(--amber-soft); color: #92400e; border-color: #fde68a; }
 
     /* Suggest dropdown */
     .autocomplete-wrap { position: relative; }
@@ -435,17 +455,22 @@
           <span class="badge">NLP Parser</span>
         </div>
 
-        <label>Mẫu bài đăng thực tế (chọn nhanh để thử):</label>
+        <label>Thử nhanh nhiều dạng input thực tế (văn bản chuẩn, bảng BĐS, bài Facebook, viết tắt, không dấu):</label>
         <div class="samples" id="sampleButtons"></div>
 
-        <label for="listingText">Nội dung tin rao bán:</label>
-        <textarea id="listingText" placeholder="Ví dụ: Chính chủ bán căn hộ Vinhomes Metropolis Liễu Giai, Ba Đình. Diện tích 80m2, 2 phòng ngủ, 2 vệ sinh, sổ đỏ chính chủ, full nội thất cao cấp."></textarea>
+        <label for="listingText">Nội dung tin rao bán (dán nguyên bài đăng, bảng thông số hoặc tin nhắn):</label>
+        <textarea id="listingText" placeholder="Chấp nhận nhiều dạng input:
+• Câu văn: Bán căn hộ 80m2 2PN 2WC tại Liễu Giai, Ba Đình, sổ đỏ, full nội thất
+• Bảng nhiều dòng: Diện tích: 80m2 | Phòng ngủ: 2 | Địa chỉ: 203 Nguyễn Huy Tưởng
+• Viết tắt / không dấu: Ban CC 76m2 2N2W Tạ Quang Bửu, HBT, sdcc, full do"></textarea>
 
         <div class="btn-row">
           <button class="btn btn-primary" id="btnPredict" type="button">Định giá ngay (VNĐ / m²)</button>
           <button class="btn btn-secondary" id="btnParseOnly" type="button">Trích xuất thông số</button>
+          <button class="btn btn-secondary" id="btnClearText" type="button">Xóa trắng</button>
         </div>
 
+        <div class="chip-strip" id="parsedChips"></div>
         <div class="notice notice-info" id="strippedPriceNotice"></div>
         <div class="notice notice-warn" id="areaAssumedNotice"></div>
       </div>
@@ -777,6 +802,7 @@
       const data = await res.json();
       applyParsedToForm(data.parsed, data.location);
       renderLocation(data.location, []);
+      renderParsedChips(data.parsed, data.location);
       showNotices(data.parsed, data.parsed.area_m2 === null);
     }
 
@@ -796,6 +822,34 @@
       state.lon = data.location.lon;
       renderLocation(data.location, []);
       predict();
+    }
+
+    function renderParsedChips(parsed, loc) {
+      const wrap = $("parsedChips");
+      if (!wrap || !parsed) return;
+      const ef = parsed.effective_features || parsed;
+      const areaAssumed = Boolean(ef.area_assumed || parsed.area_m2 === null);
+      const interiorMap = { 0: "Thô/Trống", 1: "Cơ bản", 2: "Full/Cao cấp" };
+      const legalMap = { 0: "Chưa sổ/HĐMB", 1: "Có sổ đỏ/hồng" };
+      const dist = (loc && loc.district) || parsed.resolved_district || parsed.district;
+      const chips = [
+        {
+          label: areaAssumed ? `Diện tích: mặc định ${ef.area_m2 || 70} m²` : `Diện tích: ${ef.area_m2} m²`,
+          cls: areaAssumed ? "miss" : "ok",
+        },
+        { label: ef.bedrooms !== null && ef.bedrooms !== undefined ? `${ef.bedrooms} PN` : "PN: không rõ", cls: ef.bedrooms !== null && ef.bedrooms !== undefined ? "ok" : "" },
+        { label: ef.bathrooms !== null && ef.bathrooms !== undefined ? `${ef.bathrooms} WC` : "WC: không rõ", cls: ef.bathrooms !== null && ef.bathrooms !== undefined ? "ok" : "" },
+        { label: ef.has_red_book !== null && ef.has_red_book !== undefined ? legalMap[ef.has_red_book] : "Pháp lý: không rõ", cls: ef.has_red_book !== null && ef.has_red_book !== undefined ? "ok" : "" },
+        { label: ef.interior_level !== null && ef.interior_level !== undefined ? `Nội thất: ${interiorMap[ef.interior_level]}` : "Nội thất: không rõ", cls: ef.interior_level !== null && ef.interior_level !== undefined ? "ok" : "" },
+        { label: dist ? `Quận: ${dist}` : "Quận: chưa rõ", cls: dist ? "ok" : "miss" },
+      ];
+      wrap.innerHTML = "";
+      chips.forEach((c) => {
+        const span = document.createElement("span");
+        span.className = `chip ${c.cls}`;
+        span.textContent = c.label;
+        wrap.appendChild(span);
+      });
     }
 
     function showNotices(parsed, areaAssumed) {
@@ -835,6 +889,7 @@
       const loc = data.location;
 
       showNotices(data.parsed_listing, data.parsed_listing.effective_features.area_assumed);
+      renderParsedChips(data.parsed_listing, loc);
       renderLocation(loc, data.comparables);
 
       $("heroModelLabel").textContent = `ĐƠN GIÁ DỰ BÁO · ${p.name.toUpperCase()}`;
@@ -1040,6 +1095,14 @@
 
       $("btnPredict").addEventListener("click", () => predict(true));
       $("btnParseOnly").addEventListener("click", parseAndFill);
+      $("btnClearText").addEventListener("click", () => {
+        $("listingText").value = "";
+        $("parsedChips").innerHTML = "";
+        $("strippedPriceNotice").classList.remove("show");
+        $("areaAssumedNotice").classList.remove("show");
+        document.querySelectorAll(".sample-btn").forEach((b) => b.classList.remove("active"));
+        $("listingText").focus();
+      });
       $("btnGeocode").addEventListener("click", geocodeAddressOnly);
 
       ["areaM2", "bedrooms", "bathrooms", "hasRedBook", "interiorLevel", "modelSelect"].forEach((id) => {
