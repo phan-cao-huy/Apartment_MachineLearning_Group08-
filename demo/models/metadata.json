@@ -1,0 +1,222 @@
+{
+  "dataset": "hanoi_apt_d2_review.csv",
+  "train_rows": 149275,
+  "test_rows": 3720,
+  "date_min": "2024-11-18",
+  "date_max": "2026-03-30",
+  "recency_half_life_days": 45,
+  "features": [
+    "area_m2",
+    "bedrooms",
+    "bathrooms",
+    "has_red_book",
+    "interior_level",
+    "lat",
+    "lon",
+    "dist_center_km",
+    "dist_metro_km",
+    "dist_school_km",
+    "dist_park_km"
+  ],
+  "global_shap_mean_abs": {
+    "area_m2": 0.03654,
+    "bedrooms": 0.01555,
+    "bathrooms": 0.01556,
+    "has_red_book": 0.0,
+    "interior_level": 0.0049,
+    "lat": 0.05327,
+    "lon": 0.04897,
+    "dist_center_km": 0.07242,
+    "dist_metro_km": 0.01919,
+    "dist_school_km": 0.01404,
+    "dist_park_km": 0.01437
+  },
+  "ward_centroids_count": 220,
+  "comparables_count": 22966,
+  "district_summary": {
+    "Nam Từ Liêm": {
+      "n": 3254,
+      "median_price": 88.2
+    },
+    "Cầu Giấy": {
+      "n": 3017,
+      "median_price": 96.2
+    },
+    "Hoàng Mai": {
+      "n": 2728,
+      "median_price": 80.5
+    },
+    "Hà Đông": {
+      "n": 2612,
+      "median_price": 72.8
+    },
+    "Thanh Xuân": {
+      "n": 2402,
+      "median_price": 98.8
+    },
+    "Gia Lâm": {
+      "n": 1866,
+      "median_price": 71.0
+    },
+    "Bắc Từ Liêm": {
+      "n": 1392,
+      "median_price": 102.1
+    },
+    "Tây Hồ": {
+      "n": 1017,
+      "median_price": 120.3
+    },
+    "Đống Đa": {
+      "n": 958,
+      "median_price": 94.7
+    },
+    "Long Biên": {
+      "n": 955,
+      "median_price": 77.3
+    },
+    "Hai Bà Trưng": {
+      "n": 842,
+      "median_price": 104.3
+    },
+    "Hoài Đức": {
+      "n": 642,
+      "median_price": 72.2
+    },
+    "Thanh Trì": {
+      "n": 542,
+      "median_price": 71.0
+    },
+    "Ba Đình": {
+      "n": 396,
+      "median_price": 140.0
+    },
+    "Đông Anh": {
+      "n": 166,
+      "median_price": 80.0
+    },
+    "Đan Phượng": {
+      "n": 66,
+      "median_price": 60.3
+    },
+    "Hoàn Kiếm": {
+      "n": 48,
+      "median_price": 101.2
+    },
+    "Thạch Thất": {
+      "n": 34,
+      "median_price": 45.4
+    },
+    "Chương Mỹ": {
+      "n": 12,
+      "median_price": 52.8
+    },
+    "Thanh Oai": {
+      "n": 9,
+      "median_price": 52.8
+    },
+    "Mê Linh": {
+      "n": 5,
+      "median_price": 34.4
+    },
+    "Thường Tín": {
+      "n": 2,
+      "median_price": 58.5
+    },
+    "Quốc Oai": {
+      "n": 1,
+      "median_price": 50.7
+    }
+  },
+  "models": {
+    "hedonic_ols": {
+      "name": "Hedonic OLS (Tuyến tính log)",
+      "group": "baseline",
+      "note": "Hồi quy log-tuyến tính chuẩn hóa (mốc tham chiếu phần D.3).",
+      "rmse_log": 0.24561,
+      "mape_log_pct": 3.947,
+      "mape_price_pct": 17.94,
+      "bias_log": -0.01001,
+      "fit_seconds": 0.07
+    },
+    "rf_sklearn": {
+      "name": "Random Forest (sklearn)",
+      "group": "thư viện",
+      "note": "150 cây ngẫu nhiên, giảm phương sai bằng bootstrap + lấy mẫu đặc trưng.",
+      "rmse_log": 0.18745,
+      "mape_log_pct": 2.883,
+      "mape_price_pct": 12.9,
+      "bias_log": -0.00738,
+      "fit_seconds": 2.5
+    },
+    "hist_gb": {
+      "name": "Gradient Boosting (HistGB sklearn)",
+      "group": "thư viện",
+      "note": "Tăng cường gradient dùng histogram, xử lý trực tiếp giá trị thiếu.",
+      "rmse_log": 0.18332,
+      "mape_log_pct": 2.863,
+      "mape_price_pct": 12.8,
+      "bias_log": -0.00767,
+      "fit_seconds": 3.96
+    },
+    "xgboost": {
+      "name": "XGBoost (Thư viện)",
+      "group": "thư viện",
+      "note": "Boosting bậc hai có chính quy hóa L2; hỗ trợ TreeSHAP giải thích từng căn.",
+      "rmse_log": 0.1792,
+      "mape_log_pct": 2.704,
+      "mape_price_pct": 12.07,
+      "bias_log": -0.00844,
+      "fit_seconds": 2.67
+    },
+    "lightgbm": {
+      "name": "LightGBM (Thư viện)",
+      "group": "thư viện",
+      "note": "Gradient Boosting theo lá (leaf-wise), RMSE thấp nhất trong nhóm mô hình đơn.",
+      "rmse_log": 0.17791,
+      "mape_log_pct": 2.711,
+      "mape_price_pct": 12.09,
+      "bias_log": -0.0083,
+      "fit_seconds": 1.23
+    },
+    "ensemble": {
+      "name": "Ensemble Tổ hợp (LGBM + XGB + RF)",
+      "group": "tổ hợp",
+      "note": "Kết hợp Boosting giảm độ chệch (90%) và Random Forest giảm phương sai (10%).",
+      "rmse_log": 0.17823,
+      "mape_log_pct": 2.705,
+      "mape_price_pct": 12.07,
+      "bias_log": -0.00827,
+      "fit_seconds": 0.0
+    },
+    "rf_custom": {
+      "name": "RF tự cài (src/forest.py)",
+      "group": "tự cài",
+      "note": "Cài đặt từ đầu bằng CART (A.2), huấn luyện trên 10.000 tin gần nhất.",
+      "rmse_log": 0.19945,
+      "mape_log_pct": 3.123,
+      "mape_price_pct": 14.32,
+      "bias_log": 0.01148,
+      "fit_seconds": 1.26
+    },
+    "gb_custom": {
+      "name": "GB Huber tự cài (src/ensemble_boosting.py)",
+      "group": "tự cài",
+      "note": "Gradient Boosting mất mát Huber tự cài (A.3), huấn luyện trên 10.000 tin gần nhất.",
+      "rmse_log": 0.21072,
+      "mape_log_pct": 3.388,
+      "mape_price_pct": 15.49,
+      "bias_log": 0.01235,
+      "fit_seconds": 0.79
+    },
+    "xgb_custom": {
+      "name": "XGBoost tự cài (src/xgb_custom.py)",
+      "group": "tự cài",
+      "note": "Boosting bậc hai Newton-Taylor tự cài (A.4/B.4), 10.000 tin gần nhất.",
+      "rmse_log": 0.20443,
+      "mape_log_pct": 3.281,
+      "mape_price_pct": 15.0,
+      "bias_log": 0.01134,
+      "fit_seconds": 1.04
+    }
+  }
+}

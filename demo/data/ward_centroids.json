@@ -1,0 +1,1542 @@
+[
+  {
+    "district": "Ba Đình",
+    "ward": "Cống Vị",
+    "lat": 21.037305,
+    "lon": 105.806595,
+    "n": 1
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Cống Vị",
+    "lat": 21.033461,
+    "lon": 105.813542,
+    "n": 121
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Giảng Võ",
+    "lat": 21.029186,
+    "lon": 105.822002,
+    "n": 17
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Giảng Võ",
+    "lat": 21.029188,
+    "lon": 105.820986,
+    "n": 178
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Kim Mã",
+    "lat": 21.027098,
+    "lon": 105.823898,
+    "n": 1
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Kim Mã",
+    "lat": 21.03261,
+    "lon": 105.81906,
+    "n": 23
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Liễu Giai",
+    "lat": 21.038696,
+    "lon": 105.815118,
+    "n": 3
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Liễu Giai",
+    "lat": 21.034435,
+    "lon": 105.815323,
+    "n": 291
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Ngọc Khánh",
+    "lat": 21.031525,
+    "lon": 105.813316,
+    "n": 15
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Ngọc Hà",
+    "lat": 21.038745,
+    "lon": 105.816997,
+    "n": 11
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Ngọc Khánh",
+    "lat": 21.028269,
+    "lon": 105.813998,
+    "n": 35
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Quán Thánh",
+    "lat": 21.042661,
+    "lon": 105.844267,
+    "n": 17
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Thành Công",
+    "lat": 21.017227,
+    "lon": 105.814252,
+    "n": 11
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Thành Công",
+    "lat": 21.017124,
+    "lon": 105.814665,
+    "n": 278
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Trúc Bạch",
+    "lat": 21.045336,
+    "lon": 105.842825,
+    "n": 2
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Trúc Bạch",
+    "lat": 21.046724,
+    "lon": 105.843133,
+    "n": 53
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Vĩnh Phúc",
+    "lat": 21.04376,
+    "lon": 105.810945,
+    "n": 3
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Vĩnh Phúc",
+    "lat": 21.039742,
+    "lon": 105.813841,
+    "n": 172
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Điện Biên",
+    "lat": 21.031616,
+    "lon": 105.836323,
+    "n": 3
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Điện Biên",
+    "lat": 21.030734,
+    "lon": 105.836485,
+    "n": 9
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Đội Cấn",
+    "lat": 21.036371,
+    "lon": 105.816388,
+    "n": 4
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Đội Cấn",
+    "lat": 21.037161,
+    "lon": 105.816997,
+    "n": 13
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Cổ Nhuế 1",
+    "lat": 21.050916,
+    "lon": 105.786092,
+    "n": 200
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Cổ Nhuế 2",
+    "lat": 21.05307,
+    "lon": 105.78071,
+    "n": 30
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Liên Mạc",
+    "lat": 21.090104,
+    "lon": 105.777413,
+    "n": 1
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Phú Diễn",
+    "lat": 21.039159,
+    "lon": 105.769564,
+    "n": 1075
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Phúc Diễn",
+    "lat": 21.038754,
+    "lon": 105.770775,
+    "n": 3
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Thụy Phương",
+    "lat": 21.090104,
+    "lon": 105.777413,
+    "n": 1
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Tây Tựu",
+    "lat": 21.054651,
+    "lon": 105.73236,
+    "n": 2
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Xuân Tảo",
+    "lat": 21.064374,
+    "lon": 105.801619,
+    "n": 470
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Xuân Đỉnh",
+    "lat": 21.067439,
+    "lon": 105.788923,
+    "n": 33
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Đông Ngạc",
+    "lat": 21.085957,
+    "lon": 105.784234,
+    "n": 420
+  },
+  {
+    "district": "Cầu Giấy",
+    "ward": "Dịch Vọng",
+    "lat": 21.034428,
+    "lon": 105.793263,
+    "n": 1822
+  },
+  {
+    "district": "Cầu Giấy",
+    "ward": "Dịch Vọng Hậu",
+    "lat": 21.034309,
+    "lon": 105.78583,
+    "n": 1632
+  },
+  {
+    "district": "Cầu Giấy",
+    "ward": "Mai Dịch",
+    "lat": 21.031998,
+    "lon": 105.771559,
+    "n": 215
+  },
+  {
+    "district": "Cầu Giấy",
+    "ward": "Nghĩa Tân",
+    "lat": 21.041114,
+    "lon": 105.790392,
+    "n": 274
+  },
+  {
+    "district": "Cầu Giấy",
+    "ward": "Nghĩa Đô",
+    "lat": 21.046189,
+    "lon": 105.797248,
+    "n": 735
+  },
+  {
+    "district": "Cầu Giấy",
+    "ward": "Quan Hoa",
+    "lat": 21.034025,
+    "lon": 105.798823,
+    "n": 375
+  },
+  {
+    "district": "Cầu Giấy",
+    "ward": "Trung Hòa",
+    "lat": 21.008215,
+    "lon": 105.797779,
+    "n": 3952
+  },
+  {
+    "district": "Cầu Giấy",
+    "ward": "Yên Hòa",
+    "lat": 21.017521,
+    "lon": 105.792638,
+    "n": 3056
+  },
+  {
+    "district": "Gia Lâm",
+    "ward": "Dương Xá",
+    "lat": 21.011843,
+    "lon": 105.9481,
+    "n": 2231
+  },
+  {
+    "district": "Gia Lâm",
+    "ward": "Kiêu Kỵ",
+    "lat": 21.011896,
+    "lon": 105.948114,
+    "n": 4
+  },
+  {
+    "district": "Gia Lâm",
+    "ward": "Trâu Quỳ",
+    "lat": 20.990494,
+    "lon": 105.930369,
+    "n": 152
+  },
+  {
+    "district": "Gia Lâm",
+    "ward": "Đa Tốn",
+    "lat": 21.029423,
+    "lon": 105.904773,
+    "n": 6
+  },
+  {
+    "district": "Gia Lâm",
+    "ward": "Đặng Xá",
+    "lat": 21.019394,
+    "lon": 105.9443,
+    "n": 30
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Bách Khoa",
+    "lat": 21.001382,
+    "lon": 105.847313,
+    "n": 1
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Bạch Mai",
+    "lat": 21.003337,
+    "lon": 105.850963,
+    "n": 1
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Bạch Đằng",
+    "lat": 21.011635,
+    "lon": 105.863393,
+    "n": 3
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Bách Khoa",
+    "lat": 21.001571,
+    "lon": 105.848539,
+    "n": 111
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Bạch Mai",
+    "lat": 21.001852,
+    "lon": 105.853758,
+    "n": 81
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Bạch Đằng",
+    "lat": 21.012782,
+    "lon": 105.861822,
+    "n": 49
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Lê Đại Hành",
+    "lat": 21.010107,
+    "lon": 105.847847,
+    "n": 1
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Lê Đại Hành",
+    "lat": 21.013597,
+    "lon": 105.85263,
+    "n": 36
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Minh Khai",
+    "lat": 20.998575,
+    "lon": 105.863494,
+    "n": 48
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Nguyễn Du",
+    "lat": 21.015266,
+    "lon": 105.854938,
+    "n": 8
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Phạm Đình Hổ",
+    "lat": 21.016629,
+    "lon": 105.855983,
+    "n": 3
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Phạm Đình Hổ",
+    "lat": 21.015338,
+    "lon": 105.855573,
+    "n": 71
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Phố Huế",
+    "lat": 21.012911,
+    "lon": 105.854475,
+    "n": 30
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Quỳnh Mai",
+    "lat": 21.001064,
+    "lon": 105.860161,
+    "n": 2
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Quỳnh Mai",
+    "lat": 21.002797,
+    "lon": 105.853786,
+    "n": 124
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Thanh Lương",
+    "lat": 21.002064,
+    "lon": 105.865317,
+    "n": 20
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Thanh Nhàn",
+    "lat": 21.004885,
+    "lon": 105.854883,
+    "n": 3
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Thanh Nhàn",
+    "lat": 21.003148,
+    "lon": 105.857866,
+    "n": 44
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Trương Định",
+    "lat": 20.994098,
+    "lon": 105.847049,
+    "n": 18
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Vĩnh Tuy",
+    "lat": 20.997726,
+    "lon": 105.867729,
+    "n": 50
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Vĩnh Tuy",
+    "lat": 20.997684,
+    "lon": 105.867646,
+    "n": 1406
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Đồng Nhân",
+    "lat": 21.011262,
+    "lon": 105.856509,
+    "n": 2
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Đồng Tâm",
+    "lat": 20.996505,
+    "lon": 105.845707,
+    "n": 1
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Đồng Nhân",
+    "lat": 21.013887,
+    "lon": 105.856373,
+    "n": 47
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Đồng Tâm",
+    "lat": 20.999076,
+    "lon": 105.847715,
+    "n": 39
+  },
+  {
+    "district": "Hoài Đức",
+    "ward": "An Khánh",
+    "lat": 21.032864,
+    "lon": 105.724425,
+    "n": 143
+  },
+  {
+    "district": "Hoài Đức",
+    "ward": "Kim Chung",
+    "lat": 21.060327,
+    "lon": 105.719957,
+    "n": 23
+  },
+  {
+    "district": "Hoài Đức",
+    "ward": "Vân Canh",
+    "lat": 21.035173,
+    "lon": 105.751236,
+    "n": 2
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Chương Dương",
+    "lat": 21.033202,
+    "lon": 105.856263,
+    "n": 23
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Cửa Nam",
+    "lat": 21.024241,
+    "lon": 105.850396,
+    "n": 30
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Cửa Đông",
+    "lat": 21.03722,
+    "lon": 105.846108,
+    "n": 9
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Hàng Bài",
+    "lat": 21.022739,
+    "lon": 105.852514,
+    "n": 3
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Hàng Buồm",
+    "lat": 21.036521,
+    "lon": 105.852084,
+    "n": 11
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Hàng Bài",
+    "lat": 21.022634,
+    "lon": 105.853099,
+    "n": 29
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Hàng Bông",
+    "lat": 21.035062,
+    "lon": 105.846508,
+    "n": 2
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Hàng Bạc",
+    "lat": 21.036051,
+    "lon": 105.849058,
+    "n": 2
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Hàng Bồ",
+    "lat": 21.033286,
+    "lon": 105.85167,
+    "n": 5
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Hàng Gai",
+    "lat": 21.031422,
+    "lon": 105.846978,
+    "n": 2
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Hàng Mã",
+    "lat": 21.036953,
+    "lon": 105.84739,
+    "n": 5
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Hàng Trống",
+    "lat": 21.026368,
+    "lon": 105.853051,
+    "n": 2
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Lý Thái Tổ",
+    "lat": 21.031372,
+    "lon": 105.853373,
+    "n": 5
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Phan Chu Trinh",
+    "lat": 21.021972,
+    "lon": 105.854759,
+    "n": 18
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Tràng Tiền",
+    "lat": 21.023903,
+    "lon": 105.855604,
+    "n": 2
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Trần Hưng Đạo",
+    "lat": 21.022418,
+    "lon": 105.852481,
+    "n": 18
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Đồng Xuân",
+    "lat": 21.03745,
+    "lon": 105.84942,
+    "n": 5
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Giáp Bát",
+    "lat": 20.979726,
+    "lon": 105.843865,
+    "n": 169
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Hoàng Liệt",
+    "lat": 20.962987,
+    "lon": 105.838384,
+    "n": 1962
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Hoàng Văn Thụ",
+    "lat": 20.984272,
+    "lon": 105.860259,
+    "n": 189
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Lĩnh Nam",
+    "lat": 20.987626,
+    "lon": 105.878261,
+    "n": 5
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Mai Động",
+    "lat": 20.992347,
+    "lon": 105.865259,
+    "n": 9
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Thanh Trì",
+    "lat": 20.988165,
+    "lon": 105.878204,
+    "n": 81
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Thịnh Liệt",
+    "lat": 20.97123,
+    "lon": 105.831644,
+    "n": 286
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Trần Phú",
+    "lat": 20.964389,
+    "lon": 105.873394,
+    "n": 12
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Tân Mai",
+    "lat": 20.98243,
+    "lon": 105.849886,
+    "n": 29
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Tương Mai",
+    "lat": 20.985286,
+    "lon": 105.852795,
+    "n": 494
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Vĩnh Hưng",
+    "lat": 20.983835,
+    "lon": 105.857465,
+    "n": 134
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Yên Sở",
+    "lat": 20.962947,
+    "lon": 105.870173,
+    "n": 38
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Đại Kim",
+    "lat": 20.972642,
+    "lon": 105.828846,
+    "n": 2067
+  },
+  {
+    "district": "Hoàng Mai",
+    "ward": "Định Công",
+    "lat": 20.981154,
+    "lon": 105.834314,
+    "n": 339
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Dương Nội",
+    "lat": 20.981873,
+    "lon": 105.775031,
+    "n": 755
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Hà Cầu",
+    "lat": 20.968853,
+    "lon": 105.773091,
+    "n": 226
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Kiến Hưng",
+    "lat": 20.963373,
+    "lon": 105.793127,
+    "n": 260
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "La Khê",
+    "lat": 20.98594,
+    "lon": 105.777099,
+    "n": 2150
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Mỗ Lao",
+    "lat": 20.982923,
+    "lon": 105.783142,
+    "n": 9
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Mộ Lao",
+    "lat": 20.985023,
+    "lon": 105.781936,
+    "n": 205
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Phú La",
+    "lat": 20.964136,
+    "lon": 105.763552,
+    "n": 559
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Phú Lãm",
+    "lat": 20.946317,
+    "lon": 105.756883,
+    "n": 86
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Phú Lương",
+    "lat": 20.955593,
+    "lon": 105.757822,
+    "n": 90
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Phúc La",
+    "lat": 20.970747,
+    "lon": 105.7827,
+    "n": 2037
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Quang Trung",
+    "lat": 20.972071,
+    "lon": 105.776602,
+    "n": 328
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Văn Quán",
+    "lat": 20.978106,
+    "lon": 105.788218,
+    "n": 733
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Vạn Phúc",
+    "lat": 20.977306,
+    "lon": 105.777244,
+    "n": 320
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Yên Nghĩa",
+    "lat": 20.99021,
+    "lon": 105.78354,
+    "n": 169
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Yết Kiêu",
+    "lat": 20.973387,
+    "lon": 105.778651,
+    "n": 8
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Bồ Đề",
+    "lat": 21.046419,
+    "lon": 105.878122,
+    "n": 445
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Gia Thụy",
+    "lat": 21.046885,
+    "lon": 105.878423,
+    "n": 11
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Giang Biên",
+    "lat": 21.052159,
+    "lon": 105.898254,
+    "n": 218
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Long Biên",
+    "lat": 21.02731,
+    "lon": 105.896407,
+    "n": 77
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Ngọc Lâm",
+    "lat": 21.044692,
+    "lon": 105.868001,
+    "n": 167
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Ngọc Thụy",
+    "lat": 21.061293,
+    "lon": 105.881931,
+    "n": 34
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Phúc Lợi",
+    "lat": 21.039335,
+    "lon": 105.906517,
+    "n": 5
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Phúc Đồng",
+    "lat": 21.040625,
+    "lon": 105.904321,
+    "n": 174
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Sài Đồng",
+    "lat": 21.038863,
+    "lon": 105.907824,
+    "n": 7
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Thượng Thanh",
+    "lat": 21.057828,
+    "lon": 105.867618,
+    "n": 554
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Thạch Bàn",
+    "lat": 21.027035,
+    "lon": 105.896603,
+    "n": 1
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Việt Hưng",
+    "lat": 21.049798,
+    "lon": 105.905859,
+    "n": 134
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Đức Giang",
+    "lat": 21.066207,
+    "lon": 105.892013,
+    "n": 463
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Cầu Diễn",
+    "lat": 21.03195,
+    "lon": 105.766408,
+    "n": 2249
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Mễ Trì",
+    "lat": 21.005042,
+    "lon": 105.7797,
+    "n": 826
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Mỹ Đình 1",
+    "lat": 21.029225,
+    "lon": 105.768061,
+    "n": 1373
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Mỹ Đình 2",
+    "lat": 21.029012,
+    "lon": 105.771058,
+    "n": 2987
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Phú Đô",
+    "lat": 21.008112,
+    "lon": 105.768731,
+    "n": 276
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Phương Canh",
+    "lat": 21.034259,
+    "lon": 105.752214,
+    "n": 712
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Trung Văn",
+    "lat": 20.990949,
+    "lon": 105.78457,
+    "n": 1840
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Tây Mỗ",
+    "lat": 21.005559,
+    "lon": 105.748232,
+    "n": 427
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Xuân Phương",
+    "lat": 21.033044,
+    "lon": 105.754928,
+    "n": 175
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Đại Mỗ",
+    "lat": 20.991956,
+    "lon": 105.782934,
+    "n": 517
+  },
+  {
+    "district": "Thanh Trì",
+    "ward": "Ngũ Hiệp",
+    "lat": 20.945458,
+    "lon": 105.848914,
+    "n": 3
+  },
+  {
+    "district": "Thanh Trì",
+    "ward": "Ngọc Hồi",
+    "lat": 20.937628,
+    "lon": 105.839828,
+    "n": 1
+  },
+  {
+    "district": "Thanh Trì",
+    "ward": "Tam Hiệp",
+    "lat": 20.949643,
+    "lon": 105.842348,
+    "n": 2
+  },
+  {
+    "district": "Thanh Trì",
+    "ward": "Thanh Liệt",
+    "lat": 20.972284,
+    "lon": 105.820202,
+    "n": 6
+  },
+  {
+    "district": "Thanh Trì",
+    "ward": "Tân Triều",
+    "lat": 20.983393,
+    "lon": 105.803536,
+    "n": 486
+  },
+  {
+    "district": "Thanh Trì",
+    "ward": "Tả Thanh Oai",
+    "lat": 20.978863,
+    "lon": 105.799817,
+    "n": 55
+  },
+  {
+    "district": "Thanh Trì",
+    "ward": "Tứ Hiệp",
+    "lat": 20.945606,
+    "lon": 105.847213,
+    "n": 345
+  },
+  {
+    "district": "Thanh Trì",
+    "ward": "Đại áng",
+    "lat": 20.937628,
+    "lon": 105.839828,
+    "n": 2
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Hạ Đình",
+    "lat": 20.9711,
+    "lon": 105.821643,
+    "n": 296
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Khương Mai",
+    "lat": 20.994623,
+    "lon": 105.830567,
+    "n": 128
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Khương Trung",
+    "lat": 20.993762,
+    "lon": 105.817248,
+    "n": 248
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Khương Đình",
+    "lat": 20.990477,
+    "lon": 105.814766,
+    "n": 193
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Kim Giang",
+    "lat": 20.970438,
+    "lon": 105.821815,
+    "n": 8
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Nhân Chính",
+    "lat": 21.003163,
+    "lon": 105.802702,
+    "n": 4033
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Phương Liệt",
+    "lat": 20.988552,
+    "lon": 105.832599,
+    "n": 60
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Thanh Xuân Bắc",
+    "lat": 20.98906,
+    "lon": 105.800879,
+    "n": 511
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Thanh Xuân Nam",
+    "lat": 20.982105,
+    "lon": 105.800559,
+    "n": 4
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Thanh Xuân Trung",
+    "lat": 20.999141,
+    "lon": 105.80444,
+    "n": 3598
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Thượng Đình",
+    "lat": 20.99589,
+    "lon": 105.809593,
+    "n": 10
+  },
+  {
+    "district": "Tây Hồ",
+    "ward": "Bưởi",
+    "lat": 21.064594,
+    "lon": 105.812852,
+    "n": 2
+  },
+  {
+    "district": "Tây Hồ",
+    "ward": "Nhật Tân",
+    "lat": 21.062117,
+    "lon": 105.813859,
+    "n": 2
+  },
+  {
+    "district": "Tây Hồ",
+    "ward": "Phú Thượng",
+    "lat": 21.079014,
+    "lon": 105.805377,
+    "n": 33
+  },
+  {
+    "district": "Tây Hồ",
+    "ward": "Quảng An",
+    "lat": 21.063056,
+    "lon": 105.828951,
+    "n": 205
+  },
+  {
+    "district": "Tây Hồ",
+    "ward": "Thụy Khuê",
+    "lat": 21.042453,
+    "lon": 105.816093,
+    "n": 218
+  },
+  {
+    "district": "Tây Hồ",
+    "ward": "Xuân La",
+    "lat": 21.045351,
+    "lon": 105.796538,
+    "n": 107
+  },
+  {
+    "district": "Tây Hồ",
+    "ward": "Yên Phụ",
+    "lat": 21.050941,
+    "lon": 105.840525,
+    "n": 1
+  },
+  {
+    "district": "Đông Anh",
+    "ward": "Nguyên Khê",
+    "lat": 21.177644,
+    "lon": 105.839182,
+    "n": 2
+  },
+  {
+    "district": "Đông Anh",
+    "ward": "Đông Anh",
+    "lat": 21.122224,
+    "lon": 105.842052,
+    "n": 8
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Cát Linh",
+    "lat": 21.024983,
+    "lon": 105.82954,
+    "n": 4
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Cát Linh",
+    "lat": 21.024527,
+    "lon": 105.830494,
+    "n": 8
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Hàng Bột",
+    "lat": 21.021504,
+    "lon": 105.831231,
+    "n": 3
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Hàng Bột",
+    "lat": 21.02347,
+    "lon": 105.832248,
+    "n": 48
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Khâm Thiên",
+    "lat": 21.018854,
+    "lon": 105.835202,
+    "n": 22
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Khương Thượng",
+    "lat": 21.005352,
+    "lon": 105.829589,
+    "n": 25
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Kim Liên",
+    "lat": 21.007517,
+    "lon": 105.832303,
+    "n": 263
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Láng Hạ",
+    "lat": 21.018417,
+    "lon": 105.813684,
+    "n": 24
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Láng Thượng",
+    "lat": 21.020353,
+    "lon": 105.815612,
+    "n": 18
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Láng Hạ",
+    "lat": 21.017471,
+    "lon": 105.813394,
+    "n": 577
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Láng Thượng",
+    "lat": 21.020659,
+    "lon": 105.810912,
+    "n": 369
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Nam Đồng",
+    "lat": 21.013715,
+    "lon": 105.832064,
+    "n": 5
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Nam Đồng",
+    "lat": 21.013295,
+    "lon": 105.829274,
+    "n": 93
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Ngã Tư Sở",
+    "lat": 21.009007,
+    "lon": 105.819313,
+    "n": 3
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Phương Liên - Trung Tự",
+    "lat": 21.009241,
+    "lon": 105.831564,
+    "n": 40
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Phương Mai",
+    "lat": 21.00006,
+    "lon": 105.835962,
+    "n": 180
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Quang Trung",
+    "lat": 21.0095,
+    "lon": 105.82557,
+    "n": 100
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Thịnh Quang",
+    "lat": 21.010285,
+    "lon": 105.818466,
+    "n": 4
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Thổ Quan",
+    "lat": 21.019138,
+    "lon": 105.836279,
+    "n": 1
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Thịnh Quang",
+    "lat": 21.010544,
+    "lon": 105.818649,
+    "n": 265
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Thổ Quan",
+    "lat": 21.019077,
+    "lon": 105.834682,
+    "n": 9
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Trung Liệt",
+    "lat": 21.010021,
+    "lon": 105.821175,
+    "n": 2
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Trung Liệt",
+    "lat": 21.010456,
+    "lon": 105.821785,
+    "n": 137
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Trung Tự",
+    "lat": 21.010471,
+    "lon": 105.830806,
+    "n": 2
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Văn Chương",
+    "lat": 21.021076,
+    "lon": 105.833735,
+    "n": 24
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Ô Chợ Dừa",
+    "lat": 21.022665,
+    "lon": 105.825658,
+    "n": 9
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Ô Chợ Dừa",
+    "lat": 21.017713,
+    "lon": 105.824602,
+    "n": 103
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Đàn",
+    "lat": 21.011609,
+    "lon": 105.836487,
+    "n": 10
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Phường Ba Đình",
+    "lat": 21.045726,
+    "lon": 105.843392,
+    "n": 72
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Phường Giảng Võ",
+    "lat": 21.029188,
+    "lon": 105.821075,
+    "n": 195
+  },
+  {
+    "district": "Ba Đình",
+    "ward": "Phường Ngọc Hà",
+    "lat": 21.036468,
+    "lon": 105.81475,
+    "n": 469
+  },
+  {
+    "district": "Bắc Từ Liêm",
+    "ward": "Phường Phú Diễn",
+    "lat": 21.039159,
+    "lon": 105.769564,
+    "n": 1075
+  },
+  {
+    "district": "Cầu Giấy",
+    "ward": "Phường Nghĩa Đô",
+    "lat": 21.041114,
+    "lon": 105.790392,
+    "n": 274
+  },
+  {
+    "district": "Gia Lâm",
+    "ward": "Xã Gia Lâm",
+    "lat": 21.011843,
+    "lon": 105.9481,
+    "n": 2235
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Phường Bạch Mai",
+    "lat": 21.002119,
+    "lon": 105.85197,
+    "n": 320
+  },
+  {
+    "district": "Hai Bà Trưng",
+    "ward": "Phường Hai Bà Trưng",
+    "lat": 21.01345,
+    "lon": 105.855656,
+    "n": 79
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Phường Cửa Nam",
+    "lat": 21.022406,
+    "lon": 105.853349,
+    "n": 68
+  },
+  {
+    "district": "Hoàn Kiếm",
+    "ward": "Phường Hoàn Kiếm",
+    "lat": 21.034824,
+    "lon": 105.850906,
+    "n": 30
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Phường Hà Đông",
+    "lat": 20.970747,
+    "lon": 105.7827,
+    "n": 2037
+  },
+  {
+    "district": "Hà Đông",
+    "ward": "Phường Phú Lương",
+    "lat": 20.946317,
+    "lon": 105.756883,
+    "n": 86
+  },
+  {
+    "district": "Long Biên",
+    "ward": "Phường Bồ Đề",
+    "lat": 21.044692,
+    "lon": 105.868001,
+    "n": 167
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Phường Từ Liêm",
+    "lat": 21.03195,
+    "lon": 105.766408,
+    "n": 2249
+  },
+  {
+    "district": "Nam Từ Liêm",
+    "ward": "Phường Xuân Phương",
+    "lat": 21.03402,
+    "lon": 105.75275,
+    "n": 887
+  },
+  {
+    "district": "Thanh Trì",
+    "ward": "Xã Ngọc Hồi",
+    "lat": 20.937628,
+    "lon": 105.839828,
+    "n": 1
+  },
+  {
+    "district": "Thanh Xuân",
+    "ward": "Phường Phương Liệt",
+    "lat": 20.994623,
+    "lon": 105.830567,
+    "n": 128
+  },
+  {
+    "district": "Tây Hồ",
+    "ward": "Phường Tây Hồ",
+    "lat": 21.064594,
+    "lon": 105.812852,
+    "n": 2
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Phường Kim Liên",
+    "lat": 21.007329,
+    "lon": 105.832067,
+    "n": 288
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Phường Láng",
+    "lat": 21.020645,
+    "lon": 105.81113,
+    "n": 387
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Phường Văn Miếu - Quốc Tử Giám",
+    "lat": 21.019847,
+    "lon": 105.834509,
+    "n": 56
+  },
+  {
+    "district": "Đống Đa",
+    "ward": "Phường Đống Đa",
+    "lat": 21.010541,
+    "lon": 105.818646,
+    "n": 269
+  }
+]
