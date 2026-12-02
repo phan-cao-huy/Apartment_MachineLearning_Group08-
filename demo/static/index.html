@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Định giá Chung cư Hà Nội · Đề tài 5</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .topbar p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    .status-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 1440px;
+      margin: 20px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(360px, 1.02fr) minmax(380px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-slate { background: #f1f5f9; color: #475569; }
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .sample-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sample-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .sample-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+      min-width: 190px;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; white-space: nowrap; flex-shrink: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .notice {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      display: none;
+    }
+    .notice.show { display: block; }
+    .notice-info { background: var(--emerald-soft); color: #065f46; border: 1px solid #a7f3d0; }
+    .notice-warn { background: var(--amber-soft); color: #92400e; border: 1px solid #fde68a; }
+
+    /* Suggest dropdown */
+    .autocomplete-wrap { position: relative; }
+    .suggest-list {
+      position: absolute;
+      left: 0; right: 0; top: 100%;
+      z-index: 1200;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin-top: 4px;
+      box-shadow: 0 14px 28px rgba(15,23,42,0.16);
+      max-height: 220px;
+      overflow-y: auto;
+      display: none;
+    }
+    .suggest-list.show { display: block; }
+    .suggest-item {
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .suggest-item:hover { background: var(--primary-soft); }
+    .suggest-item small { color: var(--muted); display: block; }
+
+    /* Map */
+    #map {
+      height: 320px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      z-index: 1;
+    }
+    .poi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .poi-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .poi-box .k { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .poi-box .v { font-size: 0.96rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+    .poi-box .sub { font-size: 0.75rem; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Output Hero */
+    .hero-result {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+    .hero-price {
+      font-size: 2.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 6px 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .hero-price span { font-size: 1.05rem; font-weight: 600; color: #cbd5e1; }
+    .hero-vnd { font-size: 0.85rem; color: #cbd5e1; }
+    .hero-total-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-width: 195px;
+      text-align: right;
+    }
+    .hero-total-box .t-val { font-size: 1.6rem; font-weight: 800; color: #6ee7b7; }
+    .hero-total-box .t-sub { font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .hm-item .k { font-size: 0.74rem; color: #94a3b8; }
+    .hm-item .v { font-size: 0.95rem; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+    .hero-footnote {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.06);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    /* Tables & Bars */
+    .model-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    .model-table th {
+      text-align: left;
+      padding: 8px 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .model-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    .model-row { cursor: pointer; transition: background 0.12s ease; }
+    .model-row:hover { background: var(--surface-soft); }
+    .model-row.selected { background: var(--primary-soft); font-weight: 600; }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); }
+
+    /* SHAP */
+    .shap-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.82rem;
+    }
+    .shap-row:last-child { border-bottom: none; }
+    .shap-track {
+      height: 10px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+    .shap-bar-pos { background: var(--emerald); height: 100%; border-radius: 999px; }
+    .shap-bar-neg { background: var(--rose); height: 100%; border-radius: 999px; }
+    .shap-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pos { color: var(--emerald); }
+    .neg { color: var(--rose); }
+
+    /* Comparables */
+    .comp-list { display: flex; flex-direction: column; gap: 9px; }
+    .comp-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .comp-main { min-width: 0; flex: 1; }
+    .comp-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .comp-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .comp-price { text-align: right; white-space: nowrap; }
+    .comp-price .pm2 { font-size: 0.96rem; font-weight: 700; color: var(--primary); }
+    .comp-price .tot { font-size: 0.75rem; color: var(--muted); }
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #475569;
+      cursor: pointer;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+    .inline-check input { width: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Định giá Chung cư Hà Nội (AI Valuation Demo)</h1>
+        <p>Đầu vào: Tin rao bán (không cần giá) &amp; vị trí địa lý · Đầu ra: Đơn giá dự báo (triệu VNĐ/m²) &amp; tổng giá trị căn hộ</p>
+      </div>
+      <div class="status-pill" id="datasetStatus">Đang tải dữ liệu mô hình...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CỘT TRÁI: INPUT BÀI ĐĂNG & BẢN ĐỒ VỊ TRÍ -->
+    <section class="stack">
+      <div class="card">
+        <div class="card-title">
+          <span>1. Nhập bài đăng bán chung cư (không có giá)</span>
+          <span class="badge">NLP Parser</span>
+        </div>
+
+        <label>Mẫu bài đăng thực tế (chọn nhanh để thử):</label>
+        <div class="samples" id="sampleButtons"></div>
+
+        <label for="listingText">Nội dung tin rao bán:</label>
+        <textarea id="listingText" placeholder="Ví dụ: Chính chủ bán căn hộ Vinhomes Metropolis Liễu Giai, Ba Đình. Diện tích 80m2, 2 phòng ngủ, 2 vệ sinh, sổ đỏ chính chủ, full nội thất cao cấp."></textarea>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnPredict" type="button">Định giá ngay (VNĐ / m²)</button>
+          <button class="btn btn-secondary" id="btnParseOnly" type="button">Trích xuất thông số</button>
+        </div>
+
+        <div class="notice notice-info" id="strippedPriceNotice"></div>
+        <div class="notice notice-warn" id="areaAssumedNotice"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>2. Thông số căn hộ &amp; Vị trí địa lý</span>
+          <span class="badge badge-slate" id="geoBadge">Chưa định vị</span>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label for="areaM2">Diện tích (m²)</label>
+            <input type="number" id="areaM2" min="15" max="500" step="0.5" value="80" />
+          </div>
+          <div>
+            <label for="bedrooms">Số phòng ngủ</label>
+            <select id="bedrooms">
+              <option value="">Không rõ (Impute)</option>
+              <option value="1">1 PN / Studio</option>
+              <option value="2" selected>2 PN</option>
+              <option value="3">3 PN</option>
+              <option value="4">4 PN</option>
+              <option value="5">5+ PN</option>
+            </select>
+          </div>
+          <div>
+            <label for="bathrooms">Số phòng tắm / WC</label>
+            <select id="bathrooms">
+              <option value="">Không rõ (Impute)</option>
+              <option value="1">1 WC</option>
+              <option value="2" selected>2 WC</option>
+              <option value="3">3 WC</option>
+              <option value="4">4+ WC</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 11px;">
+          <div>
+            <label for="hasRedBook">Pháp lý</label>
+            <select id="hasRedBook">
+              <option value="">Không rõ</option>
+              <option value="1">Đã có Sổ đỏ / Sổ hồng</option>
+              <option value="0">Chưa có sổ / HĐMB</option>
+            </select>
+          </div>
+          <div>
+            <label for="interiorLevel">Nội thất</label>
+            <select id="interiorLevel">
+              <option value="">Không rõ</option>
+              <option value="2">Đầy đủ / Cao cấp</option>
+              <option value="1">Cơ bản</option>
+              <option value="0">Bàn giao thô / Trống</option>
+            </select>
+          </div>
+          <div>
+            <label for="modelSelect">Mô hình chính</label>
+            <select id="modelSelect"></select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 11px;">
+          <div>
+            <label for="districtSelect">Quận / Huyện Hà Nội</label>
+            <select id="districtSelect">
+              <option value="">Tự nhận diện từ tin rao</option>
+            </select>
+          </div>
+          <div class="autocomplete-wrap">
+            <label for="addressInput">Dự án / Đường phố / Phường</label>
+            <div style="display: flex; gap: 6px;">
+              <input type="text" id="addressInput" placeholder="VD: Vinhomes Metropolis Liễu Giai" autocomplete="off" />
+              <button class="btn btn-secondary btn-sm" id="btnGeocode" type="button" title="Định vị địa chỉ">Định vị</button>
+            </div>
+            <div class="suggest-list" id="suggestList"></div>
+          </div>
+        </div>
+
+        <label class="inline-check">
+          <input type="checkbox" id="useNominatim" checked />
+          Tự động tra cứu OpenStreetMap Nominatim trực tuyến nếu địa chỉ mới chưa có trong cache nội bộ
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>3. Bản đồ vị trí &amp; Tiện ích OpenStreetMap</span>
+          <span class="badge badge-emerald" id="coordsPill">21.0285, 105.8542</span>
+        </div>
+        <div id="map"></div>
+        <p style="margin: 8px 0 0; font-size: 0.77rem; color: var(--muted);">
+          Mẹo: Nhấp trực tiếp lên bản đồ hoặc kéo ghim đỏ để điều chỉnh chính xác vị trí tòa nhà — hệ thống tự động tính lại 4 khoảng cách không gian và cập nhật giá ngay.
+        </p>
+
+        <div class="poi-grid">
+          <div class="poi-box">
+            <div class="k">Cách Hồ Hoàn Kiếm</div>
+            <div class="v" id="distCenter">— km</div>
+            <div class="sub">Trung tâm Hà Nội</div>
+          </div>
+          <div class="poi-box">
+            <div class="k">Cách ga Metro gần nhất</div>
+            <div class="v" id="distMetro">— km</div>
+            <div class="sub" id="nameMetro">—</div>
+          </div>
+          <div class="poi-box">
+            <div class="k">Cách trường học gần nhất</div>
+            <div class="v" id="distSchool">— km</div>
+            <div class="sub" id="nameSchool">—</div>
+          </div>
+          <div class="poi-box">
+            <div class="k">Cách công viên gần nhất</div>
+            <div class="v" id="distPark">— km</div>
+            <div class="sub" id="namePark">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI: KẾT QUẢ ĐỊNH GIÁ, SO SÁNH MÔ HÌNH, SHAP & TIN TƯƠNG ĐỒNG -->
+    <section class="stack">
+      <div class="card hero-result">
+        <div class="hero-top">
+          <div>
+            <div class="hero-label" id="heroModelLabel">ĐƠN GIÁ DỰ BÁO</div>
+            <div class="hero-price" id="heroPriceM2">— <span>triệu/m²</span></div>
+            <div class="hero-vnd" id="heroPriceVnd">Nhập hoặc chọn một bài đăng để định giá</div>
+          </div>
+          <div class="hero-total-box">
+            <div class="hero-label" style="color: #a7f3d0;">TỔNG GIÁ TRỊ CĂN HỘ</div>
+            <div class="t-val" id="heroTotalPrice">— tỷ</div>
+            <div class="t-sub" id="heroAreaSummary">Diện tích: — m²</div>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hm-item">
+            <div class="k">Khoảng giá tham khảo (P15–P85)</div>
+            <div class="v" id="heroRange">—</div>
+          </div>
+          <div class="hm-item">
+            <div class="k">Mặt bằng quận (60 ngày gần)</div>
+            <div class="v" id="heroDistrictBench">—</div>
+          </div>
+          <div class="hm-item">
+            <div class="k">Độ chính xác mô hình (Test)</div>
+            <div class="v" id="heroModelScore">—</div>
+          </div>
+        </div>
+
+        <div class="hero-footnote">
+          Lưu ý (D.5): Giá dự báo phản ánh <strong>giá rao bán kỳ vọng</strong> trên thị trường (được hiệu chỉnh trọng số thời gian 2026); giá giao dịch chốt thực tế có thể chênh lệch do thương lượng, tầng, hướng ban công và tình trạng tòa nhà.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>So sánh kết quả giữa các mô hình (Đề tài 5)</span>
+          <span class="badge">Nhấn dòng để chọn</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="model-table">
+            <thead>
+              <tr>
+                <th>Mô hình</th>
+                <th>Nhóm</th>
+                <th>Đơn giá (tr/m²)</th>
+                <th>Tổng (tỷ)</th>
+                <th>MAPE Test</th>
+              </tr>
+            </thead>
+            <tbody id="modelsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Diễn giải TreeSHAP cho căn hộ này</span>
+          <span class="badge badge-emerald" id="shapBaseBadge">Mốc cơ sở: —</span>
+        </div>
+        <div id="shapList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Tin rao thực tế tương đồng ở lân cận</span>
+          <span class="badge badge-amber" id="compCountBadge">0 tin gần nhất</span>
+        </div>
+        <div class="comp-list" id="comparablesList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const state = {
+      meta: null,
+      lat: null,
+      lon: null,
+      customPin: false,
+      map: null,
+      layers: { apt: null, poi: [], lines: [], comps: [] },
+      suggestTimer: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function initMap() {
+      if (typeof L === "undefined") {
+        $("map").innerHTML = "<div style='padding:20px;color:#475569;font-size:0.85rem;'>Không tải được thư viện bản đồ Leaflet (ngoại tuyến). Bạn vẫn có thể định vị bằng địa chỉ hoặc quận/huyện.</div>";
+        return;
+      }
+      state.map = L.map("map").setView([21.0285, 105.8542], 12);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(state.map);
+
+      state.map.on("click", (ev) => {
+        setCustomPin(ev.latlng.lat, ev.latlng.lng, true);
+      });
+    }
+
+    function setCustomPin(lat, lon, triggerPredict = true) {
+      state.lat = Number(lat.toFixed(6));
+      state.lon = Number(lon.toFixed(6));
+      state.customPin = true;
+      $("coordsPill").textContent = `${state.lat.toFixed(5)}, ${state.lon.toFixed(5)}`;
+      if (triggerPredict) predict();
+    }
+
+    function renderMapOverlays(loc, comparables) {
+      if (!state.map || typeof L === "undefined") return;
+      if (state.layers.apt) state.map.removeLayer(state.layers.apt);
+      state.layers.poi.forEach((l) => state.map.removeLayer(l));
+      state.layers.lines.forEach((l) => state.map.removeLayer(l));
+      state.layers.comps.forEach((l) => state.map.removeLayer(l));
+      state.layers.poi = [];
+      state.layers.lines = [];
+      state.layers.comps = [];
+
+      const aptLatLng = [loc.lat, loc.lon];
+      const aptMarker = L.circleMarker(aptLatLng, {
+        radius: 10, color: "#991b1b", weight: 3, fillColor: "#ef4444", fillOpacity: 0.95,
+      }).addTo(state.map).bindPopup(`<b>Căn hộ đang định giá</b><br/>${loc.matched_label || ""}`);
+      state.layers.apt = aptMarker;
+
+      const poiSpecs = [
+        { key: "nearest_metro", label: "Ga Metro", color: "#2563eb" },
+        { key: "nearest_school", label: "Trường học", color: "#d97706" },
+        { key: "nearest_park", label: "Công viên", color: "#059669" },
+      ];
+      poiSpecs.forEach((spec) => {
+        const p = loc[spec.key];
+        if (!p) return;
+        const m = L.circleMarker([p.lat, p.lon], {
+          radius: 7, color: "#fff", weight: 2, fillColor: spec.color, fillOpacity: 0.95,
+        }).addTo(state.map).bindPopup(`<b>${spec.label}:</b> ${p.name}<br/>Cách ${p.dist_km.toFixed(2)} km`);
+        const line = L.polyline([aptLatLng, [p.lat, p.lon]], {
+          color: spec.color, weight: 2, dashArray: "5, 6", opacity: 0.75,
+        }).addTo(state.map);
+        state.layers.poi.push(m);
+        state.layers.lines.push(line);
+      });
+
+      (comparables || []).forEach((c) => {
+        const cm = L.circleMarker([c.lat, c.lon], {
+          radius: 5, color: "#5b21b6", weight: 1.5, fillColor: "#8b5cf6", fillOpacity: 0.75,
+        }).addTo(state.map).bindPopup(
+          `<b>${c.price_per_m2.toFixed(1)} tr/m²</b> · ${c.area_m2}m²<br/>${c.title.slice(0, 70)}`
+        );
+        state.layers.comps.push(cm);
+      });
+
+      if (loc.geo_level !== "map_pin") {
+        state.map.setView(aptLatLng, loc.geo_level === "district" ? 13 : 14);
+      } else {
+        state.map.panTo(aptLatLng);
+      }
+    }
+
+    function applyParsedToForm(parsed, loc) {
+      const eff = parsed.effective_features || parsed;
+      if (eff.area_m2 !== null && eff.area_m2 !== undefined) $("areaM2").value = eff.area_m2;
+      $("bedrooms").value = eff.bedrooms !== null && eff.bedrooms !== undefined ? String(Math.min(eff.bedrooms, 5)) : "";
+      $("bathrooms").value = eff.bathrooms !== null && eff.bathrooms !== undefined ? String(Math.min(eff.bathrooms, 4)) : "";
+      $("hasRedBook").value = eff.has_red_book !== null && eff.has_red_book !== undefined ? String(eff.has_red_book) : "";
+      $("interiorLevel").value = eff.interior_level !== null && eff.interior_level !== undefined ? String(eff.interior_level) : "";
+
+      const dist = (loc && loc.district) || parsed.resolved_district || parsed.district || "";
+      $("districtSelect").value = (dist && [...$("districtSelect").options].some((o) => o.value === dist)) ? dist : "";
+      $("addressInput").value = parsed.address_query || "";
+      if (loc) {
+        state.lat = loc.lat;
+        state.lon = loc.lon;
+        state.customPin = false;
+      }
+    }
+
+    function readFormPayload(includeText = true) {
+      const numOrNull = (v) => (v === "" || v === null || v === undefined ? null : Number(v));
+      return {
+        listing_text: includeText ? $("listingText").value : "",
+        address: $("addressInput").value.trim() || null,
+        district: $("districtSelect").value || null,
+        area_m2: numOrNull($("areaM2").value),
+        bedrooms: numOrNull($("bedrooms").value),
+        bathrooms: numOrNull($("bathrooms").value),
+        has_red_book: numOrNull($("hasRedBook").value),
+        interior_level: numOrNull($("interiorLevel").value),
+        lat: state.customPin ? state.lat : null,
+        lon: state.customPin ? state.lon : null,
+        use_nominatim: $("useNominatim").checked,
+        model: $("modelSelect").value || "ensemble",
+      };
+    }
+
+    async function parseAndFill() {
+      const res = await fetch("/api/parse", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          listing_text: $("listingText").value,
+          use_nominatim: $("useNominatim").checked,
+        }),
+      });
+      const data = await res.json();
+      applyParsedToForm(data.parsed, data.location);
+      renderLocation(data.location, []);
+      showNotices(data.parsed, data.parsed.area_m2 === null);
+    }
+
+    async function geocodeAddressOnly() {
+      state.customPin = false;
+      const res = await fetch("/api/geocode", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          address: $("addressInput").value.trim(),
+          district: $("districtSelect").value || null,
+          use_nominatim: $("useNominatim").checked,
+        }),
+      });
+      const data = await res.json();
+      state.lat = data.location.lat;
+      state.lon = data.location.lon;
+      renderLocation(data.location, []);
+      predict();
+    }
+
+    function showNotices(parsed, areaAssumed) {
+      const sn = $("strippedPriceNotice");
+      if (parsed.stripped_price_mentions && parsed.stripped_price_mentions.length) {
+        sn.textContent = `Đã tự động loại bỏ thông tin giá trong bài đăng (${parsed.stripped_price_mentions.join(", ")}) — mô hình dự báo hoàn toàn độc lập.`;
+        sn.classList.add("show");
+      } else {
+        sn.classList.remove("show");
+      }
+      const an = $("areaAssumedNotice");
+      if (areaAssumed) {
+        an.textContent = "Chưa nhận diện được diện tích từ văn bản, đang dùng tạm 70 m² — bạn có thể nhập lại ở ô Diện tích bên dưới.";
+        an.classList.add("show");
+      } else {
+        an.classList.remove("show");
+      }
+    }
+
+    function renderLocation(loc, comparables) {
+      if (!loc) return;
+      $("coordsPill").textContent = `${loc.lat.toFixed(5)}, ${loc.lon.toFixed(5)}`;
+      $("geoBadge").textContent = loc.geo_level_label || loc.geo_level;
+      $("distCenter").textContent = `${loc.dist_center_km.toFixed(2)} km`;
+      $("distMetro").textContent = `${loc.dist_metro_km.toFixed(2)} km`;
+      $("nameMetro").textContent = loc.nearest_metro ? loc.nearest_metro.name : "—";
+      $("distSchool").textContent = `${loc.dist_school_km.toFixed(2)} km`;
+      $("nameSchool").textContent = loc.nearest_school ? loc.nearest_school.name : "—";
+      $("distPark").textContent = `${loc.dist_park_km.toFixed(2)} km`;
+      $("namePark").textContent = loc.nearest_park ? loc.nearest_park.name : "—";
+      renderMapOverlays(loc, comparables);
+    }
+
+    function renderResult(data) {
+      const p = data.primary_output;
+      const area = data.parsed_listing.effective_features.area_m2;
+      const loc = data.location;
+
+      showNotices(data.parsed_listing, data.parsed_listing.effective_features.area_assumed);
+      renderLocation(loc, data.comparables);
+
+      $("heroModelLabel").textContent = `ĐƠN GIÁ DỰ BÁO · ${p.name.toUpperCase()}`;
+      $("heroPriceM2").innerHTML = `${p.price_per_m2.toFixed(1)} <span>triệu/m²</span>`;
+      const exactVnd = Math.round(p.price_per_m2 * 1_000_000).toLocaleString("vi-VN");
+      $("heroPriceVnd").textContent = `≈ ${exactVnd} VNĐ / m² · ${loc.district || "Hà Nội"}${data.parsed_listing.ward_2025 ? " · " + data.parsed_listing.ward_2025 : ""}`;
+      $("heroTotalPrice").textContent = `${p.total_price_billion.toFixed(2)} tỷ`;
+      $("heroAreaSummary").textContent = `Diện tích: ${area} m² (${p.range_total_billion[0].toFixed(2)} – ${p.range_total_billion[1].toFixed(2)} tỷ)`;
+
+      $("heroRange").textContent = `${p.range_per_m2[0].toFixed(1)} – ${p.range_per_m2[1].toFixed(1)} tr/m²`;
+      if (data.district_benchmark) {
+        $("heroDistrictBench").textContent = `${data.district_benchmark.median_price.toFixed(1)} tr/m² (${data.district_benchmark.n.toLocaleString("vi-VN")} tin)`;
+      } else {
+        $("heroDistrictBench").textContent = "Chưa đủ mẫu quận";
+      }
+      $("heroModelScore").textContent = `MAPE ${p.mape_price_pct.toFixed(2)}% · RMSE ${p.rmse_log.toFixed(3)}`;
+
+      // Model comparison table
+      const maxPrice = Math.max(...data.all_models.map((m) => m.price_per_m2), 1);
+      const tbody = $("modelsTableBody");
+      tbody.innerHTML = "";
+      data.all_models.forEach((m) => {
+        const tr = document.createElement("tr");
+        tr.className = `model-row ${m.is_selected ? "selected" : ""}`;
+        const pctWidth = Math.round((m.price_per_m2 / maxPrice) * 100);
+        tr.innerHTML = `
+          <td>${m.name}</td>
+          <td><span class="badge badge-slate">${m.group}</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="min-width:52px;">${m.price_per_m2.toFixed(1)}</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${pctWidth}%"></div></div>
+            </div>
+          </td>
+          <td>${m.total_price_billion.toFixed(2)}</td>
+          <td>${m.mape_price_pct.toFixed(2)}%</td>
+        `;
+        tr.addEventListener("click", () => {
+          $("modelSelect").value = m.model_key;
+          predict(false);
+        });
+        tbody.appendChild(tr);
+      });
+
+      // SHAP explanation
+      const shap = data.shap;
+      $("shapBaseBadge").textContent = `Mốc cơ sở XGB: ${shap.base_price_per_m2.toFixed(1)} tr/m²`;
+      const maxAbs = Math.max(...shap.contributions.map((c) => Math.abs(c.shap_log)), 0.01);
+      const shapList = $("shapList");
+      shapList.innerHTML = "";
+      shap.contributions.slice(0, 8).forEach((c) => {
+        const w = Math.min(100, Math.round((Math.abs(c.shap_log) / maxAbs) * 100));
+        const isPos = c.pct_effect >= 0;
+        const valText = c.value === null || c.value === undefined ? "thiếu" : (Number.isInteger(c.value) ? c.value : Number(c.value).toFixed(2));
+        const row = document.createElement("div");
+        row.className = "shap-row";
+        row.innerHTML = `
+          <div><b>${c.label}</b> <span style="color:var(--muted);">(${valText})</span></div>
+          <div class="shap-track"><div class="${isPos ? "shap-bar-pos" : "shap-bar-neg"}" style="width:${w}%"></div></div>
+          <div class="shap-val ${isPos ? "pos" : "neg"}">${isPos ? "+" : ""}${c.pct_effect.toFixed(1)}%</div>
+        `;
+        shapList.appendChild(row);
+      });
+
+      // Comparables
+      const comps = data.comparables || [];
+      $("compCountBadge").textContent = `${comps.length} tin gần nhất`;
+      const compEl = $("comparablesList");
+      compEl.innerHTML = "";
+      if (!comps.length) {
+        compEl.innerHTML = "<div style='color:var(--muted);font-size:0.84rem;'>Không có tin rao tham chiếu phù hợp gần vị trí này.</div>";
+      } else {
+        comps.forEach((c) => {
+          const item = document.createElement("div");
+          item.className = "comp-item";
+          item.innerHTML = `
+            <div class="comp-main">
+              <div class="comp-title" title="${c.title}">${c.title || c.address || "Tin rao căn hộ"}</div>
+              <div class="comp-sub">${c.district} · ${c.area_m2} m² · Cách ${c.distance_km.toFixed(2)} km · ${c.collected_at}</div>
+            </div>
+            <div class="comp-price">
+              <div class="pm2">${c.price_per_m2.toFixed(1)} tr/m²</div>
+              <div class="tot">${c.total_price_billion.toFixed(2)} tỷ</div>
+            </div>
+          `;
+          compEl.appendChild(item);
+        });
+      }
+    }
+
+    async function predict(fromListingText = false) {
+      $("btnPredict").disabled = true;
+      $("btnPredict").textContent = "Đang tính giá...";
+      try {
+        let payload;
+        if (fromListingText) {
+          state.customPin = false;
+          payload = {
+            listing_text: $("listingText").value,
+            use_nominatim: $("useNominatim").checked,
+            model: $("modelSelect").value || "ensemble",
+          };
+        } else {
+          payload = readFormPayload(false);
+        }
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          alert(err.detail || "Không thể định giá.");
+          return;
+        }
+        const data = await res.json();
+        if (fromListingText) {
+          applyParsedToForm(data.parsed_listing, data.location);
+        }
+        renderResult(data);
+      } finally {
+        $("btnPredict").disabled = false;
+        $("btnPredict").textContent = "Định giá ngay (VNĐ / m²)";
+      }
+    }
+
+    async function fetchSuggestions() {
+      const q = $("addressInput").value.trim();
+      const d = $("districtSelect").value;
+      const list = $("suggestList");
+      if (q.length < 2) {
+        list.classList.remove("show");
+        return;
+      }
+      const res = await fetch(`/api/suggest_locations?q=${encodeURIComponent(q)}&district=${encodeURIComponent(d)}&limit=8`);
+      const data = await res.json();
+      list.innerHTML = "";
+      if (!data.items.length) {
+        list.classList.remove("show");
+        return;
+      }
+      data.items.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "suggest-item";
+        div.innerHTML = `${item.label}<small>${item.district}</small>`;
+        div.addEventListener("mousedown", () => {
+          $("addressInput").value = item.label;
+          $("districtSelect").value = item.district;
+          state.lat = item.lat;
+          state.lon = item.lon;
+          state.customPin = true;
+          list.classList.remove("show");
+          predict(false);
+        });
+        list.appendChild(div);
+      });
+      list.classList.add("show");
+    }
+
+    async function bootstrap() {
+      initMap();
+      const res = await fetch("/api/meta");
+      const meta = await res.json();
+      state.meta = meta;
+
+      const md = meta.metadata;
+      $("datasetStatus").textContent = `${(md.train_rows + md.test_rows).toLocaleString("vi-VN")} tin Hà Nội (${md.date_min} → ${md.date_max}) · ${meta.poi_counts.metro} ga Metro · ${meta.poi_counts.school.toLocaleString("vi-VN")} trường · ${meta.poi_counts.park} công viên`;
+
+      const distSel = $("districtSelect");
+      meta.districts.forEach((d) => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        distSel.appendChild(opt);
+      });
+
+      const modSel = $("modelSelect");
+      meta.model_order.forEach((k) => {
+        const m = md.models[k];
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = `${m.name} (MAPE ${m.mape_price_pct.toFixed(1)}%)`;
+        modSel.appendChild(opt);
+      });
+      modSel.value = "ensemble";
+
+      const sampleWrap = $("sampleButtons");
+      meta.sample_listings.forEach((s, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `sample-btn ${idx === 0 ? "active" : ""}`;
+        btn.textContent = s.label;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".sample-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          $("listingText").value = s.listing_text;
+          $("districtSelect").value = "";
+          $("addressInput").value = "";
+          predict(true);
+        });
+        sampleWrap.appendChild(btn);
+      });
+
+      $("btnPredict").addEventListener("click", () => predict(true));
+      $("btnParseOnly").addEventListener("click", parseAndFill);
+      $("btnGeocode").addEventListener("click", geocodeAddressOnly);
+
+      ["areaM2", "bedrooms", "bathrooms", "hasRedBook", "interiorLevel", "modelSelect"].forEach((id) => {
+        $(id).addEventListener("change", () => predict(false));
+      });
+      $("districtSelect").addEventListener("change", () => {
+        state.customPin = false;
+        $("addressInput").value = "";
+        predict(false);
+      });
+
+      $("addressInput").addEventListener("input", () => {
+        clearTimeout(state.suggestTimer);
+        state.suggestTimer = setTimeout(fetchSuggestions, 180);
+      });
+      $("addressInput").addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          $("suggestList").classList.remove("show");
+          geocodeAddressOnly();
+        }
+      });
+      $("addressInput").addEventListener("blur", () => setTimeout(() => $("suggestList").classList.remove("show"), 180));
+
+      // Khởi chạy với mẫu đầu tiên
+      if (meta.sample_listings.length) {
+        $("listingText").value = meta.sample_listings[0].listing_text;
+        await predict(true);
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
