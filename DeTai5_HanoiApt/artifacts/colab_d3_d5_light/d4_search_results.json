@@ -1,0 +1,3439 @@
+{
+  "dataset": "hanoi_apt_d2_review.csv",
+  "audit": {
+    "train_rows": 149275,
+    "test_rows": 3720,
+    "test_dates": [
+      "2026-03-23",
+      "2026-03-30"
+    ],
+    "time_basis": "published_at_proxy",
+    "fold_validation_rows": [
+      29770,
+      29759,
+      29758,
+      30190,
+      29798
+    ],
+    "fold_validation_sha256": [
+      "abbfe4c4c4b264edbd8ce4cbbb8dd249dcf7879b48955b0ba4708830c22f7b5c",
+      "be3e4e6be8076fcfbfa7d28f7491e8e9950aedd6dae89a992a4107eb6b4779b6",
+      "0ebb1bf2eadba13e490ceff8bf60c97cd0f016a0ed39c83eaf4f4ff88627b47b",
+      "23fdf6fd33faab7beba2bc7b038ae9a84015d8b105423961396b2f9ea54e91bb",
+      "41d30cf5e9a611e49e4698e241ba2f1990741b225964ca55139bf8710862c2ae"
+    ],
+    "test_title_seen_in_train_share": 0.07849462365591398,
+    "n_blocks": 24,
+    "share_rows_in_district_level_blocks": 1.0,
+    "share_rows_with_ward_2025": 0.0871947747445989
+  },
+  "features": [
+    "area_m2",
+    "bedrooms",
+    "bathrooms",
+    "has_red_book",
+    "interior_level",
+    "lat",
+    "lon",
+    "dist_center_km",
+    "dist_metro_km",
+    "dist_school_km",
+    "dist_park_km"
+  ],
+  "default_params": {
+    "learning_rate": 0.1,
+    "max_depth": 6,
+    "min_child_weight": 3,
+    "subsample": 0.85,
+    "colsample_bytree": 0.9,
+    "reg_lambda": 1.0
+  },
+  "space": {
+    "learning_rate": [
+      "float_log",
+      0.03,
+      0.3
+    ],
+    "max_depth": [
+      "int",
+      3,
+      9
+    ],
+    "min_child_weight": [
+      "float_log",
+      1,
+      30
+    ]
+  },
+  "budget_per_method": 9,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "dataset_sha256": "08ecb7c6304a407e25d5d18c1f40b0bde7a123906fa47e5acc084940338725e6",
+  "max_rows": null,
+  "threads": 2,
+  "max_rounds": 400,
+  "patience": 20,
+  "baseline": {
+    "mean_log_price": {
+      "rmse_log": 0.3001732044502174,
+      "mape_log_pct": 4.936946327744372,
+      "mape_price_pct": 20.7900960988453
+    },
+    "xgboost_default_early_stopping": {
+      "params": {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "min_child_weight": 3,
+        "subsample": 0.85,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1.0
+      },
+      "cv_rmse_log": 0.2943476863341116,
+      "fold_rmse_log": [
+        0.25885992807317043,
+        0.36175709710767556,
+        0.2812233569432349,
+        0.30518656075234507,
+        0.26471148879413187
+      ],
+      "fold_rounds": [
+        36,
+        1,
+        42,
+        7,
+        19
+      ],
+      "fold_trained_rounds": [
+        56,
+        21,
+        62,
+        27,
+        39
+      ],
+      "rounds": 19,
+      "rmse_log": 0.23115326526388105,
+      "mape_log_pct": 3.6458212284594094,
+      "mape_price_pct": 15.489338523491366
+    },
+    "xgboost_default_fixed_rounds": {
+      "params": {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "min_child_weight": 3,
+        "subsample": 0.85,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1.0
+      },
+      "cv_rmse_log": 0.328210455771088,
+      "fold_rmse_log": [
+        0.28430151855230634,
+        0.391342328518786,
+        0.32673719279825175,
+        0.32446218610219846,
+        0.3142090528838971
+      ],
+      "fold_rounds": [
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "fold_trained_rounds": [
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "rounds": 400
+    },
+    "lightgbm_default": {
+      "cv_rmse_log": 0.29809158803128344,
+      "rounds": 5,
+      "rmse_log": 0.2666116172960451,
+      "mape_log_pct": 4.2528998318278255,
+      "mape_price_pct": 17.928969201601927
+    }
+  },
+  "search_summary": {
+    "grid": {
+      "mean_cv_rmse_log": 0.2922676506589895,
+      "sd_cv_rmse_log": 0.001622911209460624,
+      "mean_search_seconds": 44.63980343366711,
+      "mean_total_trained_rounds": 2550.3333333333335,
+      "mean_best_so_far": [
+        0.29584281958558356,
+        0.29363258159959177,
+        0.29337055145575314,
+        0.29337055145575314,
+        0.29337055145575314,
+        0.29337055145575314,
+        0.2922676506589895,
+        0.2922676506589895,
+        0.2922676506589895
+      ],
+      "mean_test_rmse_log": 0.2361652541319472,
+      "mean_test_mape_log_pct": 3.764298107275918,
+      "mean_test_mape_price_pct": 15.994544242598764,
+      "sd_test_rmse_log": 0.0013755608096238567,
+      "sd_test_mape_log_pct": 0.06560261524812756,
+      "sd_test_mape_price_pct": 0.31180803658818385
+    },
+    "random": {
+      "mean_cv_rmse_log": 0.2917434148912787,
+      "sd_cv_rmse_log": 0.0008093788225647444,
+      "mean_search_seconds": 37.6437356856671,
+      "mean_total_trained_rounds": 2060.3333333333335,
+      "mean_best_so_far": [
+        0.29552450473371056,
+        0.2936668965557436,
+        0.2936668965557436,
+        0.29348939532192103,
+        0.2917434148912787,
+        0.2917434148912787,
+        0.2917434148912787,
+        0.2917434148912787,
+        0.2917434148912787
+      ],
+      "mean_test_rmse_log": 0.2471600753396903,
+      "mean_test_mape_log_pct": 3.90491609253643,
+      "mean_test_mape_price_pct": 16.541156837097805,
+      "sd_test_rmse_log": 0.01505945225456459,
+      "sd_test_mape_log_pct": 0.2304704375009979,
+      "sd_test_mape_price_pct": 0.9172441998358852
+    },
+    "tpe": {
+      "mean_cv_rmse_log": 0.2913762180363413,
+      "sd_cv_rmse_log": 0.004004067685515175,
+      "mean_search_seconds": 49.02077242133297,
+      "mean_total_trained_rounds": 3005.6666666666665,
+      "mean_best_so_far": [
+        0.29846381143585893,
+        0.29283517443714535,
+        0.29283517443714535,
+        0.29160874499432654,
+        0.2913762180363413,
+        0.2913762180363413,
+        0.2913762180363413,
+        0.2913762180363413,
+        0.2913762180363413
+      ],
+      "mean_test_rmse_log": 0.2303552078897182,
+      "mean_test_mape_log_pct": 3.6612142151717335,
+      "mean_test_mape_price_pct": 15.57418192077231,
+      "sd_test_rmse_log": 0.0021060983411854235,
+      "sd_test_mape_log_pct": 0.018354236425003938,
+      "sd_test_mape_price_pct": 0.07061103098684778
+    }
+  },
+  "method_selected_by_cv": "tpe",
+  "runs": [
+    {
+      "seed": 42,
+      "method": "grid",
+      "seconds": 44.840432540999245,
+      "n_evaluations": 9,
+      "total_trained_rounds": 2549,
+      "best": {
+        "params": {
+          "learning_rate": 0.3,
+          "max_depth": 3,
+          "min_child_weight": 5,
+          "subsample": 0.85,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        },
+        "cv_rmse_log": 0.2920229318799586,
+        "fold_rmse_log": [
+          0.2496289593930032,
+          0.3525739433487136,
+          0.28571075255135653,
+          0.3079152798235504,
+          0.26428572428316915
+        ],
+        "fold_rounds": [
+          41,
+          1,
+          29,
+          15,
+          4
+        ],
+        "fold_trained_rounds": [
+          61,
+          21,
+          49,
+          35,
+          24
+        ],
+        "rounds": 15
+      },
+      "best_so_far": [
+        0.2954687495859537,
+        0.29435073208983187,
+        0.29435073208983187,
+        0.29435073208983187,
+        0.29435073208983187,
+        0.29435073208983187,
+        0.2920229318799586,
+        0.2920229318799586,
+        0.2920229318799586
+      ],
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.03,
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2954687495859537,
+          "fold_rmse_log": [
+            0.24684535118362727,
+            0.36678252151656654,
+            0.30654046366878474,
+            0.2756458579787869,
+            0.28152955358200304
+          ],
+          "fold_rounds": [
+            138,
+            1,
+            183,
+            142,
+            2
+          ],
+          "fold_trained_rounds": [
+            158,
+            21,
+            203,
+            162,
+            22
+          ],
+          "rounds": 138
+        },
+        {
+          "params": {
+            "learning_rate": 0.03,
+            "max_depth": 6,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29435073208983187,
+          "fold_rmse_log": [
+            0.2556041726447256,
+            0.36733719767898404,
+            0.2753299648778169,
+            0.29719945698878114,
+            0.2762828682588516
+          ],
+          "fold_rounds": [
+            37,
+            3,
+            167,
+            17,
+            46
+          ],
+          "fold_trained_rounds": [
+            57,
+            23,
+            187,
+            37,
+            66
+          ],
+          "rounds": 37
+        },
+        {
+          "params": {
+            "learning_rate": 0.03,
+            "max_depth": 9,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2961488956746131,
+          "fold_rmse_log": [
+            0.2585024536755659,
+            0.36742946582207864,
+            0.2651335971929667,
+            0.3036621616659964,
+            0.2860168000164578
+          ],
+          "fold_rounds": [
+            35,
+            1,
+            137,
+            12,
+            79
+          ],
+          "fold_trained_rounds": [
+            55,
+            21,
+            157,
+            32,
+            99
+          ],
+          "rounds": 35
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29874316907746035,
+          "fold_rmse_log": [
+            0.24841497382354566,
+            0.36298301393739,
+            0.31022766188664497,
+            0.2957161176635258,
+            0.2763740780761952
+          ],
+          "fold_rounds": [
+            72,
+            1,
+            120,
+            90,
+            2
+          ],
+          "fold_trained_rounds": [
+            92,
+            21,
+            140,
+            110,
+            22
+          ],
+          "rounds": 72
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2993109365138281,
+          "fold_rmse_log": [
+            0.2583146073459946,
+            0.36175709710767556,
+            0.3104448646186483,
+            0.30552775829332046,
+            0.26051035520350185
+          ],
+          "fold_rounds": [
+            31,
+            1,
+            48,
+            7,
+            22
+          ],
+          "fold_trained_rounds": [
+            51,
+            21,
+            68,
+            27,
+            42
+          ],
+          "rounds": 22
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 9,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29567143718587574,
+          "fold_rmse_log": [
+            0.2568742182218249,
+            0.3655956712216743,
+            0.27339635645406235,
+            0.3084212254282441,
+            0.2740697146035731
+          ],
+          "fold_rounds": [
+            9,
+            1,
+            41,
+            3,
+            21
+          ],
+          "fold_trained_rounds": [
+            29,
+            21,
+            61,
+            23,
+            41
+          ],
+          "rounds": 9
+        },
+        {
+          "params": {
+            "learning_rate": 0.3,
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2920229318799586,
+          "fold_rmse_log": [
+            0.2496289593930032,
+            0.3525739433487136,
+            0.28571075255135653,
+            0.3079152798235504,
+            0.26428572428316915
+          ],
+          "fold_rounds": [
+            41,
+            1,
+            29,
+            15,
+            4
+          ],
+          "fold_trained_rounds": [
+            61,
+            21,
+            49,
+            35,
+            24
+          ],
+          "rounds": 15
+        },
+        {
+          "params": {
+            "learning_rate": 0.3,
+            "max_depth": 6,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.3104164270953954,
+          "fold_rmse_log": [
+            0.2623897318539244,
+            0.34940737967220625,
+            0.3189907114126631,
+            0.3496860898935053,
+            0.271608222644678
+          ],
+          "fold_rounds": [
+            15,
+            1,
+            18,
+            13,
+            4
+          ],
+          "fold_trained_rounds": [
+            35,
+            21,
+            38,
+            33,
+            24
+          ],
+          "rounds": 13
+        },
+        {
+          "params": {
+            "learning_rate": 0.3,
+            "max_depth": 9,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.3216508033238402,
+          "fold_rmse_log": [
+            0.27419005584088985,
+            0.36437013423217984,
+            0.3301082044933661,
+            0.34019066651288743,
+            0.2993949555398777
+          ],
+          "fold_rounds": [
+            5,
+            1,
+            12,
+            3,
+            18
+          ],
+          "fold_trained_rounds": [
+            25,
+            21,
+            32,
+            23,
+            38
+          ],
+          "rounds": 5
+        }
+      ],
+      "test": {
+        "rmse_log": 0.2375681856393358,
+        "mape_log_pct": 3.82277171064683,
+        "mape_price_pct": 16.26274415187183
+      }
+    },
+    {
+      "seed": 42,
+      "method": "random",
+      "seconds": 34.28856114700102,
+      "n_evaluations": 9,
+      "total_trained_rounds": 2060,
+      "best": {
+        "params": {
+          "learning_rate": 0.07045621018948484,
+          "max_depth": 4,
+          "min_child_weight": 8.934430071955695,
+          "subsample": 0.85,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        },
+        "cv_rmse_log": 0.2921127273467496,
+        "fold_rmse_log": [
+          0.25502015253873245,
+          0.35912832237631986,
+          0.29064836978691055,
+          0.2946045256747219,
+          0.2611622663570632
+        ],
+        "fold_rounds": [
+          37,
+          3,
+          111,
+          9,
+          15
+        ],
+        "fold_trained_rounds": [
+          57,
+          23,
+          131,
+          29,
+          35
+        ],
+        "rounds": 15
+      },
+      "best_so_far": [
+        0.30076568206778165,
+        0.2978831723401444,
+        0.2978831723401444,
+        0.2973506686386766,
+        0.2921127273467496,
+        0.2921127273467496,
+        0.2921127273467496,
+        0.2921127273467496,
+        0.2921127273467496
+      ],
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.1782696054418495,
+            "max_depth": 7,
+            "min_child_weight": 18.5461273136293,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.30076568206778165,
+          "fold_rmse_log": [
+            0.2595008205428934,
+            0.35576421056396546,
+            0.2835743380207651,
+            0.3098958526222243,
+            0.29509318858906003
+          ],
+          "fold_rounds": [
+            9,
+            1,
+            35,
+            2,
+            4
+          ],
+          "fold_trained_rounds": [
+            29,
+            21,
+            55,
+            22,
+            24
+          ],
+          "rounds": 4
+        },
+        {
+          "params": {
+            "learning_rate": 0.1494477165671489,
+            "max_depth": 6,
+            "min_child_weight": 1.377562659770935,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2978831723401444,
+          "fold_rmse_log": [
+            0.2552617779318122,
+            0.3585802944992528,
+            0.3052436472953032,
+            0.30377406478498387,
+            0.2665560771893698
+          ],
+          "fold_rounds": [
+            14,
+            1,
+            40,
+            2,
+            14
+          ],
+          "fold_trained_rounds": [
+            34,
+            21,
+            60,
+            22,
+            34
+          ],
+          "rounds": 14
+        },
+        {
+          "params": {
+            "learning_rate": 0.2836244105804231,
+            "max_depth": 8,
+            "min_child_weight": 14.491465021655344,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.31055291399313767,
+          "fold_rmse_log": [
+            0.2642555917005848,
+            0.3634079225219846,
+            0.2864037109255074,
+            0.3248200351454035,
+            0.31387730967220795
+          ],
+          "fold_rounds": [
+            2,
+            1,
+            26,
+            1,
+            4
+          ],
+          "fold_trained_rounds": [
+            22,
+            21,
+            46,
+            21,
+            24
+          ],
+          "rounds": 2
+        },
+        {
+          "params": {
+            "learning_rate": 0.040293490202588655,
+            "max_depth": 8,
+            "min_child_weight": 4.626735170976026,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2973506686386766,
+          "fold_rmse_log": [
+            0.25651951594030664,
+            0.3671809079008332,
+            0.27450200734701014,
+            0.3027715540612626,
+            0.2857793579439705
+          ],
+          "fold_rounds": [
+            44,
+            1,
+            99,
+            13,
+            40
+          ],
+          "fold_trained_rounds": [
+            64,
+            21,
+            119,
+            33,
+            60
+          ],
+          "rounds": 40
+        },
+        {
+          "params": {
+            "learning_rate": 0.07045621018948484,
+            "max_depth": 4,
+            "min_child_weight": 8.934430071955695,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2921127273467496,
+          "fold_rmse_log": [
+            0.25502015253873245,
+            0.35912832237631986,
+            0.29064836978691055,
+            0.2946045256747219,
+            0.2611622663570632
+          ],
+          "fold_rounds": [
+            37,
+            3,
+            111,
+            9,
+            15
+          ],
+          "fold_trained_rounds": [
+            57,
+            23,
+            131,
+            29,
+            35
+          ],
+          "rounds": 15
+        },
+        {
+          "params": {
+            "learning_rate": 0.19947242524776504,
+            "max_depth": 9,
+            "min_child_weight": 4.51831534028514,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2995842052858821,
+          "fold_rmse_log": [
+            0.2631877978020866,
+            0.3642384436050775,
+            0.26768661809799554,
+            0.3164825300972164,
+            0.28632563682703427
+          ],
+          "fold_rounds": [
+            4,
+            1,
+            29,
+            3,
+            23
+          ],
+          "fold_trained_rounds": [
+            24,
+            21,
+            49,
+            23,
+            43
+          ],
+          "rounds": 4
+        },
+        {
+          "params": {
+            "learning_rate": 0.050624410200320824,
+            "max_depth": 3,
+            "min_child_weight": 1.2424125377603108,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2979309700717865,
+          "fold_rmse_log": [
+            0.24994808271830754,
+            0.3656550574488978,
+            0.31337380251604297,
+            0.28029262023893947,
+            0.2803852874367448
+          ],
+          "fold_rounds": [
+            103,
+            1,
+            221,
+            113,
+            2
+          ],
+          "fold_trained_rounds": [
+            123,
+            21,
+            241,
+            133,
+            22
+          ],
+          "rounds": 103
+        },
+        {
+          "params": {
+            "learning_rate": 0.20172161045437612,
+            "max_depth": 6,
+            "min_child_weight": 8.571264749134514,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29893776638488384,
+          "fold_rmse_log": [
+            0.2575770151815254,
+            0.35530527451658345,
+            0.29137762885248375,
+            0.31070833984074403,
+            0.27972057353308244
+          ],
+          "fold_rounds": [
+            7,
+            1,
+            28,
+            3,
+            28
+          ],
+          "fold_trained_rounds": [
+            27,
+            21,
+            48,
+            23,
+            48
+          ],
+          "rounds": 7
+        },
+        {
+          "params": {
+            "learning_rate": 0.17187352922782267,
+            "max_depth": 7,
+            "min_child_weight": 27.15430450064821,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.30440912038164003,
+          "fold_rmse_log": [
+            0.25966665431851765,
+            0.3561983013904181,
+            0.31597700049425154,
+            0.313110795578044,
+            0.27709285012696916
+          ],
+          "fold_rounds": [
+            9,
+            1,
+            52,
+            2,
+            1
+          ],
+          "fold_trained_rounds": [
+            29,
+            21,
+            72,
+            22,
+            21
+          ],
+          "rounds": 2
+        }
+      ],
+      "test": {
+        "rmse_log": 0.258097426209824,
+        "mape_log_pct": 4.074661533848246,
+        "mape_price_pct": 17.210794630282905
+      }
+    },
+    {
+      "seed": 42,
+      "method": "tpe",
+      "seconds": 55.05995841799995,
+      "n_evaluations": 9,
+      "total_trained_rounds": 2918,
+      "best": {
+        "params": {
+          "learning_rate": 0.20396887264773383,
+          "max_depth": 4,
+          "min_child_weight": 1.8559980846490576,
+          "subsample": 0.85,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        },
+        "cv_rmse_log": 0.2950016546949363,
+        "fold_rmse_log": [
+          0.2582192473049777,
+          0.3535839442557985,
+          0.3039071630196705,
+          0.2980251913421616,
+          0.26127272755207304
+        ],
+        "fold_rounds": [
+          36,
+          1,
+          79,
+          25,
+          13
+        ],
+        "fold_trained_rounds": [
+          56,
+          21,
+          99,
+          45,
+          33
+        ],
+        "rounds": 25
+      },
+      "best_so_far": [
+        0.2993785238973484,
+        0.2993785238973484,
+        0.2993785238973484,
+        0.295699235568892,
+        0.2950016546949363,
+        0.2950016546949363,
+        0.2950016546949363,
+        0.2950016546949363,
+        0.2950016546949363
+      ],
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.07106591851092234,
+            "max_depth": 9,
+            "min_child_weight": 12.057126287443763,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2993785238973484,
+          "fold_rmse_log": [
+            0.2554828937044308,
+            0.36627419306601705,
+            0.27238731321996507,
+            0.3083600353049067,
+            0.2943881841914225
+          ],
+          "fold_rounds": [
+            11,
+            1,
+            67,
+            6,
+            33
+          ],
+          "fold_trained_rounds": [
+            31,
+            21,
+            87,
+            26,
+            53
+          ],
+          "rounds": 11
+        },
+        {
+          "params": {
+            "learning_rate": 0.11906379991333112,
+            "max_depth": 4,
+            "min_child_weight": 1.6998978382700767,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.3011625276404386,
+          "fold_rmse_log": [
+            0.2573154731758675,
+            0.3596088648099121,
+            0.32181939170309776,
+            0.2934831261715268,
+            0.273585782341789
+          ],
+          "fold_rounds": [
+            48,
+            1,
+            60,
+            50,
+            5
+          ],
+          "fold_trained_rounds": [
+            68,
+            21,
+            80,
+            70,
+            25
+          ],
+          "rounds": 48
+        },
+        {
+          "params": {
+            "learning_rate": 0.034292951628939645,
+            "max_depth": 9,
+            "min_child_weight": 7.725378389307352,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.30012224723669073,
+          "fold_rmse_log": [
+            0.25800607869433495,
+            0.36730070465375014,
+            0.2832804583773982,
+            0.30339307516302483,
+            0.2886309192949457
+          ],
+          "fold_rounds": [
+            34,
+            1,
+            150,
+            13,
+            79
+          ],
+          "fold_trained_rounds": [
+            54,
+            21,
+            170,
+            33,
+            99
+          ],
+          "rounds": 34
+        },
+        {
+          "params": {
+            "learning_rate": 0.15317709628184267,
+            "max_depth": 3,
+            "min_child_weight": 27.08160864249967,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.295699235568892,
+          "fold_rmse_log": [
+            0.2476400991117684,
+            0.36014942548926104,
+            0.30135532227965084,
+            0.29428322534113993,
+            0.27506810562263967
+          ],
+          "fold_rounds": [
+            39,
+            1,
+            73,
+            46,
+            2
+          ],
+          "fold_trained_rounds": [
+            59,
+            21,
+            93,
+            66,
+            22
+          ],
+          "rounds": 39
+        },
+        {
+          "params": {
+            "learning_rate": 0.20396887264773383,
+            "max_depth": 4,
+            "min_child_weight": 1.8559980846490576,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2950016546949363,
+          "fold_rmse_log": [
+            0.2582192473049777,
+            0.3535839442557985,
+            0.3039071630196705,
+            0.2980251913421616,
+            0.26127272755207304
+          ],
+          "fold_rounds": [
+            36,
+            1,
+            79,
+            25,
+            13
+          ],
+          "fold_trained_rounds": [
+            56,
+            21,
+            99,
+            45,
+            33
+          ],
+          "rounds": 25
+        },
+        {
+          "params": {
+            "learning_rate": 0.033537719102739186,
+            "max_depth": 3,
+            "min_child_weight": 1.437354737751634,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2962104304727697,
+          "fold_rmse_log": [
+            0.24922541571258816,
+            0.3665885975252112,
+            0.3051487919474739,
+            0.2786992988612514,
+            0.2813900483173238
+          ],
+          "fold_rounds": [
+            194,
+            1,
+            327,
+            127,
+            2
+          ],
+          "fold_trained_rounds": [
+            214,
+            21,
+            347,
+            147,
+            22
+          ],
+          "rounds": 127
+        },
+        {
+          "params": {
+            "learning_rate": 0.27967803877874403,
+            "max_depth": 6,
+            "min_child_weight": 6.559365756017922,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.3015627137307846,
+          "fold_rmse_log": [
+            0.2670173297492469,
+            0.35059794430329705,
+            0.28463036957982385,
+            0.3233537164918166,
+            0.2822142085297385
+          ],
+          "fold_rounds": [
+            26,
+            1,
+            19,
+            3,
+            30
+          ],
+          "fold_trained_rounds": [
+            46,
+            21,
+            39,
+            23,
+            50
+          ],
+          "rounds": 19
+        },
+        {
+          "params": {
+            "learning_rate": 0.03248127008741674,
+            "max_depth": 9,
+            "min_child_weight": 1.1161228303883046,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2997043189481806,
+          "fold_rmse_log": [
+            0.2592380878928074,
+            0.3673569229653764,
+            0.26863930969994293,
+            0.3097111800865931,
+            0.2935760940961833
+          ],
+          "fold_rounds": [
+            35,
+            1,
+            145,
+            25,
+            90
+          ],
+          "fold_trained_rounds": [
+            55,
+            21,
+            165,
+            45,
+            110
+          ],
+          "rounds": 35
+        },
+        {
+          "params": {
+            "learning_rate": 0.05433106364187709,
+            "max_depth": 6,
+            "min_child_weight": 21.3105902677212,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29680289499277435,
+          "fold_rmse_log": [
+            0.2583004977529065,
+            0.36587110769419534,
+            0.28138067009553863,
+            0.29887449203541916,
+            0.2795877073858122
+          ],
+          "fold_rounds": [
+            31,
+            2,
+            70,
+            12,
+            3
+          ],
+          "fold_trained_rounds": [
+            51,
+            22,
+            90,
+            32,
+            23
+          ],
+          "rounds": 12
+        }
+      ],
+      "test": {
+        "rmse_log": 0.2287818067761079,
+        "mape_log_pct": 3.650918263570408,
+        "mape_price_pct": 15.534122165161612
+      }
+    },
+    {
+      "seed": 43,
+      "method": "grid",
+      "seconds": 43.89752974000112,
+      "n_evaluations": 9,
+      "total_trained_rounds": 2537,
+      "best": {
+        "params": {
+          "learning_rate": 0.3,
+          "max_depth": 3,
+          "min_child_weight": 5,
+          "subsample": 0.85,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        },
+        "cv_rmse_log": 0.2907809962719371,
+        "fold_rmse_log": [
+          0.2488604991052087,
+          0.31556100394985626,
+          0.32113537944669385,
+          0.2850397880068214,
+          0.28330831085110514
+        ],
+        "fold_rounds": [
+          17,
+          55,
+          57,
+          10,
+          1
+        ],
+        "fold_trained_rounds": [
+          37,
+          75,
+          77,
+          30,
+          21
+        ],
+        "rounds": 17
+      },
+      "best_so_far": [
+        0.29646542005293797,
+        0.2917618984523548,
+        0.2917618984523548,
+        0.2917618984523548,
+        0.2917618984523548,
+        0.2917618984523548,
+        0.2907809962719371,
+        0.2907809962719371,
+        0.2907809962719371
+      ],
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.03,
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29646542005293797,
+          "fold_rmse_log": [
+            0.24781352703992077,
+            0.36439185872169355,
+            0.31757604553666247,
+            0.26913957365447083,
+            0.2834060953119421
+          ],
+          "fold_rounds": [
+            182,
+            1,
+            296,
+            144,
+            1
+          ],
+          "fold_trained_rounds": [
+            202,
+            21,
+            316,
+            164,
+            21
+          ],
+          "rounds": 144
+        },
+        {
+          "params": {
+            "learning_rate": 0.03,
+            "max_depth": 6,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2917618984523548,
+          "fold_rmse_log": [
+            0.2558063346484934,
+            0.3683552944647836,
+            0.27314536067518813,
+            0.29057812906646685,
+            0.27092437340684183
+          ],
+          "fold_rounds": [
+            41,
+            1,
+            112,
+            14,
+            22
+          ],
+          "fold_trained_rounds": [
+            61,
+            21,
+            132,
+            34,
+            42
+          ],
+          "rounds": 22
+        },
+        {
+          "params": {
+            "learning_rate": 0.03,
+            "max_depth": 9,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29561132826717246,
+          "fold_rmse_log": [
+            0.2594314438113771,
+            0.3684157938679538,
+            0.26568498911758254,
+            0.2955997366123952,
+            0.2889246779265536
+          ],
+          "fold_rounds": [
+            19,
+            1,
+            159,
+            15,
+            65
+          ],
+          "fold_trained_rounds": [
+            39,
+            21,
+            179,
+            35,
+            85
+          ],
+          "rounds": 19
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29427404563212295,
+          "fold_rmse_log": [
+            0.24803195126212738,
+            0.3558880858099845,
+            0.2979418302498964,
+            0.2862945432736436,
+            0.2832138175649627
+          ],
+          "fold_rounds": [
+            52,
+            1,
+            77,
+            81,
+            1
+          ],
+          "fold_trained_rounds": [
+            72,
+            21,
+            97,
+            101,
+            21
+          ],
+          "rounds": 52
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29282401729947855,
+          "fold_rmse_log": [
+            0.25633489342611304,
+            0.3685974675702474,
+            0.27716626528649047,
+            0.296256005370344,
+            0.265765454844198
+          ],
+          "fold_rounds": [
+            36,
+            1,
+            55,
+            5,
+            6
+          ],
+          "fold_trained_rounds": [
+            56,
+            21,
+            75,
+            25,
+            26
+          ],
+          "rounds": 6
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 9,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2968702277954453,
+          "fold_rmse_log": [
+            0.25268680672556865,
+            0.3689285286392644,
+            0.28500802986972573,
+            0.3043499452087614,
+            0.2733778285339064
+          ],
+          "fold_rounds": [
+            11,
+            1,
+            11,
+            6,
+            19
+          ],
+          "fold_trained_rounds": [
+            31,
+            21,
+            31,
+            26,
+            39
+          ],
+          "rounds": 11
+        },
+        {
+          "params": {
+            "learning_rate": 0.3,
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2907809962719371,
+          "fold_rmse_log": [
+            0.2488604991052087,
+            0.31556100394985626,
+            0.32113537944669385,
+            0.2850397880068214,
+            0.28330831085110514
+          ],
+          "fold_rounds": [
+            17,
+            55,
+            57,
+            10,
+            1
+          ],
+          "fold_trained_rounds": [
+            37,
+            75,
+            77,
+            30,
+            21
+          ],
+          "rounds": 17
+        },
+        {
+          "params": {
+            "learning_rate": 0.3,
+            "max_depth": 6,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.3085233893705554,
+          "fold_rmse_log": [
+            0.27723438188368943,
+            0.3725639009000332,
+            0.2950099654679856,
+            0.2950227049649344,
+            0.30278599363613456
+          ],
+          "fold_rounds": [
+            11,
+            1,
+            12,
+            1,
+            14
+          ],
+          "fold_trained_rounds": [
+            31,
+            21,
+            32,
+            21,
+            34
+          ],
+          "rounds": 11
+        },
+        {
+          "params": {
+            "learning_rate": 0.3,
+            "max_depth": 9,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2952718246618852,
+          "fold_rmse_log": [
+            0.2556971611185938,
+            0.3746399504969606,
+            0.27437264309996706,
+            0.30716785370341815,
+            0.2644815148904864
+          ],
+          "fold_rounds": [
+            1,
+            1,
+            13,
+            2,
+            5
+          ],
+          "fold_trained_rounds": [
+            21,
+            21,
+            33,
+            22,
+            25
+          ],
+          "rounds": 2
+        }
+      ],
+      "test": {
+        "rmse_log": 0.2361087728200461,
+        "mape_log_pct": 3.7767665979286034,
+        "mape_price_pct": 16.06847279125065
+      }
+    },
+    {
+      "seed": 43,
+      "method": "random",
+      "seconds": 41.88097539999944,
+      "n_evaluations": 9,
+      "total_trained_rounds": 2074,
+      "best": {
+        "params": {
+          "learning_rate": 0.1347164150992258,
+          "max_depth": 5,
+          "min_child_weight": 1.0704986612172234,
+          "subsample": 0.85,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        },
+        "cv_rmse_log": 0.2908152532425194,
+        "fold_rmse_log": [
+          0.2534318549732445,
+          0.36971214348213394,
+          0.28818121303730393,
+          0.2988405695500735,
+          0.24391048516984126
+        ],
+        "fold_rounds": [
+          32,
+          1,
+          75,
+          1,
+          24
+        ],
+        "fold_trained_rounds": [
+          52,
+          21,
+          95,
+          21,
+          44
+        ],
+        "rounds": 24
+      },
+      "best_so_far": [
+        0.2908152532425194,
+        0.2908152532425194,
+        0.2908152532425194,
+        0.2908152532425194,
+        0.2908152532425194,
+        0.2908152532425194,
+        0.2908152532425194,
+        0.2908152532425194,
+        0.2908152532425194
+      ],
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.1347164150992258,
+            "max_depth": 5,
+            "min_child_weight": 1.0704986612172234,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2908152532425194,
+          "fold_rmse_log": [
+            0.2534318549732445,
+            0.36971214348213394,
+            0.28818121303730393,
+            0.2988405695500735,
+            0.24391048516984126
+          ],
+          "fold_rounds": [
+            32,
+            1,
+            75,
+            1,
+            24
+          ],
+          "fold_trained_rounds": [
+            52,
+            21,
+            95,
+            21,
+            44
+          ],
+          "rounds": 24
+        },
+        {
+          "params": {
+            "learning_rate": 0.20717332546717607,
+            "max_depth": 3,
+            "min_child_weight": 7.366844030598856,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29505318064972963,
+          "fold_rmse_log": [
+            0.2504086937777784,
+            0.34556586510295295,
+            0.31057039083143884,
+            0.2855751847533381,
+            0.2831457687831397
+          ],
+          "fold_rounds": [
+            27,
+            1,
+            89,
+            21,
+            1
+          ],
+          "fold_trained_rounds": [
+            47,
+            21,
+            109,
+            41,
+            21
+          ],
+          "rounds": 21
+        },
+        {
+          "params": {
+            "learning_rate": 0.05032994837445918,
+            "max_depth": 8,
+            "min_child_weight": 2.451914656080223,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2966582597839777,
+          "fold_rmse_log": [
+            0.2568923295048264,
+            0.3686405374878632,
+            0.272299888455661,
+            0.2990766913952474,
+            0.28638185207629063
+          ],
+          "fold_rounds": [
+            18,
+            1,
+            114,
+            7,
+            41
+          ],
+          "fold_trained_rounds": [
+            38,
+            21,
+            134,
+            27,
+            61
+          ],
+          "rounds": 18
+        },
+        {
+          "params": {
+            "learning_rate": 0.07890402622058794,
+            "max_depth": 8,
+            "min_child_weight": 4.6369033988781485,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29562676145852157,
+          "fold_rmse_log": [
+            0.253315880093679,
+            0.3690315036177872,
+            0.2715160015892414,
+            0.2972265175330444,
+            0.2870439044588558
+          ],
+          "fold_rounds": [
+            11,
+            1,
+            55,
+            3,
+            25
+          ],
+          "fold_trained_rounds": [
+            31,
+            21,
+            75,
+            23,
+            45
+          ],
+          "rounds": 11
+        },
+        {
+          "params": {
+            "learning_rate": 0.2706673269326287,
+            "max_depth": 5,
+            "min_child_weight": 2.579733030011307,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2988589599721943,
+          "fold_rmse_log": [
+            0.26011355239442696,
+            0.3725892596509864,
+            0.31790160671201545,
+            0.2911374645013852,
+            0.25255291660215756
+          ],
+          "fold_rounds": [
+            11,
+            1,
+            20,
+            32,
+            7
+          ],
+          "fold_trained_rounds": [
+            31,
+            21,
+            40,
+            52,
+            27
+          ],
+          "rounds": 11
+        },
+        {
+          "params": {
+            "learning_rate": 0.056971224305531205,
+            "max_depth": 9,
+            "min_child_weight": 4.200921260747153,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29347919578023796,
+          "fold_rmse_log": [
+            0.2570030321782577,
+            0.3685211236916445,
+            0.27397859693533827,
+            0.2989897326087145,
+            0.2689034934872345
+          ],
+          "fold_rounds": [
+            14,
+            1,
+            108,
+            11,
+            49
+          ],
+          "fold_trained_rounds": [
+            34,
+            21,
+            128,
+            31,
+            69
+          ],
+          "rounds": 14
+        },
+        {
+          "params": {
+            "learning_rate": 0.030283005798267836,
+            "max_depth": 5,
+            "min_child_weight": 25.459864442491988,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29932082737724885,
+          "fold_rmse_log": [
+            0.2546526005946071,
+            0.3688400738362974,
+            0.30064576359090933,
+            0.2903673706020308,
+            0.2820983282623997
+          ],
+          "fold_rounds": [
+            42,
+            1,
+            139,
+            14,
+            1
+          ],
+          "fold_trained_rounds": [
+            62,
+            21,
+            159,
+            34,
+            21
+          ],
+          "rounds": 14
+        },
+        {
+          "params": {
+            "learning_rate": 0.20669312574602933,
+            "max_depth": 5,
+            "min_child_weight": 6.172332632812021,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29563438656112717,
+          "fold_rmse_log": [
+            0.25763941158315434,
+            0.3709034854068227,
+            0.29744799286258194,
+            0.29699563492509967,
+            0.2551854080279773
+          ],
+          "fold_rounds": [
+            11,
+            1,
+            35,
+            1,
+            17
+          ],
+          "fold_trained_rounds": [
+            31,
+            21,
+            55,
+            21,
+            37
+          ],
+          "rounds": 11
+        },
+        {
+          "params": {
+            "learning_rate": 0.09175078753661856,
+            "max_depth": 8,
+            "min_child_weight": 7.5195214071683925,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2963403179162149,
+          "fold_rmse_log": [
+            0.25371157319749027,
+            0.36946509357137275,
+            0.2853977286218767,
+            0.29972598623060437,
+            0.2734012079597305
+          ],
+          "fold_rounds": [
+            16,
+            1,
+            71,
+            5,
+            17
+          ],
+          "fold_trained_rounds": [
+            36,
+            21,
+            91,
+            25,
+            37
+          ],
+          "rounds": 16
+        }
+      ],
+      "test": {
+        "rmse_log": 0.22998380112583025,
+        "mape_log_pct": 3.642542705889394,
+        "mape_price_pct": 15.495686238483641
+      }
+    },
+    {
+      "seed": 43,
+      "method": "tpe",
+      "seconds": 38.342235617999904,
+      "n_evaluations": 9,
+      "total_trained_rounds": 2866,
+      "best": {
+        "params": {
+          "learning_rate": 0.05220485269760863,
+          "max_depth": 5,
+          "min_child_weight": 18.5801941864748,
+          "subsample": 0.85,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        },
+        "cv_rmse_log": 0.29204839705020985,
+        "fold_rmse_log": [
+          0.2513681246117027,
+          0.3691932357967476,
+          0.29252633437743575,
+          0.293744316355379,
+          0.2534099741097842
+        ],
+        "fold_rounds": [
+          74,
+          1,
+          142,
+          8,
+          49
+        ],
+        "fold_trained_rounds": [
+          94,
+          21,
+          162,
+          28,
+          69
+        ],
+        "rounds": 49
+      },
+      "best_so_far": [
+        0.2939553833636457,
+        0.29204839705020985,
+        0.29204839705020985,
+        0.29204839705020985,
+        0.29204839705020985,
+        0.29204839705020985,
+        0.29204839705020985,
+        0.29204839705020985,
+        0.29204839705020985
+      ],
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.03909991570521547,
+            "max_depth": 7,
+            "min_child_weight": 1.574108370689596,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2939553833636457,
+          "fold_rmse_log": [
+            0.25421078213251247,
+            0.36873946497484567,
+            0.2752126808923505,
+            0.28941816763759937,
+            0.28219582118092035
+          ],
+          "fold_rounds": [
+            23,
+            1,
+            51,
+            11,
+            56
+          ],
+          "fold_trained_rounds": [
+            43,
+            21,
+            71,
+            31,
+            76
+          ],
+          "rounds": 23
+        },
+        {
+          "params": {
+            "learning_rate": 0.05220485269760863,
+            "max_depth": 5,
+            "min_child_weight": 18.5801941864748,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29204839705020985,
+          "fold_rmse_log": [
+            0.2513681246117027,
+            0.3691932357967476,
+            0.29252633437743575,
+            0.293744316355379,
+            0.2534099741097842
+          ],
+          "fold_rounds": [
+            74,
+            1,
+            142,
+            8,
+            49
+          ],
+          "fold_trained_rounds": [
+            94,
+            21,
+            162,
+            28,
+            69
+          ],
+          "rounds": 49
+        },
+        {
+          "params": {
+            "learning_rate": 0.13906295954257183,
+            "max_depth": 6,
+            "min_child_weight": 1.103714979371741,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29399182096702037,
+          "fold_rmse_log": [
+            0.2546863012459851,
+            0.36925212511376,
+            0.28912202215440735,
+            0.2984014921666118,
+            0.25849716415433754
+          ],
+          "fold_rounds": [
+            8,
+            1,
+            31,
+            1,
+            12
+          ],
+          "fold_trained_rounds": [
+            28,
+            21,
+            51,
+            21,
+            32
+          ],
+          "rounds": 8
+        },
+        {
+          "params": {
+            "learning_rate": 0.16250605631188755,
+            "max_depth": 5,
+            "min_child_weight": 15.301036326297481,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.30047838651137254,
+          "fold_rmse_log": [
+            0.2550293683469258,
+            0.37172544303581073,
+            0.31708223204822794,
+            0.29787925858222986,
+            0.2606756305436684
+          ],
+          "fold_rounds": [
+            7,
+            1,
+            71,
+            1,
+            5
+          ],
+          "fold_trained_rounds": [
+            27,
+            21,
+            91,
+            21,
+            25
+          ],
+          "rounds": 5
+        },
+        {
+          "params": {
+            "learning_rate": 0.053894243544589555,
+            "max_depth": 3,
+            "min_child_weight": 19.060975706780315,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29557069089058696,
+          "fold_rmse_log": [
+            0.24617866387658527,
+            0.361340045787396,
+            0.30594746645704457,
+            0.2810599534029679,
+            0.28332732492894114
+          ],
+          "fold_rounds": [
+            224,
+            1,
+            212,
+            107,
+            1
+          ],
+          "fold_trained_rounds": [
+            244,
+            21,
+            232,
+            127,
+            21
+          ],
+          "rounds": 107
+        },
+        {
+          "params": {
+            "learning_rate": 0.04919974716237488,
+            "max_depth": 4,
+            "min_child_weight": 4.4247198197310285,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29388049361427643,
+          "fold_rmse_log": [
+            0.2515626916788652,
+            0.36857417987029406,
+            0.2946968334333873,
+            0.2939703134046983,
+            0.26059844968413737
+          ],
+          "fold_rounds": [
+            84,
+            1,
+            152,
+            143,
+            24
+          ],
+          "fold_trained_rounds": [
+            104,
+            21,
+            172,
+            163,
+            44
+          ],
+          "rounds": 84
+        },
+        {
+          "params": {
+            "learning_rate": 0.15703102570949884,
+            "max_depth": 9,
+            "min_child_weight": 9.5852337150247,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.3016739279515111,
+          "fold_rmse_log": [
+            0.2546752964698442,
+            0.3732857473602326,
+            0.2981249849854579,
+            0.30161741478997806,
+            0.2806661961520428
+          ],
+          "fold_rounds": [
+            6,
+            1,
+            5,
+            2,
+            17
+          ],
+          "fold_trained_rounds": [
+            26,
+            21,
+            25,
+            22,
+            37
+          ],
+          "rounds": 5
+        },
+        {
+          "params": {
+            "learning_rate": 0.09064310381553196,
+            "max_depth": 3,
+            "min_child_weight": 1.7956660831316642,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29529288409081567,
+          "fold_rmse_log": [
+            0.24637708414597573,
+            0.35694696297788187,
+            0.3124347372798066,
+            0.2774728737145993,
+            0.28323276233581496
+          ],
+          "fold_rounds": [
+            79,
+            1,
+            127,
+            64,
+            1
+          ],
+          "fold_trained_rounds": [
+            99,
+            21,
+            147,
+            84,
+            21
+          ],
+          "rounds": 64
+        },
+        {
+          "params": {
+            "learning_rate": 0.061909013486126825,
+            "max_depth": 7,
+            "min_child_weight": 23.701137128634922,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2958858286498431,
+          "fold_rmse_log": [
+            0.25308536669656734,
+            0.3694819665738982,
+            0.28424612092578444,
+            0.28887849208410427,
+            0.2837371969688611
+          ],
+          "fold_rounds": [
+            22,
+            1,
+            125,
+            11,
+            1
+          ],
+          "fold_trained_rounds": [
+            42,
+            21,
+            145,
+            31,
+            21
+          ],
+          "rounds": 11
+        }
+      ],
+      "test": {
+        "rmse_log": 0.23274782155890253,
+        "mape_log_pct": 3.6824050407881956,
+        "mape_price_pct": 15.655712446398098
+      }
+    },
+    {
+      "seed": 44,
+      "method": "grid",
+      "seconds": 45.18144802000097,
+      "n_evaluations": 9,
+      "total_trained_rounds": 2565,
+      "best": {
+        "params": {
+          "learning_rate": 0.03,
+          "max_depth": 9,
+          "min_child_weight": 5,
+          "subsample": 0.85,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        },
+        "cv_rmse_log": 0.2939990238250728,
+        "fold_rmse_log": [
+          0.25844746695664395,
+          0.36897222260236484,
+          0.2644274622774513,
+          0.29003938047876215,
+          0.28810858681014206
+        ],
+        "fold_rounds": [
+          35,
+          1,
+          74,
+          24,
+          70
+        ],
+        "fold_trained_rounds": [
+          55,
+          21,
+          94,
+          44,
+          90
+        ],
+        "rounds": 35
+      },
+      "best_so_far": [
+        0.295594289117859,
+        0.2947851142565886,
+        0.2939990238250728,
+        0.2939990238250728,
+        0.2939990238250728,
+        0.2939990238250728,
+        0.2939990238250728,
+        0.2939990238250728,
+        0.2939990238250728
+      ],
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.03,
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.295594289117859,
+          "fold_rmse_log": [
+            0.24980010298175062,
+            0.3466838524154979,
+            0.3106667997945243,
+            0.28786998329870306,
+            0.2829507070988191
+          ],
+          "fold_rounds": [
+            119,
+            12,
+            368,
+            132,
+            2
+          ],
+          "fold_trained_rounds": [
+            139,
+            32,
+            388,
+            152,
+            22
+          ],
+          "rounds": 119
+        },
+        {
+          "params": {
+            "learning_rate": 0.03,
+            "max_depth": 6,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2947851142565886,
+          "fold_rmse_log": [
+            0.25398084151268485,
+            0.3674081432543021,
+            0.2823628503740726,
+            0.29006099112187644,
+            0.28011274502000716
+          ],
+          "fold_rounds": [
+            56,
+            1,
+            74,
+            21,
+            28
+          ],
+          "fold_trained_rounds": [
+            76,
+            21,
+            94,
+            41,
+            48
+          ],
+          "rounds": 28
+        },
+        {
+          "params": {
+            "learning_rate": 0.03,
+            "max_depth": 9,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2939990238250728,
+          "fold_rmse_log": [
+            0.25844746695664395,
+            0.36897222260236484,
+            0.2644274622774513,
+            0.29003938047876215,
+            0.28810858681014206
+          ],
+          "fold_rounds": [
+            35,
+            1,
+            74,
+            24,
+            70
+          ],
+          "fold_trained_rounds": [
+            55,
+            21,
+            94,
+            44,
+            90
+          ],
+          "rounds": 35
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2977278184774984,
+          "fold_rmse_log": [
+            0.24799074380524141,
+            0.3630197221880257,
+            0.3021057619872793,
+            0.2935317972481702,
+            0.28199106715877537
+          ],
+          "fold_rounds": [
+            36,
+            1,
+            130,
+            87,
+            2
+          ],
+          "fold_trained_rounds": [
+            56,
+            21,
+            150,
+            107,
+            22
+          ],
+          "rounds": 36
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 6,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.30182419683186423,
+          "fold_rmse_log": [
+            0.2584756297669834,
+            0.3651253829932587,
+            0.2818642678944226,
+            0.30919194339548695,
+            0.2944637601091695
+          ],
+          "fold_rounds": [
+            40,
+            1,
+            47,
+            48,
+            11
+          ],
+          "fold_trained_rounds": [
+            60,
+            21,
+            67,
+            68,
+            31
+          ],
+          "rounds": 40
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 9,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.30105241967962404,
+          "fold_rmse_log": [
+            0.26121362126225356,
+            0.3706465289880952,
+            0.2794156804780773,
+            0.2972322886953173,
+            0.296753978974377
+          ],
+          "fold_rounds": [
+            12,
+            1,
+            39,
+            10,
+            21
+          ],
+          "fold_trained_rounds": [
+            32,
+            21,
+            59,
+            30,
+            41
+          ],
+          "rounds": 12
+        },
+        {
+          "params": {
+            "learning_rate": 0.3,
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29659188623222504,
+          "fold_rmse_log": [
+            0.24929079250169153,
+            0.32635345747944555,
+            0.31826672309768844,
+            0.31155056922382557,
+            0.27749788885847393
+          ],
+          "fold_rounds": [
+            27,
+            11,
+            25,
+            10,
+            2
+          ],
+          "fold_trained_rounds": [
+            47,
+            31,
+            45,
+            30,
+            22
+          ],
+          "rounds": 11
+        },
+        {
+          "params": {
+            "learning_rate": 0.3,
+            "max_depth": 6,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.31642115574643553,
+          "fold_rmse_log": [
+            0.26366491396464853,
+            0.3594932780287339,
+            0.32890358559221317,
+            0.33159675987652426,
+            0.29844724127005795
+          ],
+          "fold_rounds": [
+            3,
+            1,
+            24,
+            13,
+            2
+          ],
+          "fold_trained_rounds": [
+            23,
+            21,
+            44,
+            33,
+            22
+          ],
+          "rounds": 3
+        },
+        {
+          "params": {
+            "learning_rate": 0.3,
+            "max_depth": 9,
+            "min_child_weight": 5,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.32850109507776365,
+          "fold_rmse_log": [
+            0.29211215534892104,
+            0.3785970805660322,
+            0.32048098102086325,
+            0.3237501939479769,
+            0.32756506450502504
+          ],
+          "fold_rounds": [
+            18,
+            1,
+            10,
+            2,
+            13
+          ],
+          "fold_trained_rounds": [
+            38,
+            21,
+            30,
+            22,
+            33
+          ],
+          "rounds": 10
+        }
+      ],
+      "test": {
+        "rmse_log": 0.23481880393645968,
+        "mape_log_pct": 3.693356013252321,
+        "mape_price_pct": 15.652415784673817
+      }
+    },
+    {
+      "seed": 44,
+      "method": "random",
+      "seconds": 36.76167051000084,
+      "n_evaluations": 9,
+      "total_trained_rounds": 2047,
+      "best": {
+        "params": {
+          "learning_rate": 0.2794507006694707,
+          "max_depth": 4,
+          "min_child_weight": 1.736849048337323,
+          "subsample": 0.85,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        },
+        "cv_rmse_log": 0.29230226408456705,
+        "fold_rmse_log": [
+          0.25508808080278,
+          0.34866198283769667,
+          0.2749961426975108,
+          0.3066902199986222,
+          0.2760748940862255
+        ],
+        "fold_rounds": [
+          4,
+          1,
+          20,
+          15,
+          2
+        ],
+        "fold_trained_rounds": [
+          24,
+          21,
+          40,
+          35,
+          22
+        ],
+        "rounds": 4
+      },
+      "best_so_far": [
+        0.2949925788908307,
+        0.29230226408456705,
+        0.29230226408456705,
+        0.29230226408456705,
+        0.29230226408456705,
+        0.29230226408456705,
+        0.29230226408456705,
+        0.29230226408456705,
+        0.29230226408456705
+      ],
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.03978201386281847,
+            "max_depth": 8,
+            "min_child_weight": 3.9753243291641325,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2949925788908307,
+          "fold_rmse_log": [
+            0.2584931052579769,
+            0.3691003542237461,
+            0.2708664229303208,
+            0.2858671492390958,
+            0.2906358628030139
+          ],
+          "fold_rounds": [
+            40,
+            1,
+            130,
+            10,
+            46
+          ],
+          "fold_trained_rounds": [
+            60,
+            21,
+            150,
+            30,
+            66
+          ],
+          "rounds": 40
+        },
+        {
+          "params": {
+            "learning_rate": 0.2794507006694707,
+            "max_depth": 4,
+            "min_child_weight": 1.736849048337323,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29230226408456705,
+          "fold_rmse_log": [
+            0.25508808080278,
+            0.34866198283769667,
+            0.2749961426975108,
+            0.3066902199986222,
+            0.2760748940862255
+          ],
+          "fold_rounds": [
+            4,
+            1,
+            20,
+            15,
+            2
+          ],
+          "fold_trained_rounds": [
+            24,
+            21,
+            40,
+            35,
+            22
+          ],
+          "rounds": 4
+        },
+        {
+          "params": {
+            "learning_rate": 0.2159806919810434,
+            "max_depth": 3,
+            "min_child_weight": 3.1565362276701734,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2948676713395806,
+          "fold_rmse_log": [
+            0.25198036182756883,
+            0.3165083495398715,
+            0.31290267660394905,
+            0.31216680863429014,
+            0.2807801600922233
+          ],
+          "fold_rounds": [
+            44,
+            12,
+            42,
+            34,
+            2
+          ],
+          "fold_trained_rounds": [
+            64,
+            32,
+            62,
+            54,
+            22
+          ],
+          "rounds": 34
+        },
+        {
+          "params": {
+            "learning_rate": 0.142838102442948,
+            "max_depth": 4,
+            "min_child_weight": 8.141336942093673,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2984478609463831,
+          "fold_rmse_log": [
+            0.25313510880060563,
+            0.35801264915568937,
+            0.3123122716349525,
+            0.3012703042154202,
+            0.26750897092524784
+          ],
+          "fold_rounds": [
+            19,
+            1,
+            61,
+            43,
+            5
+          ],
+          "fold_trained_rounds": [
+            39,
+            21,
+            81,
+            63,
+            25
+          ],
+          "rounds": 19
+        },
+        {
+          "params": {
+            "learning_rate": 0.27043158825275393,
+            "max_depth": 5,
+            "min_child_weight": 24.432330374789778,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.3068750554886062,
+          "fold_rmse_log": [
+            0.25691237577135767,
+            0.34970975211932964,
+            0.3220430569764512,
+            0.3317273782011597,
+            0.27398271437473276
+          ],
+          "fold_rounds": [
+            14,
+            1,
+            41,
+            15,
+            3
+          ],
+          "fold_trained_rounds": [
+            34,
+            21,
+            61,
+            35,
+            23
+          ],
+          "rounds": 14
+        },
+        {
+          "params": {
+            "learning_rate": 0.25343695821164647,
+            "max_depth": 5,
+            "min_child_weight": 11.402136328578433,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.30678402541208344,
+          "fold_rmse_log": [
+            0.2541341741267248,
+            0.3508112606435886,
+            0.3195515599227671,
+            0.333088379103102,
+            0.2763347532642346
+          ],
+          "fold_rounds": [
+            21,
+            1,
+            28,
+            18,
+            2
+          ],
+          "fold_trained_rounds": [
+            41,
+            21,
+            48,
+            38,
+            22
+          ],
+          "rounds": 18
+        },
+        {
+          "params": {
+            "learning_rate": 0.03137497334457016,
+            "max_depth": 7,
+            "min_child_weight": 21.4054633994727,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29273488243382795,
+          "fold_rmse_log": [
+            0.25612430743370673,
+            0.36780263325443174,
+            0.2767586192208443,
+            0.28914555741517134,
+            0.2738432948449854
+          ],
+          "fold_rounds": [
+            32,
+            1,
+            75,
+            23,
+            45
+          ],
+          "fold_trained_rounds": [
+            52,
+            21,
+            95,
+            43,
+            65
+          ],
+          "rounds": 32
+        },
+        {
+          "params": {
+            "learning_rate": 0.10022684843984288,
+            "max_depth": 8,
+            "min_child_weight": 1.955389138149943,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29513545869396945,
+          "fold_rmse_log": [
+            0.2601523628059469,
+            0.3703769819519,
+            0.26997244543423227,
+            0.28904411351932047,
+            0.28613138975844754
+          ],
+          "fold_rounds": [
+            21,
+            1,
+            21,
+            11,
+            9
+          ],
+          "fold_trained_rounds": [
+            41,
+            21,
+            41,
+            31,
+            29
+          ],
+          "rounds": 11
+        },
+        {
+          "params": {
+            "learning_rate": 0.04548984796735746,
+            "max_depth": 8,
+            "min_child_weight": 1.3454441453770654,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.30173515774140813,
+          "fold_rmse_log": [
+            0.25687114205576916,
+            0.36920742938237544,
+            0.28949649187218046,
+            0.2968978448658423,
+            0.2962028805308734
+          ],
+          "fold_rounds": [
+            26,
+            1,
+            123,
+            34,
+            48
+          ],
+          "fold_trained_rounds": [
+            46,
+            21,
+            143,
+            54,
+            68
+          ],
+          "rounds": 34
+        }
+      ],
+      "test": {
+        "rmse_log": 0.2533989986834166,
+        "mape_log_pct": 3.9975440378716502,
+        "mape_price_pct": 16.916989642526865
+      }
+    },
+    {
+      "seed": 44,
+      "method": "tpe",
+      "seconds": 53.660123227999065,
+      "n_evaluations": 9,
+      "total_trained_rounds": 3233,
+      "best": {
+        "params": {
+          "learning_rate": 0.06880533140149257,
+          "max_depth": 5,
+          "min_child_weight": 7.941800279140256,
+          "subsample": 0.85,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        },
+        "cv_rmse_log": 0.2870786023638778,
+        "fold_rmse_log": [
+          0.2545521318111092,
+          0.3653553452547478,
+          0.27359509592612524,
+          0.2875698449869953,
+          0.25432059384041134
+        ],
+        "fold_rounds": [
+          43,
+          2,
+          103,
+          10,
+          60
+        ],
+        "fold_trained_rounds": [
+          63,
+          22,
+          123,
+          30,
+          80
+        ],
+        "rounds": 43
+      },
+      "best_so_far": [
+        0.3020575270465827,
+        0.2870786023638778,
+        0.2870786023638778,
+        0.2870786023638778,
+        0.2870786023638778,
+        0.2870786023638778,
+        0.2870786023638778,
+        0.2870786023638778,
+        0.2870786023638778
+      ],
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.20509893411949515,
+            "max_depth": 3,
+            "min_child_weight": 12.587059426622966,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.3020575270465827,
+          "fold_rmse_log": [
+            0.251983974414532,
+            0.3575080783251781,
+            0.32570068145275477,
+            0.2942598129101939,
+            0.2808350881302547
+          ],
+          "fold_rounds": [
+            39,
+            1,
+            62,
+            7,
+            2
+          ],
+          "fold_trained_rounds": [
+            59,
+            21,
+            82,
+            27,
+            22
+          ],
+          "rounds": 7
+        },
+        {
+          "params": {
+            "learning_rate": 0.06880533140149257,
+            "max_depth": 5,
+            "min_child_weight": 7.941800279140256,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2870786023638778,
+          "fold_rmse_log": [
+            0.2545521318111092,
+            0.3653553452547478,
+            0.27359509592612524,
+            0.2875698449869953,
+            0.25432059384041134
+          ],
+          "fold_rounds": [
+            43,
+            2,
+            103,
+            10,
+            60
+          ],
+          "fold_trained_rounds": [
+            63,
+            22,
+            123,
+            30,
+            80
+          ],
+          "rounds": 43
+        },
+        {
+          "params": {
+            "learning_rate": 0.07428494494254377,
+            "max_depth": 5,
+            "min_child_weight": 5.664840509378702,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29280046782769087,
+          "fold_rmse_log": [
+            0.25289037243188606,
+            0.36517880652212553,
+            0.2889141136904474,
+            0.28649501741241234,
+            0.27052402908158313
+          ],
+          "fold_rounds": [
+            68,
+            2,
+            153,
+            10,
+            11
+          ],
+          "fold_trained_rounds": [
+            88,
+            22,
+            173,
+            30,
+            31
+          ],
+          "rounds": 11
+        },
+        {
+          "params": {
+            "learning_rate": 0.1539108540373927,
+            "max_depth": 9,
+            "min_child_weight": 4.72590236832341,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.3020651827143829,
+          "fold_rmse_log": [
+            0.26648824807713184,
+            0.3723328278511232,
+            0.2684336561127711,
+            0.29593831329035913,
+            0.307132868240529
+          ],
+          "fold_rounds": [
+            46,
+            1,
+            24,
+            10,
+            9
+          ],
+          "fold_trained_rounds": [
+            66,
+            21,
+            44,
+            30,
+            29
+          ],
+          "rounds": 10
+        },
+        {
+          "params": {
+            "learning_rate": 0.08031058247885517,
+            "max_depth": 3,
+            "min_child_weight": 2.0982781165447992,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2955548356458994,
+          "fold_rmse_log": [
+            0.24842271030006213,
+            0.36407305386494043,
+            0.3008575893523638,
+            0.28220930509705433,
+            0.2822115196150766
+          ],
+          "fold_rounds": [
+            83,
+            1,
+            141,
+            154,
+            2
+          ],
+          "fold_trained_rounds": [
+            103,
+            21,
+            161,
+            174,
+            22
+          ],
+          "rounds": 83
+        },
+        {
+          "params": {
+            "learning_rate": 0.034691237061819334,
+            "max_depth": 6,
+            "min_child_weight": 17.761467234982135,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29686231064307167,
+          "fold_rmse_log": [
+            0.2536960824753742,
+            0.367249918096775,
+            0.2953277376865599,
+            0.28955607154471097,
+            0.27848174341193815
+          ],
+          "fold_rounds": [
+            35,
+            1,
+            293,
+            26,
+            93
+          ],
+          "fold_trained_rounds": [
+            55,
+            21,
+            313,
+            46,
+            113
+          ],
+          "rounds": 35
+        },
+        {
+          "params": {
+            "learning_rate": 0.05961634837928475,
+            "max_depth": 9,
+            "min_child_weight": 1.2818649202637753,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29802542445056257,
+          "fold_rmse_log": [
+            0.25827937448322424,
+            0.36960929641441115,
+            0.2732667790304618,
+            0.28508825801671106,
+            0.3038834143080044
+          ],
+          "fold_rounds": [
+            15,
+            1,
+            74,
+            10,
+            46
+          ],
+          "fold_trained_rounds": [
+            35,
+            21,
+            94,
+            30,
+            66
+          ],
+          "rounds": 15
+        },
+        {
+          "params": {
+            "learning_rate": 0.04076588911460477,
+            "max_depth": 7,
+            "min_child_weight": 7.141825316788805,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.2961078511776294,
+          "fold_rmse_log": [
+            0.2582125927464309,
+            0.36762204434650947,
+            0.2769549570550625,
+            0.28797006689590093,
+            0.28977959484424315
+          ],
+          "fold_rounds": [
+            79,
+            1,
+            134,
+            14,
+            46
+          ],
+          "fold_trained_rounds": [
+            99,
+            21,
+            154,
+            34,
+            66
+          ],
+          "rounds": 46
+        },
+        {
+          "params": {
+            "learning_rate": 0.058238563142356405,
+            "max_depth": 3,
+            "min_child_weight": 22.191143231468423,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0
+          },
+          "cv_rmse_log": 0.29892635968860487,
+          "fold_rmse_log": [
+            0.24771085098285545,
+            0.36526126595646025,
+            0.30267024174941987,
+            0.2964859305545906,
+            0.28250350919969835
+          ],
+          "fold_rounds": [
+            120,
+            1,
+            201,
+            97,
+            2
+          ],
+          "fold_trained_rounds": [
+            140,
+            21,
+            221,
+            117,
+            22
+          ],
+          "rounds": 97
+        }
+      ],
+      "test": {
+        "rmse_log": 0.22953599533414415,
+        "mape_log_pct": 3.650319341156595,
+        "mape_price_pct": 15.532711150757214
+      }
+    }
+  ],
+  "versions": {
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "sklearn": "1.6.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "optuna": "5.1.0"
+  }
+}
